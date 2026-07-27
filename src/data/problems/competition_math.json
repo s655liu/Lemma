@@ -1,0 +1,52 @@
+[
+  {
+    "id": "comp_hs_001",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "prompt": "In right triangle ABC shown below, ∠C = 90°, AC = 6, and BC = 8. What is the length of hypotenuse AB?",
+    "shortPrompt": "Right △ABC: AC=6, BC=8. AB = ?",
+    "diagramSvg": "<svg viewBox='0 0 200 120' width='100%' height='90' xmlns='http://www.w3.org/2000/svg'><polygon points='30,100 170,100 30,20' fill='none' stroke='#ffffff' stroke-width='2'/><rect x='30' y='88' width='12' height='12' fill='none' stroke='#ffffff' stroke-width='1.5'/><text x='15' y='105' fill='#ffffff' font-size='12' font-weight='bold'>A</text><text x='175' y='105' fill='#ffffff' font-size='12' font-weight='bold'>B</text><text x='15' y='20' fill='#ffffff' font-size='12' font-weight='bold'>C</text><text x='15' y='65' fill='#a1a1aa' font-size='11'>6</text><text x='95' y='115' fill='#a1a1aa' font-size='11'>8</text><text x='105' y='55' fill='#ffffff' font-size='12' font-weight='bold'>?</text></svg>",
+    "options": ["9", "10", "12", "14"],
+    "correctIndex": 1,
+    "correctAnswer": "10",
+    "explanation": "By the Pythagorean Theorem: AB² = AC² + BC² = 6² + 8² = 36 + 64 = 100 ⟹ AB = 10."
+  },
+  {
+    "id": "comp_hs_002",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "prompt": "How many positive integers less than 100 are divisible by either 3 or 5 (or both)?",
+    "shortPrompt": "Count integers < 100 div by 3 or 5",
+    "options": ["43", "45", "47", "52"],
+    "correctIndex": 1,
+    "correctAnswer": "45",
+    "explanation": "Floor(99/3) = 33, Floor(99/5) = 19, Floor(99/15) = 6. By Principle of Inclusion-Exclusion: 33 + 19 - 6 = 45."
+  },
+  {
+    "id": "comp_uni_001",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "prompt": "Let A be an n × n real matrix such that A³ = A + I. What is det(A)?",
+    "shortPrompt": "A³ = A + I ⟹ det(A) > 0?",
+    "options": ["> 0", "< 0", "= 0", "Cannot be determined"],
+    "correctIndex": 0,
+    "correctAnswer": "> 0",
+    "explanation": "Eigenvalues λ satisfy λ³ - λ - 1 = 0. The polynomial p(x) = x³ - x - 1 has 1 positive real root (~1.325) and 2 complex conjugate roots. Product of roots = 1 > 0 ⟹ det(A) > 0."
+  },
+  {
+    "id": "comp_uni_002",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Coordinate Geometry & Conics",
+    "prompt": "In the diagram below, a parabola y = x² intersects a line at x = -1 and x = 2. Find the shaded area between them.",
+    "shortPrompt": "Area between y = x² and line",
+    "diagramSvg": "<svg viewBox='0 0 200 110' width='100%' height='85' xmlns='http://www.w3.org/2000/svg'><path d='M 40,90 Q 100,10 160,90' fill='none' stroke='#a1a1aa' stroke-width='1.5' stroke-dasharray='4'/><line x1='30' y1='85' x2='170' y2='25' stroke='#ffffff' stroke-width='2'/><path d='M 50,75 Q 100,20 150,33 Z' fill='rgba(255,255,255,0.2)' stroke='#ffffff' stroke-width='1'/><circle cx='50' cy='75' r='3' fill='#ffffff'/><circle cx='150' cy='33' r='3' fill='#ffffff'/><text x='35' y='95' fill='#ffffff' font-size='10'>x = -1</text><text x='155' y='40' fill='#ffffff' font-size='10'>x = 2</text></svg>",
+    "options": ["3.5", "4.5", "5.0", "6.0"],
+    "correctIndex": 1,
+    "correctAnswer": "4.5",
+    "explanation": "Line eq: y = x + 2. Area = ∫_{-1}^{2} (x + 2 - x²) dx = [x²/2 + 2x - x³/3]_{-1}^{2} = (2 + 4 - 8/3) - (1/2 - 2 + 1/3) = 9/2 = 4.5."
+  }
+]

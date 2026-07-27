@@ -1,0 +1,26 @@
+[
+  {
+    "id": "uni_001",
+    "level": "university",
+    "category": "University Calculus",
+    "subject": "Integration Techniques",
+    "prompt": "Evaluate: ∫ x · e^(x²) dx",
+    "shortPrompt": "∫ x e^(x²) dx = ?",
+    "options": ["(1/2)e^(x²) + C", "e^(x²) + C", "2e^(x²) + C", "x e^(x²) + C"],
+    "correctIndex": 0,
+    "correctAnswer": "(1/2)e^(x²) + C",
+    "explanation": "Let u = x², du = 2x dx ⟹ ∫ (1/2)e^u du = (1/2)e^(x²) + C."
+  },
+  {
+    "id": "uni_002",
+    "level": "university",
+    "category": "Linear Algebra",
+    "subject": "Vector Dot Products",
+    "prompt": "Find the dot product of u = [3, -1] and v = [4, 5]",
+    "shortPrompt": "[3, -1] · [4, 5] = ?",
+    "options": ["7", "12", "17", "-7"],
+    "correctIndex": 0,
+    "correctAnswer": "7",
+    "explanation": "u · v = (3 × 4) + (-1 × 5) = 12 - 5 = 7."
+  }
+]
