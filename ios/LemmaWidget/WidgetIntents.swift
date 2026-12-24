@@ -25,23 +25,26 @@ struct SelectOptionIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        let store = AppGroupStore.shared
-        store.reloadFromDisk()
-        let currentState = AppGroupStore.loadCurrentState()
+        let targetProblemId = problemId
+        let chosenIndex = optionIndex
+        await MainActor.run {
+            let store = AppGroupStore.shared
+            store.reloadFromDisk()
 
-        let resolvedProblem = currentState.queue.first(where: { $0.id == problemId }) ?? currentState.currentProblem
-        if let problem = resolvedProblem,
-           let options = problem.options,
-           optionIndex >= 0,
-           optionIndex < options.count {
-            let isCorrect = (optionIndex == problem.correctIndex)
-            store.recordAnswer(
-                for: problem,
-                submittedAnswer: options[optionIndex],
-                selectedOptionIndex: optionIndex,
-                isCorrect: isCorrect,
-                advanceQueue: false
-            )
+            let resolvedProblem = store.problem(withId: targetProblemId)
+            if let problem = resolvedProblem,
+               let options = problem.options,
+               chosenIndex >= 0,
+               chosenIndex < options.count {
+                let isCorrect = (chosenIndex == problem.correctIndex)
+                store.recordAnswer(
+                    for: problem,
+                    submittedAnswer: options[chosenIndex],
+                    selectedOptionIndex: chosenIndex,
+                    isCorrect: isCorrect,
+                    advanceQueue: false
+                )
+            }
         }
         return .result()
     }
@@ -54,9 +57,11 @@ struct ToggleRevealIntent: AppIntent {
     init() {}
 
     func perform() async throws -> some IntentResult {
-        let store = AppGroupStore.shared
-        store.reloadFromDisk()
-        store.toggleWidgetSolutionReveal()
+        await MainActor.run {
+            let store = AppGroupStore.shared
+            store.reloadFromDisk()
+            store.toggleWidgetSolutionReveal()
+        }
         return .result()
     }
 }
@@ -77,9 +82,12 @@ struct NextProblemIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        let store = AppGroupStore.shared
-        store.reloadFromDisk()
-        store.advanceProblem(lockScreenOnly: lockScreenOnly)
+        let textOnly = lockScreenOnly
+        await MainActor.run {
+            let store = AppGroupStore.shared
+            store.reloadFromDisk()
+            store.advanceProblem(lockScreenOnly: textOnly)
+        }
         return .result()
     }
 }
@@ -91,9 +99,11 @@ struct ResumeWidgetIntent: AppIntent {
     init() {}
 
     func perform() async throws -> some IntentResult {
-        let store = AppGroupStore.shared
-        store.reloadFromDisk()
-        store.setLockscreenEnabled(true)
+        await MainActor.run {
+            let store = AppGroupStore.shared
+            store.reloadFromDisk()
+            store.setLockscreenEnabled(true)
+        }
         return .result()
     }
 }

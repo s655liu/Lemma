@@ -309,6 +309,7 @@ struct OnboardingView: View {
         .buttonStyle(.plain)
     }
 
+    @MainActor
     private func handleContinue() {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         if step == 1 {
@@ -332,6 +333,9 @@ struct OnboardingView: View {
                 subjects: Array(selectedSubjects),
                 refreshHours: selectedCadence
             )
+            if store.state.preferences.notificationsEnabled {
+                NotificationScheduler.shared.scheduleDailyProblemNotification(state: store.state)
+            }
         }
     }
 }

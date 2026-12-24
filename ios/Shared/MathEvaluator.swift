@@ -51,6 +51,10 @@ enum MathEvaluator {
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .lowercased()
             .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "−", with: "-")
+            .replacingOccurrences(of: "–", with: "-")
+            .replacingOccurrences(of: "π", with: "pi")
+            .replacingOccurrences(of: "×", with: "*")
     }
 
     private static func stripVariablePrefix(_ text: String) -> String {
