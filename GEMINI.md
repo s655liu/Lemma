@@ -1,4 +1,4 @@
-# Math Lockscreen Learning App — Spec & Architecture
+# Lemma — Lock Screen Math App Spec & Architecture
 
 ## 1. Overview
 An app that surfaces bite-sized math problems on the user's lock screen, similar to vocabulary-word lockscreen learning apps. The goal is to create low-friction, high-frequency learning moments by surfacing a new problem each time the user glances at their phone.
@@ -25,7 +25,7 @@ An app that surfaces bite-sized math problems on the user's lock screen, similar
 
 ### iOS
 - **WidgetKit + AppIntent (iOS 17+)**: Primary framework for Lock Screen widgets (Inline, Circular, Rectangular). Enables direct tap interactions on keyguard.
-- **App Groups (`group.com.mathlock.app`)**: Shared container between main app and widget extension (`UserDefaults` suite / SwiftData container).
+- **App Groups (`group.com.lemma.app`)**: Shared container between main app and widget extension (`UserDefaults` suite / SwiftData container).
 - **TimelineProvider & Pre-computed Queue**: The main app generates a 48-hour queue of upcoming problems into the App Group container. The `TimelineProvider` schedules widget entries based on the user's refresh setting (3h, 6h, 12h, 24h).
 - **Math Rendering Engine**:
   - *Basic / Standard Math*: Formatted natively using SwiftUI text and stack layouts.
@@ -45,11 +45,11 @@ An app that surfaces bite-sized math problems on the user's lock screen, similar
 ## 6. Project Implementation & Tech Stack
 
 - **Interactive Prototype & Simulator**: React 19 + Vite + High-Contrast Black & White Monochrome Design System + SVG Diagram Renderer.
-- **State Persistence**: `localStorage` (Web Simulator) / `UserDefaults(suiteName: "group.com.mathlock.app")` (iOS).
+- **State Persistence**: `localStorage` (Web Simulator) / `UserDefaults(suiteName: "group.com.lemma.app")` (iOS).
 - **Native iOS Source**:
-  - [MathLockApp.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Math%20Lock/ios/MathLockApp/MathLockApp.swift): Main SwiftUI App.
-  - [AppGroupManager.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Math%20Lock/ios/MathLockApp/AppGroupManager.swift): Shared App Group interface.
-  - [LockScreenWidget.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Math%20Lock/ios/LockScreenWidget/LockScreenWidget.swift): Native WidgetKit extension.
+  - [LemmaApp.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Math%20Lock/ios/LemmaApp/LemmaApp.swift): Main SwiftUI App.
+  - [AppGroupStore.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Math%20Lock/ios/Shared/AppGroupStore.swift): Shared App Group interface.
+  - [LemmaWidget.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Math%20Lock/ios/LemmaWidget/LemmaWidget.swift): Native WidgetKit extension.
 
 ## 7. Status & Rollout Plan
 - [x] **Phase 1**: Interactive Lock Screen Widget simulator (`AppIntent` keyguard mechanics), 4-step onboarding setup flow (High School default), hybrid problem engine (JSON + Procedural), Black & White design system, full preference settings (3h-24h cadence, Display toggle, Notifications, Quiet Hours), **Diagram Support (SVG)**, and **High School (AMC/AIME) & University (Putnam/IMC) Math Competition Tracks**.

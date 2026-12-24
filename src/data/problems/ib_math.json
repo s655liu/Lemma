@@ -28,8 +28,8 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Logarithmic Equations",
-    "prompt": "Solve for x > 1: log₃(x) + 2·logₓ(3) = 3.",
-    "shortPrompt": "log₃(x) + 2 logₓ(3) = 3, x = ?",
+    "prompt": "Solve for x > 1: log₃(x) + 2·logₓ(3) = 3. Give the largest value of x.",
+    "shortPrompt": "log₃(x) + 2 logₓ(3) = 3, max x = ?",
     "correctAnswer": "9",
     "acceptableAnswers": ["9", "x=9"],
     "explanation": "Let u = log₃(x). Since logₓ(3) = 1/u, we have u + 2/u = 3 ⟹ u² - 3u + 2 = 0 ⟹ u = 1 or u = 2. For x > 1 with u = 2: log₃(x) = 2 ⟹ x = 3² = 9.",
@@ -127,7 +127,7 @@
     "prompt": "Solve for x in the interval [0, π]: 2·sin²(x) + cos(x) - 1 = 0. Give the largest solution in terms of π.",
     "shortPrompt": "2 sin²(x) + cos(x) - 1 = 0 in [0, π], max x = ?",
     "correctAnswer": "2π/3",
-    "acceptableAnswers": ["2π/3", "2pi/3", "120°", "2.094"],
+    "acceptableAnswers": ["2π/3", "2pi/3", "2*pi/3", "120°", "2.094", "2.09"],
     "explanation": "2(1 - cos²x) + cos(x) - 1 = 0 ⟹ 2cos²x - cos(x) - 1 = 0 ⟹ (2cos x + 1)(cos x - 1) = 0 ⟹ cos x = 1 (x=0) or cos x = -1/2 (x = 2π/3). Largest is 2π/3.",
     "hasDiagram": false
   },
@@ -139,7 +139,7 @@
     "prompt": "Find the slope of the tangent to f(x) = x³·e^(2x) at x = 1.",
     "shortPrompt": "Slope of f(x) = x³ e^(2x) at x = 1",
     "correctAnswer": "5e²",
-    "acceptableAnswers": ["5e²", "5e^2", "36.945", "36.95"],
+    "acceptableAnswers": ["5e²", "5e^2", "5*e^2", "36.945", "36.95"],
     "explanation": "f'(x) = 3x² e^(2x) + x³ (2 e^(2x)) = e^(2x) (3x² + 2x³). At x = 1: f'(1) = e²(3 + 2) = 5e² ≈ 36.95.",
     "hasDiagram": false
   },
@@ -307,7 +307,7 @@
     "prompt": "Solve the differential equation dy/dx = 3x² y with initial condition y(0) = 2. Find y(1).",
     "shortPrompt": "dy/dx = 3x² y, y(0)=2, y(1) = ?",
     "correctAnswer": "2e",
-    "acceptableAnswers": ["2e", "5.436", "5.44"],
+    "acceptableAnswers": ["2e", "2*e", "5.437", "5.436", "5.44"],
     "explanation": "Separation of variables: 1/y dy = 3x² dx ⟹ ln|y| = x³ + C. At x=0, y=2 ⟹ C = ln(2). Thus y(x) = 2 e^(x³). At x=1: y(1) = 2e¹ = 2e ≈ 5.436.",
     "hasDiagram": false
   },
@@ -388,7 +388,7 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Optimization & Calculus",
-    "prompt": "A open rectangular box with square base x by x and height h has a fixed surface area of 108 cm². Find the value of x that maximizes the volume.",
+    "prompt": "An open rectangular box with square base x by x and height h has a fixed surface area of 108 cm². Find the value of x that maximizes the volume.",
     "shortPrompt": "Box surface area 108 cm², max volume at x = ?",
     "correctAnswer": "6",
     "acceptableAnswers": ["6", "x=6"],
@@ -415,7 +415,7 @@
     "prompt": "The region under y = √x from x = 0 to x = 4 is rotated 360° about the x-axis. Find the volume in terms of π.",
     "shortPrompt": "Volume of y = √x from x=0 to 4 rotated about x-axis",
     "correctAnswer": "8π",
-    "acceptableAnswers": ["8π", "8pi", "25.13"],
+    "acceptableAnswers": ["8π", "8pi", "8*pi", "25.133", "25.13"],
     "explanation": "Volume V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx = π [x²/2]₀⁴ = π (16/2) = 8π ≈ 25.13.",
     "hasDiagram": false
   },
@@ -511,7 +511,7 @@
     "prompt": "Find the exact value of sin(15°).",
     "shortPrompt": "Exact value of sin(15°)",
     "correctAnswer": "(√6 - √2)/4",
-    "acceptableAnswers": ["(√6 - √2)/4", "(sqrt(6)-sqrt(2))/4", "0.2588", "0.259"],
+    "acceptableAnswers": ["(√6 - √2)/4", "(sqrt(6)-sqrt(2))/4", "0.2588", "0.259", "0.26"],
     "explanation": "sin(15°) = sin(45° - 30°) = sin(45°)cos(30°) - cos(45°)sin(30°) = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4 ≈ 0.2588.",
     "hasDiagram": false
   },
@@ -523,7 +523,7 @@
     "prompt": "Evaluate ∫ [ 1 / (x² - 1) ] dx for x > 1.",
     "shortPrompt": "∫ [ 1 / (x² - 1) ] dx",
     "correctAnswer": "1/2 ln|(x-1)/(x+1)| + C",
-    "acceptableAnswers": ["1/2 ln|(x-1)/(x+1)| + C", "1/2 ln((x-1)/(x+1))"],
+    "acceptableAnswers": ["1/2 ln|(x-1)/(x+1)| + C", "1/2 ln|(x-1)/(x+1)|", "1/2 ln((x-1)/(x+1))", "(1/2)ln|(x-1)/(x+1)|+C", "0.5 ln|(x-1)/(x+1)| + C"],
     "explanation": "Partial fractions: 1/(x²-1) = 1/2 [1/(x-1) - 1/(x+1)]. Integral = 1/2 [ln(x-1) - ln(x+1)] + C = 1/2 ln|(x-1)/(x+1)| + C.",
     "hasDiagram": false
   },
@@ -535,7 +535,7 @@
     "prompt": "Express the complex number z = -2 + 2i in polar modulus-argument form r·cis(θ) where θ ∈ (-π, π]. Find θ in radians.",
     "shortPrompt": "z = -2 + 2i, arg(z) = θ in radians = ?",
     "correctAnswer": "3π/4",
-    "acceptableAnswers": ["3π/4", "3pi/4", "2.356"],
+    "acceptableAnswers": ["3π/4", "3pi/4", "3*pi/4", "2.356", "2.36"],
     "explanation": "Modulus r = √((-2)² + 2²) = √8 = 2√2. Since z is in Quadrant II (-2, 2), arg(z) = π - arctan(2/2) = π - π/4 = 3π/4.",
     "hasDiagram": false
   },
@@ -597,6 +597,85 @@
     "correctAnswer": "30°",
     "acceptableAnswers": ["30°", "30", "π/6"],
     "explanation": "Area = 1/2 b c sin(A) ⟹ 35 = 1/2 (10)(14) sin(A) ⟹ 35 = 70 sin(A) ⟹ sin(A) = 1/2. Acute angle A = 30°.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_051",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Circular Measure & Sectors",
+    "prompt": "The shaded sector of a circle with center O has radius r = 6 cm and central angle 60° (π/3 radians). Find the exact area of the sector in terms of π.",
+    "shortPrompt": "Sector area: r = 6, θ = 60° (in terms of π)",
+    "correctAnswer": "6π",
+    "acceptableAnswers": ["6π", "6pi", "6*pi", "18.85", "18.850"],
+    "explanation": "Area = (1/2) r² θ = (1/2)(6²)(π/3) = (1/2)(36)(π/3) = 6π cm².",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "circle_sector",
+      "alt": "Circle with center O and shaded 60-degree sector of radius r = 6",
+      "radius": "6",
+      "angleDeg": 60,
+      "angleLabel": "60°"
+    }
+  },
+  {
+    "id": "ib_052",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "prompt": "Find the magnitude of the cross product u × v for u = (1, 2, 0) and v = (0, 3, 4).",
+    "shortPrompt": "|(1,2,0) × (0,3,4)| = ?",
+    "correctAnswer": "√89",
+    "acceptableAnswers": ["√89", "sqrt(89)", "9.434", "9.43"],
+    "explanation": "u × v = (2·4 - 0·3, 0·0 - 1·4, 1·3 - 2·0) = (8, -4, 3). Magnitude = √(8² + (-4)² + 3²) = √(64 + 16 + 9) = √89 ≈ 9.434.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_053",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "prompt": "Given z₁ = 2 + 3i and z₂ = 1 - i, find the real part Re(z₁ · z₂).",
+    "shortPrompt": "Re((2 + 3i)(1 - i)) = ?",
+    "correctAnswer": "5",
+    "acceptableAnswers": ["5"],
+    "explanation": "(2 + 3i)(1 - i) = 2 - 2i + 3i - 3i² = 2 + i + 3 = 5 + i. The real part is 5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_054",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "prompt": "Find the shortest distance from the origin to the plane 2x - y + 2z = 9.",
+    "shortPrompt": "Distance from (0,0,0) to 2x - y + 2z = 9",
+    "correctAnswer": "3",
+    "acceptableAnswers": ["3"],
+    "explanation": "Distance = |0 - 0 + 0 - 9| / √(2² + (-1)² + 2²) = 9 / √9 = 9 / 3 = 3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_055",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "prompt": "One root of the real quadratic equation z² + bz + c = 0 is z = 2 - 5i. Find the value of c.",
+    "shortPrompt": "Real quadratic has root 2 - 5i. Constant term c = ?",
+    "correctAnswer": "29",
+    "acceptableAnswers": ["29", "c=29"],
+    "explanation": "By the Complex Conjugate Root Theorem, the other root is 2 + 5i. Product of roots c = (2 - 5i)(2 + 5i) = 4 + 25 = 29.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_056",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "prompt": "Find the unit vector scalar k > 0 such that k(3, 0, -4) has length 1.",
+    "shortPrompt": "k > 0 so ‖k(3, 0, -4)‖ = 1. k = ?",
+    "correctAnswer": "1/5",
+    "acceptableAnswers": ["1/5", "0.2", "k=1/5", "k=0.2"],
+    "explanation": "‖(3, 0, -4)‖ = √(3² + 0² + (-4)²) = √25 = 5, so k = 1/5 = 0.2.",
     "hasDiagram": false
   }
 ]

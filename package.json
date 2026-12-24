@@ -1,5 +1,5 @@
 {
-  "name": "math-lock",
+  "name": "lemma",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,10 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:push-sat": "node scripts/push_sat_math.js",
+    "ios:configure": "node scripts/configure-ios-identifiers.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.112.0",
     "dompurify": "^3.4.12",
+    "dotenv": "^17.4.2",
     "lucide-react": "^1.27.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

@@ -1,0 +1,138 @@
+name: iOS Release & TestFlight Upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      marketing_version:
+        description: "Marketing version (CFBundleShortVersionString, e.g. 1.0.0)"
+        required: false
+        default: "1.0.0"
+      build_number:
+        description: "Build number (CFBundleVersion — leave blank to use GitHub run number)"
+        required: false
+        default: ""
+
+jobs:
+  archive-and-upload:
+    name: Archive & Upload to App Store Connect
+    runs-on: macos-15
+
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+      DIST_CERT_P12_BASE64: ${{ secrets.DIST_CERT_P12_BASE64 }}
+      DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
+      IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+      KEYCHAIN_PATH: ${{ runner.temp }}/lemma-signing.keychain-db
+      ASC_KEY_PATH: ${{ runner.temp }}/AuthKey.p8
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required signing secrets
+        run: |
+          missing=0
+          for var in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required GitHub Secret: $var"
+              missing=1
+            fi
+          done
+          if [ -n "$DIST_CERT_P12_BASE64" ] && [ -z "$DIST_CERT_PASSWORD" ]; then
+            echo "::error::DIST_CERT_P12_BASE64 is set but DIST_CERT_PASSWORD is missing."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "See ios/SIGNING_SETUP.md for step-by-step setup instructions."
+            exit 1
+          fi
+
+      - name: Configure Bundle ID & Team ID (if IOS_BUNDLE_ID variable is set)
+        run: |
+          if [ -n "$IOS_BUNDLE_ID" ]; then
+            node scripts/configure-ios-identifiers.mjs \
+              --bundle-id "$IOS_BUNDLE_ID" \
+              --team-id "$APPLE_TEAM_ID"
+          else
+            if grep -q "PRODUCT_BUNDLE_IDENTIFIER: com.lemma.app" ios/project.yml; then
+              echo "::error::Bundle ID is still the placeholder com.lemma.app. Run 'npm run ios:configure' or set repository variable IOS_BUNDLE_ID."
+              exit 1
+            fi
+            plutil -replace teamID -string "$APPLE_TEAM_ID" ios/ExportOptions.plist
+          fi
+
+      - name: Install XcodeGen & generate Lemma.xcodeproj
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Configure App Store Connect API key (and optional .p12 keychain)
+        run: |
+          echo -n "$ASC_KEY_P8_BASE64" | base64 --decode > "$ASC_KEY_PATH"
+          chmod 600 "$ASC_KEY_PATH"
+
+          if [ -n "$DIST_CERT_P12_BASE64" ]; then
+            CERT_PATH="$RUNNER_TEMP/dist_cert.p12"
+            echo -n "$DIST_CERT_P12_BASE64" | base64 --decode > "$CERT_PATH"
+
+            KEYCHAIN_PASS=$(openssl rand -hex 24)
+            security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+            security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            security import "$CERT_PATH" \
+              -P "$DIST_CERT_PASSWORD" \
+              -A -t cert -f pkcs12 \
+              -k "$KEYCHAIN_PATH"
+            security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+            security list-keychain -d user -s "$KEYCHAIN_PATH"
+
+            rm -f "$CERT_PATH"
+          fi
+
+      - name: Archive Release build
+        working-directory: ios
+        run: |
+          set -o pipefail
+          BUILD_NUM="${{ inputs.build_number }}"
+          if [ -z "$BUILD_NUM" ]; then
+            BUILD_NUM="${{ github.run_number }}"
+          fi
+          echo "Archiving Lemma v${{ inputs.marketing_version }} (build $BUILD_NUM)..."
+
+          xcodebuild archive \
+            -project Lemma.xcodeproj \
+            -scheme LemmaApp \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/Lemma.xcarchive \
+            MARKETING_VERSION="${{ inputs.marketing_version }}" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUM" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Export & upload to TestFlight / App Store Connect
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -exportArchive \
+            -archivePath build/Lemma.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Clean up temporary signing credentials
+        if: always()
+        run: |
+          security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
+          rm -f "$ASC_KEY_PATH" "$RUNNER_TEMP/dist_cert.p12"

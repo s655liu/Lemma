@@ -256,7 +256,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
-    "prompt": "A store offers a 25% discount on a $80 item. What is the sale price?",
+    "prompt": "A store offers a 25% discount on an $80 item. What is the sale price?",
     "shortPrompt": "25% off $80 = ?",
     "options": [
       "$20",
@@ -494,12 +494,12 @@
     "shortPrompt": "x/4 + 3 = 7, 2x = ?",
     "options": [
       "8",
-      "12",
       "16",
-      "20"
+      "24",
+      "32"
     ],
-    "correctIndex": 2,
-    "correctAnswer": "16",
+    "correctIndex": 3,
+    "correctAnswer": "32",
     "explanation": "x/4 = 4 ⟹ x = 16. 2x = 32.",
     "hasDiagram": false
   },
@@ -897,6 +897,177 @@
     "correctIndex": 2,
     "correctAnswer": "12",
     "explanation": "√81 = 9, √64 = 8, √25 = 5. 9 + 8 - 5 = 12.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_051",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "In the figure shown, lines l and m are parallel and cut by a transversal. If the obtuse angle shown is 115°, what is the value of acute angle x?",
+    "shortPrompt": "Parallel lines l ∥ m, obtuse = 115°, x = ?",
+    "options": [
+      "55°",
+      "65°",
+      "75°",
+      "115°"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "65°",
+    "explanation": "With parallel lines l ∥ m, the acute angle x and the 115° obtuse angle are supplementary: x = 180° - 115° = 65°.",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "parallel_transversal",
+      "alt": "Two parallel horizontal lines l and m intersected by a transversal with labeled 115 degree obtuse angle and unknown acute angle x",
+      "knownAngle": "115°",
+      "unknownLabel": "x°"
+    }
+  },
+  {
+    "id": "sat_052",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "A line intersects the y-axis at (0, 4) and the x-axis at (6, 0), forming the shaded right triangle with the coordinate axes. What is the area of the triangle?",
+    "shortPrompt": "Area of triangle formed by (0,4), (6,0), and origin",
+    "options": [
+      "10",
+      "12",
+      "20",
+      "24"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "12",
+    "explanation": "The triangle has base 6 along the x-axis and height 4 along the y-axis. Area = (1/2) × 6 × 4 = 12.",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "coordinate_triangle",
+      "alt": "Shaded right triangle in the first quadrant bounded by the axes and line through (0, 4) and (6, 0)",
+      "pointA": "(0, 4)",
+      "pointB": "(6, 0)"
+    }
+  },
+  {
+    "id": "sat_053",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "In right triangle ABC shown, ∠C = 90°, AC = 9, and BC = 12. What is sin(B)?",
+    "shortPrompt": "Right △ABC: AC=9, BC=12, sin(B) = ?",
+    "options": [
+      "3/5",
+      "4/5",
+      "3/4",
+      "4/3"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "3/5",
+    "explanation": "Hypotenuse AB = √(9² + 12²) = 15. Opposite to ∠B is AC = 9, so sin(B) = 9/15 = 3/5.",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "right_triangle",
+      "alt": "Right triangle ABC with right angle at C, AC = 9, BC = 12, hypotenuse AB = 15",
+      "vertices": ["A", "B", "C"],
+      "legA": "9",
+      "legB": "12",
+      "hypotenuse": "15"
+    }
+  },
+  {
+    "id": "sat_054",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "A circle with center O has radius r = 9 and a shaded central angle of 40°. What is the length of the intercepted arc?",
+    "shortPrompt": "Arc length: r = 9, θ = 40°",
+    "options": [
+      "π",
+      "2π",
+      "3π",
+      "4π"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "2π",
+    "explanation": "Circumference C = 2π(9) = 18π. Arc length = (40/360) × 18π = (1/9) × 18π = 2π.",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "circle_sector",
+      "alt": "Circle with center O and shaded 40-degree sector of radius r = 9",
+      "radius": "9",
+      "angleDeg": 40,
+      "angleLabel": "40°"
+    }
+  },
+  {
+    "id": "sat_055",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "What is the center and radius of the circle (x - 3)² + (y + 2)² = 25?",
+    "shortPrompt": "Center & radius of (x-3)² + (y+2)² = 25",
+    "options": [
+      "(3, -2), r = 5",
+      "(-3, 2), r = 5",
+      "(3, -2), r = 25",
+      "(-3, -2), r = 5"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "(3, -2), r = 5",
+    "explanation": "In standard form (x - h)² + (y - k)² = r², we read h = 3, k = -2, and r = √25 = 5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_056",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "In a right triangle, one acute angle is x° and sin(x°) = 5/13. What is cos(90° - x°)?",
+    "shortPrompt": "sin(x°) = 5/13 ⟹ cos(90° - x°) = ?",
+    "options": [
+      "5/13",
+      "12/13",
+      "5/12",
+      "8/13"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "5/13",
+    "explanation": "By the cofunction identity for complementary angles, cos(90° - x°) = sin(x°) = 5/13.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_057",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "Convert 5π/6 radians to degrees.",
+    "shortPrompt": "5π/6 radians in degrees = ?",
+    "options": [
+      "120°",
+      "135°",
+      "150°",
+      "165°"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "150°",
+    "explanation": "(5π/6) × (180°/π) = 5 × 30° = 150°.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_058",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "prompt": "A right circular cylinder has radius 3 and height 7. What is its volume in terms of π?",
+    "shortPrompt": "Cylinder volume: r = 3, h = 7",
+    "options": [
+      "21π",
+      "42π",
+      "63π",
+      "147π"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "63π",
+    "explanation": "Volume V = πr²h = π(3²)(7) = 9 × 7 × π = 63π.",
     "hasDiagram": false
   }
 ]
