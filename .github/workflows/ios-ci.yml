@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Select Xcode
         run: |
@@ -60,6 +60,9 @@ jobs:
           test -f "$APP_BUNDLE/PrivacyInfo.xcprivacy" || (echo "Missing App PrivacyInfo.xcprivacy" && exit 1)
           test -f "$WIDGET_BUNDLE/PrivacyInfo.xcprivacy" || (echo "Missing Widget PrivacyInfo.xcprivacy" && exit 1)
           test -f "$APP_BUNDLE/Assets.car" || (echo "Missing compiled Assets.car" && exit 1)
+          /usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" "$APP_BUNDLE/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :UISupportedInterfaceOrientations~ipad" "$APP_BUNDLE/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :NSExtension:NSExtensionPointIdentifier" "$WIDGET_BUNDLE/Info.plist"
 
           for bank in sat_math.json ib_math.json ap_calculus.json uni_math.json competition_math.json; do
             test -f "$APP_BUNDLE/$bank" || (echo "Missing $bank in LemmaApp.app" && exit 1)

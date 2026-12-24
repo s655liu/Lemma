@@ -229,7 +229,7 @@ private struct CircleSectorDiagram: View {
             context.draw(Text("r = \(radiusLabel)").font(.caption2.monospacedDigit()).foregroundStyle(muted), at: CGPoint(x: center.x + radius * 0.52, y: center.y + 12))
             context.draw(
                 Text(angleLabel).font(.caption2.bold().monospacedDigit()).foregroundStyle(ink),
-                at: CGPoint(x: center.x + cos(midRad) * radius * 0.62, y: center.y + sin(midRad) * radius * 0.62)
+                at: CGPoint(x: center.x + CGFloat(cos(midRad)) * radius * 0.62, y: center.y + CGFloat(sin(midRad)) * radius * 0.62)
             )
         }
     }
@@ -281,7 +281,7 @@ private struct ParallelTransversalDiagram: View {
             let dy = tEnd.y - tStart.y
             let topX = tStart.x + dx * ((yTop - tStart.y) / dy)
             let botX = tStart.x + dx * ((yBot - tStart.y) / dy)
-            let transAngleDeg = atan2(dy, dx) * 180.0 / .pi
+            let transAngleDeg = Double(atan2(dy, dx)) * 180.0 / .pi
 
             // Obtuse angle arc above line l, right of transversal (from 0° counter-clockwise to transAngle - 180°)
             var obtuseArc = Path()

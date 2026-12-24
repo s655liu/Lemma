@@ -34,6 +34,8 @@ targets:
         excludes:
           - "Assets.xcassets"
           - "PrivacyInfo.xcprivacy"
+          - "Info.plist"
+          - "LemmaApp.entitlements"
       - path: LemmaApp/Assets.xcassets
         buildPhase: resources
       - path: LemmaApp/PrivacyInfo.xcprivacy
@@ -43,10 +45,6 @@ targets:
         buildPhase: resources
         includes:
           - "*.json"
-    info:
-      path: LemmaApp/Info.plist
-    entitlements:
-      path: LemmaApp/LemmaApp.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lemma.app
@@ -65,6 +63,8 @@ targets:
       - path: LemmaWidget
         excludes:
           - "PrivacyInfo.xcprivacy"
+          - "Info.plist"
+          - "LemmaWidget.entitlements"
       - path: LemmaWidget/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: Shared
@@ -72,10 +72,6 @@ targets:
         buildPhase: resources
         includes:
           - "*.json"
-    info:
-      path: LemmaWidget/Info.plist
-    entitlements:
-      path: LemmaWidget/LemmaWidget.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lemma.app.LemmaWidget

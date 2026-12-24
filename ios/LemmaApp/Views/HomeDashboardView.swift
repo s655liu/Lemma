@@ -138,7 +138,7 @@ struct HomeDashboardView: View {
                             .frame(width: 24, height: 24)
                             .background(ChalkPalette.inkPrimary)
                             .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-                        Text("Math Lock")
+                        Text("Lemma")
                             .font(ChalkFont.body(15, weight: .bold))
                             .foregroundStyle(ChalkPalette.inkPrimary)
                     }
@@ -220,9 +220,9 @@ struct HomeDashboardView: View {
                         .foregroundStyle(ChalkPalette.oledInk)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    if let kind = problem.nativeDiagramKind {
+                    if let spec = problem.resolvedDiagramSpec {
                         DiagramCanvasView(
-                            kind: kind,
+                            spec: spec,
                             inkColor: ChalkPalette.oledInk,
                             mutedColor: ChalkPalette.oledMuted,
                             showGrid: false,

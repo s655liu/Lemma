@@ -273,7 +273,7 @@ struct SettingsView: View {
         }
 
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 if granted {
                     store.setNotificationsEnabled(true)
                     notificationStatusNote = "Daily reminders enabled."
@@ -286,6 +286,7 @@ struct SettingsView: View {
         }
     }
 
+    @MainActor
     private func scheduleDailyReminder() {
         NotificationScheduler.shared.scheduleDailyProblemNotification(state: store.state)
     }

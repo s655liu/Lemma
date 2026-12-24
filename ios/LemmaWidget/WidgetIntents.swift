@@ -5,8 +5,8 @@ import AppIntents
 import WidgetKit
 
 struct SelectOptionIntent: AppIntent {
-    static var title: LocalizedStringResource = "Select Math Option"
-    static var description = IntentDescription("Evaluates the tapped multiple-choice option on the Lemma widget.")
+    static let title: LocalizedStringResource = "Select Math Option"
+    static let description = IntentDescription("Evaluates the tapped multiple-choice option on the Lemma widget.")
 
     @Parameter(title: "Problem ID")
     var problemId: String
@@ -48,8 +48,8 @@ struct SelectOptionIntent: AppIntent {
 }
 
 struct ToggleRevealIntent: AppIntent {
-    static var title: LocalizedStringResource = "Reveal Solution"
-    static var description = IntentDescription("Toggles answer and explanation visibility on the Lemma widget.")
+    static let title: LocalizedStringResource = "Reveal Solution"
+    static let description = IntentDescription("Toggles answer and explanation visibility on the Lemma widget.")
 
     init() {}
 
@@ -62,8 +62,8 @@ struct ToggleRevealIntent: AppIntent {
 }
 
 struct NextProblemIntent: AppIntent {
-    static var title: LocalizedStringResource = "Next Math Problem"
-    static var description = IntentDescription("Advances the Lemma widget to the next queued problem.")
+    static let title: LocalizedStringResource = "Next Math Problem"
+    static let description = IntentDescription("Advances the Lemma widget to the next queued problem.")
 
     @Parameter(title: "Lock Screen Text-Only")
     var lockScreenOnly: Bool
@@ -85,8 +85,8 @@ struct NextProblemIntent: AppIntent {
 }
 
 struct ResumeWidgetIntent: AppIntent {
-    static var title: LocalizedStringResource = "Resume Lemma Widget"
-    static var description = IntentDescription("Re-enables displaying math problems on the Lock Screen.")
+    static let title: LocalizedStringResource = "Resume Lemma Widget"
+    static let description = IntentDescription("Re-enables displaying math problems on the Lock Screen.")
 
     init() {}
 

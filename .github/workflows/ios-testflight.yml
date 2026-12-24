@@ -25,12 +25,10 @@ jobs:
       DIST_CERT_P12_BASE64: ${{ secrets.DIST_CERT_P12_BASE64 }}
       DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
       IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
-      KEYCHAIN_PATH: ${{ runner.temp }}/lemma-signing.keychain-db
-      ASC_KEY_PATH: ${{ runner.temp }}/AuthKey.p8
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate required signing secrets
         run: |
@@ -72,6 +70,9 @@ jobs:
 
       - name: Configure App Store Connect API key (and optional .p12 keychain)
         run: |
+          ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
+          KEYCHAIN_PATH="$RUNNER_TEMP/lemma-signing.keychain-db"
+
           echo -n "$ASC_KEY_P8_BASE64" | base64 --decode > "$ASC_KEY_PATH"
           chmod 600 "$ASC_KEY_PATH"
 
@@ -97,6 +98,7 @@ jobs:
         working-directory: ios
         run: |
           set -o pipefail
+          ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
           BUILD_NUM="${{ inputs.build_number }}"
           if [ -z "$BUILD_NUM" ]; then
             BUILD_NUM="${{ github.run_number }}"
@@ -122,6 +124,7 @@ jobs:
         working-directory: ios
         run: |
           set -o pipefail
+          ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
           xcodebuild -exportArchive \
             -archivePath build/Lemma.xcarchive \
             -exportPath build/export \
@@ -134,5 +137,5 @@ jobs:
       - name: Clean up temporary signing credentials
         if: always()
         run: |
-          security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
-          rm -f "$ASC_KEY_PATH" "$RUNNER_TEMP/dist_cert.p12"
+          security delete-keychain "$RUNNER_TEMP/lemma-signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/dist_cert.p12"
