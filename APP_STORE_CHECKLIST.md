@@ -61,13 +61,14 @@ Because `ios/` was authored on Windows, run a full compile and real-device pass 
 ---
 
 ## 5. Legal URLs & App Store Connect Metadata
-- [ ] **Privacy Policy URL (Guideline 5.1.1):** Publish a live, public `200 OK` Privacy Policy page (no login wall) explaining what data is stored (all progress stored locally on-device / App Group in v1).
-- [ ] **Support URL (Guideline 1.5):** Publish a live, public `200 OK` support/contact page.
-- [ ] **In-app Legal Links:** Link both Privacy Policy and Support URLs inside [SettingsView.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/LemmaApp/Views/SettingsView.swift).
-- [ ] **App Privacy Nutrition Label:** Fill out App Store Connect privacy disclosures accurately ("Data Not Collected" if v1 ships strictly offline with no analytics/tracking).
-- [ ] **Screenshots (Guideline 2.3.3):** Capture real screenshots from the compiled iOS app (6.9" / 6.7" iPhone, plus 13" iPad if universal) showing only live shipped UI—no mockups or unshipped features.
-- [ ] **App Store Name & Subtitle:** Confirm `Lemma — Lock Screen Math` has no existing App Store or USPTO trademark conflict.
-- [ ] **App Review Notes (Guideline 2.1):** Briefly explain to Apple’s reviewer how to add the Lock Screen and Home Screen widgets and how to trigger a daily Rich Notification preview.
+See [APP_STORE_METADATA.md](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/APP_STORE_METADATA.md) for ready-to-paste copy, GitHub Pages activation steps, and screenshot sizes.
+
+- [x] **Static Privacy Policy & Support Pages built** in [docs/privacy.html](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/docs/privacy.html), [docs/support.html](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/docs/support.html), and [docs/index.html](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/docs/index.html) (Chalk & Ledger design, zero login wall).
+- [ ] **Publish Legal URLs live (Guidelines 1.5 & 5.1.1):** Enable GitHub Pages (`main` → `/docs`) in repo Settings → Pages and verify `200 OK` on `https://s655liu.github.io/Lemma/privacy.html` and `https://s655liu.github.io/Lemma/support.html`.
+- [x] **In-app Legal Links & 5s Notification Preview:** Wired clickable Privacy Policy & Support `Link` rows, version info, and a 5-second Rich Notification preview button inside [SettingsView.swift](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/LemmaApp/Views/SettingsView.swift) + notification tap routing in [NotificationScheduler.swift](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/LemmaApp/NotificationScheduler.swift) & [LemmaApp.swift](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/LemmaApp/LemmaApp.swift).
+- [x] **App Store Connect Metadata & App Review Notes drafted** in [APP_STORE_METADATA.md](file:///C:/Users/s314l/OneDrive/Desktop/Projects/Lemma/APP_STORE_METADATA.md) (description, ≤100-char keywords, "Data Not Collected" privacy label answers, and reviewer steps).
+- [ ] **App Store Name & Subtitle Trademark Check:** Confirm `Lemma — Lock Screen Math` has no existing App Store or USPTO trademark conflict.
+- [ ] **Screenshots (Guideline 2.3.3):** Capture real screenshots from the compiled iOS app (6.9" / 6.7" iPhone, plus 13" iPad since Universal) showing only live shipped UI—no mockups or unshipped features.
 
 ---
 
@@ -86,4 +87,4 @@ Because `ios/` was authored on Windows, run a full compile and real-device pass 
 | 9 | Zero "Coming soon" or dead controls (2.1) | **PASS** | Audited `ios/` — zero placeholders; hide any empty curriculum tracks before shipping. |
 | 10 | Unbroken iPad layout (2.4.1) | **PENDING QA** | Uses `maxWidth: 720` layouts; verify on iPad Simulator in Xcode. |
 | 11 | Accurate up-to-date screenshots (2.3.3) | **TODO** | Capture from final Xcode build. |
-| 12 | Live Privacy Policy & Support URLs (1.5 / 5.1.1) | **TODO** | Host pages and link in App Store Connect + `SettingsView.swift`. |
+| 12 | Live Privacy Policy & Support URLs (1.5 / 5.1.1) | **IN PROGRESS** | Pages built in `docs/` & linked in `SettingsView.swift`; enable GitHub Pages to publish live `200 OK`. |

@@ -13,11 +13,20 @@ on:
       - "src/data/problems/**"
       - ".github/workflows/ios-ci.yml"
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner pool (switch if one pool is congested)"
+        type: choice
+        default: "macos-15-intel"
+        options:
+          - macos-15-intel
+          - macos-15
+          - macos-latest
 
 jobs:
   build-simulator:
     name: Build LemmaApp & LemmaWidget (iOS Simulator)
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
 
     steps:
       - name: Checkout repository

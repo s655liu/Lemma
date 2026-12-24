@@ -11,11 +11,19 @@ on:
         description: "Build number (CFBundleVersion — leave blank to use GitHub run number)"
         required: false
         default: ""
+      runner:
+        description: "macOS runner pool (switch if one pool is congested)"
+        type: choice
+        default: "macos-15-intel"
+        options:
+          - macos-15-intel
+          - macos-15
+          - macos-latest
 
 jobs:
   archive-and-upload:
     name: Archive & Upload to App Store Connect
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
 
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

@@ -29,8 +29,12 @@ final class AppGroupStore: ObservableObject {
 
     func reloadFromDisk() {
         let fresh = Self.loadFromDefaults(defaults)
-        DispatchQueue.main.async {
+        if Thread.isMainThread {
             self.state = fresh
+        } else {
+            DispatchQueue.main.async {
+                self.state = fresh
+            }
         }
     }
 
@@ -244,6 +248,11 @@ final class AppGroupStore: ObservableObject {
     /// Returns the problem matching `id` in the queue, or falls back to `currentProblem`.
     func problem(withId id: String) -> MathProblem? {
         state.queue.first(where: { $0.id == id }) ?? state.currentProblem
+    }
+
+    /// Returns the queue index matching `id`, or `nil` if not currently in the queue.
+    func indexOfProblem(withId id: String) -> Int? {
+        state.queue.firstIndex(where: { $0.id == id })
     }
 
     /// Returns the first glanceable text-only problem from `currentProblemIndex` onward for compact Lock Screen widgets.

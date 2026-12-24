@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support &amp; FAQ — Lemma</title>
+    <meta
+      name="description"
+      content="Setup instructions, widget troubleshooting, and support contact for Lemma — Lock Screen Math for iOS."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">
+          <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28" />
+          <span>Lemma</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Overview</a>
+          <a href="./support.html" aria-current="page">Support</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="page-title">Support &amp; FAQ</h1>
+      <p class="page-lead">
+        Need help setting up Lock Screen widgets, Home Screen diagrams, or daily reminders? Start with the guides below
+        or reach out directly.
+      </p>
+
+      <section class="card">
+        <h2>Add Lemma to Your iPhone Lock Screen</h2>
+        <ol>
+          <li>Wake your iPhone, touch and hold the Lock Screen, then tap <strong>Customize</strong> &rarr; <strong>Lock Screen</strong>.</li>
+          <li>Tap the widget box below the clock (or the single-line slot above the clock).</li>
+          <li>Select <strong>Lemma</strong> and add the Rectangular Lock Screen widget (or Inline widget above the clock).</li>
+          <li>Tap <strong>Done</strong>. You can now tap answer choices or <em>Reveal Answer</em> directly from your Lock Screen.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Add Diagram Widgets to Your Home Screen</h2>
+        <ol>
+          <li>Touch and hold an empty area on your Home Screen until icons jiggle, then tap <strong>Edit</strong> &rarr; <strong>Add Widget</strong>.</li>
+          <li>Search for <strong>Lemma</strong> and choose <strong>Small</strong>, <strong>Medium</strong>, or <strong>Large</strong>.</li>
+          <li>The Medium and Large widgets render full geometry and calculus diagrams with interactive answer buttons.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Why do geometry diagrams appear on Home Screen widgets and notifications instead of the Lock Screen widget?</summary>
+            <p>
+              iOS Lock Screen rectangular widgets are monochrome and very compact, which makes fine geometric labels
+              hard to read at a glance. Lemma automatically routes text-only problems to the Lock Screen widget while
+              showing full vector diagrams on Home Screen widgets, inside the Practice tab, and in expandable daily
+              Rich Notifications.
+            </p>
+          </details>
+          <details>
+            <summary>How do I preview a daily Rich Notification with a diagram?</summary>
+            <p>
+              Open Lemma, go to <strong>Settings</strong>, turn on <strong>Daily problem reminders</strong>, and tap
+              <strong>Send 5-second notification preview</strong>. Lock your phone or wait 5 seconds, then press and
+              hold the notification to expand the diagram and quick-answer buttons.
+            </p>
+          </details>
+          <details>
+            <summary>My widget shows "Quiet Hours" or "Lemma Paused"</summary>
+            <p>
+              Quiet Hours pauses Lock Screen widget updates between 22:00 and 07:00. You can disable Quiet Hours or
+              re-enable Lock Screen display anytime from the <strong>Settings</strong> tab, or tap
+              <em>Tap to Resume</em> directly on the paused widget.
+            </p>
+          </details>
+          <details>
+            <summary>Why is the fastest widget refresh interval 3 hours?</summary>
+            <p>
+              iOS enforces a daily WidgetKit refresh budget to protect battery life. Scheduling refreshes every 3, 6,
+              12, or 24 hours keeps updates reliable—and you can always tap the <strong>Next</strong> button on any
+              widget to advance immediately on demand.
+            </p>
+          </details>
+          <details>
+            <summary>How do I switch tracks or filter specific math topics?</summary>
+            <p>
+              Open <strong>Settings</strong> &rarr; <strong>Curriculum &amp; Cadence</strong> to switch between
+              Foundations, High School &amp; Exams (SAT/ACT, IB Math, AP Calculus, AMC/AIME), and University tracks
+              (Calculus, Linear Algebra, Discrete Math, Putnam/IMC), or toggle individual focus topics.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>
+          Found a math typo, diagram glitch, or widget issue? Report it directly and include your iOS version, device
+          model, and the problem track so we can reproduce and fix it quickly.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/s655liu/Lemma/issues/new">Open a Support Ticket on GitHub</a>
+          <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Lemma — Lock Screen Math (iOS)</span>
+        <span>
+          <a href="./index.html">Overview</a> ·
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="https://github.com/s655liu/Lemma">GitHub</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

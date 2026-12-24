@@ -12,9 +12,18 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
 
     static let mcqCategoryID = "LEMMA_MCQ"
     static let revealCategoryID = "LEMMA_REVEAL"
+    static let openProblemNotification = Notification.Name("LemmaOpenProblemNotification")
+
+    private var pendingProblemId: String?
 
     private override init() {
         super.init()
+    }
+
+    /// Consumes a problem ID captured from a cold-start notification tap.
+    func consumePendingProblemId() -> String? {
+        defer { pendingProblemId = nil }
+        return pendingProblemId
     }
 
     func registerCategoriesAndDelegate() {
@@ -59,6 +68,35 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
         let problem = state.queue.first(where: { $0.hasVisualDiagram }) ?? state.currentProblem
         guard let problem else { return }
 
+        let content = buildNotificationContent(for: problem)
+
+        var components = DateComponents()
+        components.hour = 9
+        components.minute = 0
+
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
+        let request = UNNotificationRequest(identifier: "lemma.daily.reminder", content: content, trigger: trigger)
+        center.add(request)
+    }
+
+    /// Schedules an immediate short-delay Rich Notification preview (default 5 seconds)
+    /// so users and App Store reviewers can verify Lock Screen diagram expansion on demand.
+    @MainActor
+    func schedulePreviewNotification(state: LemmaState, delaySeconds: TimeInterval = 5) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ["lemma.preview.reminder"])
+
+        let problem = state.queue.first(where: { $0.hasVisualDiagram }) ?? state.currentProblem
+        guard let problem else { return }
+
+        let content = buildNotificationContent(for: problem)
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, delaySeconds), repeats: false)
+        let request = UNNotificationRequest(identifier: "lemma.preview.reminder", content: content, trigger: trigger)
+        center.add(request)
+    }
+
+    @MainActor
+    private func buildNotificationContent(for problem: MathProblem) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = "\(problem.category) · \(problem.subject)"
         content.body = buildNotificationBody(for: problem)
@@ -71,13 +109,7 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
             content.attachments = [attachment]
         }
 
-        var components = DateComponents()
-        components.hour = 9
-        components.minute = 0
-
-        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
-        let request = UNNotificationRequest(identifier: "lemma.daily.reminder", content: content, trigger: trigger)
-        center.add(request)
+        return content
     }
 
     private func buildNotificationBody(for problem: MathProblem) -> String {
@@ -129,30 +161,50 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
 
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .list, .sound])
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let problemId = response.notification.request.content.userInfo["problemId"] as? String ?? ""
         let actionId = response.actionIdentifier
 
-        if actionId.hasPrefix("OPTION_"),
-           let idx = Int(actionId.replacingOccurrences(of: "OPTION_", with: "")) {
+        DispatchQueue.main.async {
             let store = AppGroupStore.shared
             store.reloadFromDisk()
-            if let problem = store.problem(withId: problemId),
-               let options = problem.options,
-               idx >= 0, idx < options.count {
-                let isCorrect = (idx == problem.correctIndex)
-                store.recordAnswer(
-                    for: problem,
-                    submittedAnswer: options[idx],
-                    selectedOptionIndex: idx,
-                    isCorrect: isCorrect,
-                    advanceQueue: false
-                )
-            }
-        }
 
-        completionHandler()
+            if actionId.hasPrefix("OPTION_"),
+               let idx = Int(actionId.replacingOccurrences(of: "OPTION_", with: "")) {
+                if let problem = store.problem(withId: problemId),
+                   let options = problem.options,
+                   idx >= 0, idx < options.count {
+                    let isCorrect = (idx == problem.correctIndex)
+                    store.recordAnswer(
+                        for: problem,
+                        submittedAnswer: options[idx],
+                        selectedOptionIndex: idx,
+                        isCorrect: isCorrect,
+                        advanceQueue: false
+                    )
+                }
+            } else if actionId == "OPEN_PRACTICE" || actionId == UNNotificationDefaultActionIdentifier {
+                if !problemId.isEmpty {
+                    self.pendingProblemId = problemId
+                    NotificationCenter.default.post(
+                        name: Self.openProblemNotification,
+                        object: nil,
+                        userInfo: ["problemId": problemId]
+                    )
+                }
+            }
+
+            completionHandler()
+        }
     }
 }

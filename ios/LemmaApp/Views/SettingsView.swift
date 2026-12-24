@@ -10,7 +10,16 @@ struct SettingsView: View {
 
     @State private var notificationStatusNote: String? = nil
 
+    private static let privacyPolicyURL = URL(string: "https://s655liu.github.io/Lemma/privacy.html")!
+    private static let supportURL = URL(string: "https://s655liu.github.io/Lemma/support.html")!
+
     private var prefs: UserPreferences { store.state.preferences }
+
+    private var appVersionLabel: String {
+        let shortVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(shortVersion) (\(buildNumber))"
+    }
 
     var body: some View {
         NavigationStack {
@@ -56,6 +65,33 @@ struct SettingsView: View {
                                 }
                             }
                             .tint(ChalkPalette.inkPrimary)
+
+                            if prefs.notificationsEnabled {
+                                Button {
+                                    sendNotificationPreview()
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "bell.badge")
+                                            .font(.system(size: 13, weight: .semibold))
+                                        Text("Send 5-second notification preview")
+                                            .font(ChalkFont.body(13, weight: .semibold))
+                                        Spacer()
+                                        Text("Test")
+                                            .font(ChalkFont.mono(11, weight: .semibold))
+                                            .foregroundStyle(ChalkPalette.accentInk)
+                                    }
+                                    .foregroundStyle(ChalkPalette.inkPrimary)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 10)
+                                    .background(ChalkPalette.surfaceCanvas)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                            .stroke(ChalkPalette.borderSubtle, lineWidth: 1)
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
 
                             if let note = notificationStatusNote {
                                 Text(note)
@@ -209,21 +245,41 @@ struct SettingsView: View {
                         }
                         .chalkCard()
 
-                        // Widget Sync Info & Reset
+                        // About, Legal & Reset
                         VStack(alignment: .leading, spacing: 14) {
-                            Text("Widget Extension")
+                            Text("About & Legal")
                                 .font(ChalkFont.body(13, weight: .bold))
                                 .foregroundStyle(ChalkPalette.inkSecondary)
 
-                            HStack {
-                                Text("App Group")
-                                    .font(ChalkFont.body(14))
-                                    .foregroundStyle(ChalkPalette.inkSecondary)
-                                Spacer()
-                                Text(AppGroupStore.appGroupID)
-                                    .font(ChalkFont.mono(12))
-                                    .foregroundStyle(ChalkPalette.inkMuted)
+                            Link(destination: Self.privacyPolicyURL) {
+                                HStack {
+                                    Text("Privacy Policy")
+                                        .font(ChalkFont.body(14, weight: .medium))
+                                        .foregroundStyle(ChalkPalette.inkPrimary)
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(ChalkPalette.inkMuted)
+                                }
+                                .padding(.vertical, 2)
                             }
+
+                            Divider().overlay(ChalkPalette.borderSubtle)
+
+                            Link(destination: Self.supportURL) {
+                                HStack {
+                                    Text("Support & FAQ")
+                                        .font(ChalkFont.body(14, weight: .medium))
+                                        .foregroundStyle(ChalkPalette.inkPrimary)
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(ChalkPalette.inkMuted)
+                                }
+                                .padding(.vertical, 2)
+                            }
+
+                            Divider().overlay(ChalkPalette.borderSubtle)
 
                             HStack {
                                 Text("Queued Problems")
@@ -233,6 +289,16 @@ struct SettingsView: View {
                                 Text("\(store.state.queue.count) items")
                                     .font(ChalkFont.mono(13, weight: .semibold))
                                     .foregroundStyle(ChalkPalette.inkPrimary)
+                            }
+
+                            HStack {
+                                Text("Version")
+                                    .font(ChalkFont.body(14))
+                                    .foregroundStyle(ChalkPalette.inkSecondary)
+                                Spacer()
+                                Text(appVersionLabel)
+                                    .font(ChalkFont.mono(13))
+                                    .foregroundStyle(ChalkPalette.inkMuted)
                             }
 
                             Divider().overlay(ChalkPalette.borderSubtle)
@@ -256,6 +322,11 @@ struct SettingsView: View {
                 .onChange(of: scrollToTopToken) { _, _ in
                     withAnimation(.easeOut(duration: 0.25)) {
                         proxy.scrollTo("settings-top", anchor: .top)
+                    }
+                }
+                .onChange(of: store.state.queue.first?.id) { _, _ in
+                    if prefs.notificationsEnabled {
+                        scheduleDailyReminder()
                     }
                 }
             }
@@ -289,5 +360,11 @@ struct SettingsView: View {
     @MainActor
     private func scheduleDailyReminder() {
         NotificationScheduler.shared.scheduleDailyProblemNotification(state: store.state)
+    }
+
+    @MainActor
+    private func sendNotificationPreview() {
+        NotificationScheduler.shared.schedulePreviewNotification(state: store.state, delaySeconds: 5)
+        notificationStatusNote = "Preview scheduled — lock your phone or wait 5 seconds."
     }
 }

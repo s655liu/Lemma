@@ -30,12 +30,31 @@ struct LemmaApp: App {
                 if newPhase == .active {
                     // Sync updates written by Lock Screen WidgetKit AppIntents while app was backgrounded
                     store.reloadFromDisk()
+                    if let pendingId = NotificationScheduler.shared.consumePendingProblemId() {
+                        openPracticeForNotification(problemId: pendingId)
+                    }
+                }
+            }
+            .onAppear {
+                if let pendingId = NotificationScheduler.shared.consumePendingProblemId() {
+                    openPracticeForNotification(problemId: pendingId)
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NotificationScheduler.openProblemNotification)) { note in
+                if let problemId = note.userInfo?["problemId"] as? String {
+                    _ = NotificationScheduler.shared.consumePendingProblemId()
+                    openPracticeForNotification(problemId: problemId)
                 }
             }
             .onOpenURL { url in
                 handleDeepLink(url)
             }
         }
+    }
+
+    private func openPracticeForNotification(problemId: String) {
+        practiceIndex = store.indexOfProblem(withId: problemId) ?? store.state.currentProblemIndex
+        selectedTab = .practice
     }
 
     /// Deep-link routing (e.g., `lemma://practice?index=2`, `lemma://mistakes`, `lemma://settings`).

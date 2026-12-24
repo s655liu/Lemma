@@ -17,10 +17,14 @@ struct PracticeView: View {
 
     private var queue: [MathProblem] { store.state.queue }
 
+    private var normalizedIndex: Int {
+        guard !queue.isEmpty else { return 0 }
+        return ((practiceIndex % queue.count) + queue.count) % queue.count
+    }
+
     private var currentProblem: MathProblem? {
         guard !queue.isEmpty else { return nil }
-        let safe = ((practiceIndex % queue.count) + queue.count) % queue.count
-        return queue[safe]
+        return queue[normalizedIndex]
     }
 
     var body: some View {
@@ -60,7 +64,7 @@ struct PracticeView: View {
                                     .buttonStyle(.plain)
                                     .accessibilityLabel("Previous problem")
 
-                                    Text(String(format: "%02d / %02d", (practiceIndex % max(1, queue.count)) + 1, queue.count))
+                                    Text(String(format: "%02d / %02d", normalizedIndex + 1, max(1, queue.count)))
                                         .font(ChalkFont.mono(13, weight: .semibold))
                                         .monospacedDigit()
                                         .foregroundStyle(ChalkPalette.inkSecondary)
@@ -189,6 +193,9 @@ struct PracticeView: View {
                     withAnimation(.easeOut(duration: 0.25)) {
                         proxy.scrollTo("practice-top", anchor: .top)
                     }
+                }
+                .onChange(of: practiceIndex) { _, _ in
+                    resetWorksheetState()
                 }
                 .onDisappear {
                     advanceTask?.cancel()
@@ -352,13 +359,21 @@ struct PracticeView: View {
         }
     }
 
-    private func stepProblem(by delta: Int) {
+    private func resetWorksheetState() {
         advanceTask?.cancel()
-        guard !queue.isEmpty else { return }
-        practiceIndex = ((practiceIndex + delta) % queue.count + queue.count) % queue.count
         selectedOption = nil
         typedAnswer = ""
         isRevealed = false
         feedback = nil
+    }
+
+    private func stepProblem(by delta: Int) {
+        guard !queue.isEmpty else { return }
+        let nextIndex = ((practiceIndex + delta) % queue.count + queue.count) % queue.count
+        if nextIndex == practiceIndex {
+            resetWorksheetState()
+        } else {
+            practiceIndex = nextIndex
+        }
     }
 }
