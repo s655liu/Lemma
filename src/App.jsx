@@ -12,7 +12,7 @@ import OnboardingFlow from './components/OnboardingFlow';
 import LockScreen from './components/LockScreen';
 import MainApp from './components/MainApp';
 import { loadAppState, saveAppState } from './store/appStore';
-import { generateProblemQueue } from './engine/proceduralEngine';
+import { fetchProblemQueueWithFallback } from './lib/problemRepository';
 import './styles/index.css';
 
 const NAV_ITEMS = [
@@ -36,6 +36,41 @@ export default function App() {
     saveAppState(appState);
   }, [appState]);
 
+  const hydratedKeyRef = useRef('');
+
+  // Hydrate initial queue asynchronously if user is already onboarded with a procedural bootstrap queue
+  useEffect(() => {
+    if (!appState.isOnboarded) return;
+    const isBootstrapQueue =
+      !appState.queue.length ||
+      (appState.preferences.level !== 'foundations' &&
+        appState.queue.every((p) => String(p.id).startsWith('hs_proc_')));
+    if (!isBootstrapQueue) return;
+
+    const key = `${appState.preferences.level}|${appState.preferences.category}|${(appState.preferences.subjects || []).join(',')}`;
+    if (hydratedKeyRef.current === key) return;
+    hydratedKeyRef.current = key;
+
+    let cancelled = false;
+    fetchProblemQueueWithFallback({
+      level: appState.preferences.level,
+      category: appState.preferences.category,
+      subjects: appState.preferences.subjects || [],
+      count: 10
+    }).then((freshQueue) => {
+      if (cancelled || !freshQueue.length) return;
+      setAppState((prev) => ({
+        ...prev,
+        queue: freshQueue,
+        currentProblemIndex: 0
+      }));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [appState.isOnboarded, appState.preferences.level, appState.preferences.category, appState.preferences.subjects, appState.queue]);
+
   useLayoutEffect(() => {
     if (!appState.isOnboarded) return;
     const updateNavPill = () => {
@@ -53,7 +88,7 @@ export default function App() {
     return () => window.removeEventListener('resize', updateNavPill);
   }, [activeView, appState.isOnboarded, appState.mistakeBank.length]);
 
-  const handleOnboardingComplete = (preferences) => {
+  const handleOnboardingComplete = async (preferences) => {
     const mergedPreferences = {
       ...appState.preferences,
       ...preferences,
@@ -61,12 +96,12 @@ export default function App() {
       notificationsEnabled: appState.preferences?.notificationsEnabled ?? true,
       quietHoursEnabled: appState.preferences?.quietHoursEnabled ?? true
     };
-    const freshQueue = generateProblemQueue(
-      mergedPreferences.level,
-      mergedPreferences.category,
-      10,
-      mergedPreferences.subjects || []
-    );
+    const freshQueue = await fetchProblemQueueWithFallback({
+      level: mergedPreferences.level,
+      category: mergedPreferences.category,
+      subjects: mergedPreferences.subjects || [],
+      count: 10
+    });
     setAppState((prev) => ({
       ...prev,
       isOnboarded: true,

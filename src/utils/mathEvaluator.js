@@ -1,49 +1,71 @@
 import DOMPurify from 'dompurify';
 
 // 1. SMART MATHEMATICAL EQUIVALENCE CHECKER
+const STRICT_NUMBER_RE = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+
+function normalizeMathAnswer(str) {
+  return (str ?? '')
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[−–]/g, '-')
+    .replace(/π/g, 'pi')
+    .replace(/×/g, '*');
+}
+
+function stripVariablePrefix(str) {
+  return str.replace(/^[a-z]=/i, '');
+}
+
+function parseStrictNumericValue(str) {
+  if (!str) return null;
+  if (str.includes('/')) {
+    const parts = str.split('/');
+    if (parts.length === 2 && STRICT_NUMBER_RE.test(parts[0]) && STRICT_NUMBER_RE.test(parts[1])) {
+      const num = Number(parts[0]);
+      const den = Number(parts[1]);
+      if (Number.isFinite(num) && Number.isFinite(den) && den !== 0) {
+        return num / den;
+      }
+    }
+    return null;
+  }
+  if (!STRICT_NUMBER_RE.test(str)) return null;
+  const num = Number(str);
+  return Number.isFinite(num) ? num : null;
+}
+
 export function evaluateMathEquivalence(userStr, correctStr, acceptableList = []) {
   if (!userStr || typeof userStr !== 'string') return false;
 
-  const cleanUser = userStr.trim().toLowerCase();
-  const cleanCorrect = (correctStr || '').toString().trim().toLowerCase();
+  const cleanUser = normalizeMathAnswer(userStr);
+  if (!cleanUser) return false;
+  const cleanCorrect = normalizeMathAnswer(correctStr);
 
   if (cleanUser === cleanCorrect) return true;
 
-  const normAcceptable = acceptableList.map((a) => a.toString().trim().toLowerCase());
+  const normAcceptable = acceptableList.map((a) => normalizeMathAnswer(a));
   if (normAcceptable.includes(cleanUser)) return true;
 
-  const stripPrefix = (str) => str.replace(/^[a-z]\s*=\s*/i, '').trim();
-  const strippedUser = stripPrefix(cleanUser);
-  const strippedCorrect = stripPrefix(cleanCorrect);
+  const strippedUser = stripVariablePrefix(cleanUser);
+  const strippedCorrect = stripVariablePrefix(cleanCorrect);
 
   if (strippedUser === strippedCorrect) return true;
+  if (normAcceptable.some((acc) => stripVariablePrefix(acc) === strippedUser)) return true;
 
-  const parseVal = (str) => {
-    if (str.includes('/')) {
-      const parts = str.split('/');
-      if (parts.length === 2) {
-        const num = parseFloat(parts[0]);
-        const den = parseFloat(parts[1]);
-        if (!isNaN(num) && !isNaN(den) && den !== 0) {
-          return num / den;
-        }
-      }
-    }
-    const num = parseFloat(str);
-    return isNaN(num) ? null : num;
-  };
+  const userNum = parseStrictNumericValue(strippedUser);
+  if (userNum === null) return false;
 
-  const userNum = parseVal(strippedUser);
-  const correctNum = parseVal(strippedCorrect);
-
-  if (userNum !== null && correctNum !== null) {
-    if (Math.abs(userNum - correctNum) < 0.005) return true;
+  const correctNum = parseStrictNumericValue(strippedCorrect);
+  if (correctNum !== null && Math.abs(userNum - correctNum) < 0.005) {
+    return true;
   }
 
-  for (const acc of acceptableList) {
-    const accNum = parseVal(stripPrefix(acc.toString().trim().toLowerCase()));
-    if (userNum !== null && accNum !== null) {
-      if (Math.abs(userNum - accNum) < 0.005) return true;
+  for (const acc of normAcceptable) {
+    const accNum = parseStrictNumericValue(stripVariablePrefix(acc));
+    if (accNum !== null && Math.abs(userNum - accNum) < 0.005) {
+      return true;
     }
   }
 
@@ -434,7 +456,7 @@ function typesetScriptsOnly(rawText) {
   return out;
 }
 
-function typesetMathToHtml(rawText, allowFractions = true) {
+export function typesetMathToHtml(rawText, allowFractions = true) {
   if (!allowFractions || !rawText.includes('/')) {
     return typesetScriptsOnly(rawText);
   }

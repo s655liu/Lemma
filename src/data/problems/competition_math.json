@@ -4,18 +4,28 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 1,
     "prompt": "In right triangle ABC shown below, ∠C = 90°, AC = 6, and BC = 8. What is the length of hypotenuse AB?",
     "shortPrompt": "Right △ABC: AC=6, BC=8. AB = ?",
     "hasDiagram": true,
     "diagram": {
       "type": "right_triangle",
       "alt": "Right triangle ABC with right angle at C, AC = 6, BC = 8, hypotenuse AB unknown",
-      "vertices": ["A", "B", "C"],
+      "vertices": [
+        "A",
+        "B",
+        "C"
+      ],
       "legA": "6",
       "legB": "8",
       "hypotenuse": "?"
     },
-    "options": ["9", "10", "12", "14"],
+    "options": [
+      "9",
+      "10",
+      "12",
+      "14"
+    ],
     "correctIndex": 1,
     "correctAnswer": "10",
     "explanation": "By the Pythagorean Theorem: AB² = AC² + BC² = 6² + 8² = 36 + 64 = 100 ⟹ AB = 10."
@@ -25,9 +35,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 1,
     "prompt": "How many positive integers less than 100 are divisible by either 3 or 5 (or both)?",
     "shortPrompt": "Count integers < 100 div by 3 or 5",
-    "options": ["44", "46", "47", "52"],
+    "options": [
+      "44",
+      "46",
+      "47",
+      "52"
+    ],
     "correctIndex": 1,
     "correctAnswer": "46",
     "explanation": "Floor(99/3) = 33, Floor(99/5) = 19, Floor(99/15) = 6. By the Principle of Inclusion-Exclusion: 33 + 19 - 6 = 46.",
@@ -38,18 +54,28 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 1,
     "prompt": "What is the radius of the inscribed circle (inradius) of a right triangle with legs 5 and 12?",
     "shortPrompt": "Inradius of 5-12-13 right triangle",
     "hasDiagram": true,
     "diagram": {
       "type": "right_triangle",
       "alt": "Right triangle ABC with legs 5 and 12 and hypotenuse 13",
-      "vertices": ["A", "B", "C"],
+      "vertices": [
+        "A",
+        "B",
+        "C"
+      ],
       "legA": "5",
       "legB": "12",
       "hypotenuse": "13"
     },
-    "options": ["1", "2", "2.5", "3"],
+    "options": [
+      "1",
+      "2",
+      "2.5",
+      "3"
+    ],
     "correctIndex": 1,
     "correctAnswer": "2",
     "explanation": "Hypotenuse is √(5² + 12²) = 13. For a right triangle, inradius r = (a + b - c)/2 = (5 + 12 - 13)/2 = 2."
@@ -59,9 +85,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 2,
     "prompt": "A triangle has side lengths 13, 14, and 15. What is its area?",
     "shortPrompt": "Area of a 13-14-15 triangle",
-    "options": ["72", "84", "91", "98"],
+    "options": [
+      "72",
+      "84",
+      "91",
+      "98"
+    ],
     "correctIndex": 1,
     "correctAnswer": "84",
     "explanation": "Semiperimeter s = (13 + 14 + 15)/2 = 21. By Heron's Formula, Area = √(21 · 8 · 7 · 6) = √7056 = 84.",
@@ -72,9 +104,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 1,
     "prompt": "In △ABC, points D and E are midpoints of AB and AC. If the area of △ADE is 9, what is the area of trapezoid BDEC?",
     "shortPrompt": "Midsegment DE: Area(△ADE)=9, Area(BDEC)=?",
-    "options": ["18", "24", "27", "36"],
+    "options": [
+      "18",
+      "24",
+      "27",
+      "36"
+    ],
     "correctIndex": 2,
     "correctAnswer": "27",
     "explanation": "△ADE ~ △ABC with side ratio 1:2, so Area(△ABC) = 4 · 9 = 36. Therefore Area(BDEC) = 36 - 9 = 27.",
@@ -85,6 +123,7 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 2,
     "prompt": "The shaded 90° sector has radius r = 8. What is the area of the circular segment formed by subtracting the right triangle OAB from the sector?",
     "shortPrompt": "90° sector, r = 8: area of sector minus triangle",
     "hasDiagram": true,
@@ -95,7 +134,12 @@
       "angleDeg": 90,
       "angleLabel": "90°"
     },
-    "options": ["16π - 32", "16π - 16", "32π - 32", "8π - 16"],
+    "options": [
+      "16π - 32",
+      "16π - 16",
+      "32π - 32",
+      "8π - 16"
+    ],
     "correctIndex": 0,
     "correctAnswer": "16π - 32",
     "explanation": "Sector area = (90/360)π(8²) = 16π. Right triangle area = (1/2)(8)(8) = 32. Segment area = 16π - 32."
@@ -105,9 +149,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 1,
     "prompt": "Two chords of a circle intersect inside the circle. One chord is split into segments of length 4 and 9; the other into segments of length 6 and x. Find x.",
     "shortPrompt": "Intersecting chords: 4 · 9 = 6 · x, x = ?",
-    "options": ["4", "5", "6", "8"],
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
     "correctIndex": 2,
     "correctAnswer": "6",
     "explanation": "By Power of a Point (Intersecting Chords Theorem), 4 × 9 = 6 × x ⟹ 36 = 6x ⟹ x = 6.",
@@ -118,9 +168,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 1,
     "prompt": "What is the circumradius R of a right triangle whose legs have lengths 9 and 12?",
     "shortPrompt": "Circumradius of 9-12-15 right triangle",
-    "options": ["6", "7.5", "9", "10.5"],
+    "options": [
+      "6",
+      "7.5",
+      "9",
+      "10.5"
+    ],
     "correctIndex": 1,
     "correctAnswer": "7.5",
     "explanation": "Hypotenuse c = √(9² + 12²) = 15. For any right triangle, the circumradius is half the hypotenuse: R = 15/2 = 7.5.",
@@ -131,9 +187,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Geometry & Triangles",
+    "difficulty": 2,
     "prompt": "In △ABC, angle bisector AD meets BC at D. If AB = 6, AC = 9, and BC = 10, what is the length of BD?",
     "shortPrompt": "Angle bisector AD: AB=6, AC=9, BC=10. BD=?",
-    "options": ["3", "4", "5", "6"],
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
     "correctIndex": 1,
     "correctAnswer": "4",
     "explanation": "By the Angle Bisector Theorem, BD / DC = AB / AC = 6/9 = 2/3. Thus BD = (2/5) × 10 = 4.",
@@ -144,9 +206,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 1,
     "prompt": "How many positive divisors does 360 have?",
     "shortPrompt": "Number of positive divisors of 360",
-    "options": ["18", "20", "24", "30"],
+    "options": [
+      "18",
+      "20",
+      "24",
+      "30"
+    ],
     "correctIndex": 2,
     "correctAnswer": "24",
     "explanation": "Prime factorization: 360 = 2³ × 3² × 5¹. Number of divisors = (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
@@ -157,9 +225,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 1,
     "prompt": "What is the units (last) digit of 7²⁰²⁶?",
     "shortPrompt": "Units digit of 7²⁰²⁶",
-    "options": ["1", "3", "7", "9"],
+    "options": [
+      "1",
+      "3",
+      "7",
+      "9"
+    ],
     "correctIndex": 3,
     "correctAnswer": "9",
     "explanation": "Units digits of powers of 7 cycle every 4: 7, 9, 3, 1. Since 2026 ≡ 2 (mod 4), 7²⁰²⁶ ends in 9.",
@@ -170,9 +244,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 2,
     "prompt": "How many trailing zeros are at the end of 50! (50 factorial)?",
     "shortPrompt": "Trailing zeros in 50!",
-    "options": ["10", "11", "12", "14"],
+    "options": [
+      "10",
+      "11",
+      "12",
+      "14"
+    ],
     "correctIndex": 2,
     "correctAnswer": "12",
     "explanation": "By Legendre's formula, factors of 5 in 50! equal Floor(50/5) + Floor(50/25) = 10 + 2 = 12.",
@@ -183,9 +263,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 2,
     "prompt": "How many ordered triples of positive integers (a, b, c) satisfy a + b + c = 10?",
     "shortPrompt": "Positive integer solutions to a + b + c = 10",
-    "options": ["28", "36", "45", "66"],
+    "options": [
+      "28",
+      "36",
+      "45",
+      "66"
+    ],
     "correctIndex": 1,
     "correctAnswer": "36",
     "explanation": "By Stars and Bars for positive integers, there are C(10 - 1, 3 - 1) = C(9, 2) = (9 × 8)/2 = 36 solutions.",
@@ -196,9 +282,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 2,
     "prompt": "What is the remainder when 2¹⁰⁰ is divided by 7?",
     "shortPrompt": "2¹⁰⁰ mod 7 = ?",
-    "options": ["1", "2", "4", "6"],
+    "options": [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
     "correctIndex": 1,
     "correctAnswer": "2",
     "explanation": "Since 2³ = 8 ≡ 1 (mod 7), 2¹⁰⁰ = (2³)³³ × 2¹ ≡ 1³³ × 2 = 2 (mod 7).",
@@ -209,9 +301,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 1,
     "prompt": "How many distinct paths move only right or up from (0, 0) to (4, 3) on a grid?",
     "shortPrompt": "Grid paths from (0,0) to (4,3)",
-    "options": ["21", "28", "35", "42"],
+    "options": [
+      "21",
+      "28",
+      "35",
+      "42"
+    ],
     "correctIndex": 2,
     "correctAnswer": "35",
     "explanation": "Every path has 7 steps (4 right, 3 up). Number of paths = C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) = 35.",
@@ -222,9 +320,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Combinatorics & Number Theory",
+    "difficulty": 2,
     "prompt": "What is the smallest positive integer n such that n ≡ 2 (mod 3), n ≡ 3 (mod 5), and n ≡ 2 (mod 7)?",
     "shortPrompt": "Smallest n ≡ 2(mod 3), 3(mod 5), 2(mod 7)",
-    "options": ["23", "38", "53", "68"],
+    "options": [
+      "23",
+      "38",
+      "53",
+      "68"
+    ],
     "correctIndex": 0,
     "correctAnswer": "23",
     "explanation": "From n ≡ 2 (mod 3) and n ≡ 2 (mod 7), n ≡ 2 (mod 21). Testing 2, 23: 23 = 4(5) + 3 ≡ 3 (mod 5). Thus n = 23.",
@@ -235,9 +339,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 1,
     "prompt": "For positive real x, what is the minimum possible value of x + 9/x?",
     "shortPrompt": "Min of x + 9/x for x > 0",
-    "options": ["3", "6", "9", "10"],
+    "options": [
+      "3",
+      "6",
+      "9",
+      "10"
+    ],
     "correctIndex": 1,
     "correctAnswer": "6",
     "explanation": "By AM-GM, (x + 9/x)/2 ≥ √(x · 9/x) = 3 ⟹ x + 9/x ≥ 6, with equality at x = 3.",
@@ -248,9 +358,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 2,
     "prompt": "If real numbers x and y satisfy x² + y² = 25, what is the maximum possible value of 3x + 4y?",
     "shortPrompt": "x² + y² = 25, max(3x + 4y) = ?",
-    "options": ["20", "25", "30", "35"],
+    "options": [
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
     "correctIndex": 1,
     "correctAnswer": "25",
     "explanation": "By Cauchy-Schwarz, (3x + 4y)² ≤ (3² + 4²)(x² + y²) = 25 × 25 = 625 ⟹ 3x + 4y ≤ 25.",
@@ -261,9 +377,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 1,
     "prompt": "For positive real numbers a, b, c with a + b + c = 12, what is the maximum possible value of abc?",
     "shortPrompt": "a + b + c = 12 (a,b,c > 0), max(abc) = ?",
-    "options": ["36", "48", "64", "72"],
+    "options": [
+      "36",
+      "48",
+      "64",
+      "72"
+    ],
     "correctIndex": 2,
     "correctAnswer": "64",
     "explanation": "By AM-GM, (abc)^(1/3) ≤ (a + b + c)/3 = 4 ⟹ abc ≤ 4³ = 64, achieved at a = b = c = 4.",
@@ -274,9 +396,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 1,
     "prompt": "If x + y = 10 for real x and y, what is the minimum possible value of x² + y²?",
     "shortPrompt": "x + y = 10, min(x² + y²) = ?",
-    "options": ["25", "40", "50", "100"],
+    "options": [
+      "25",
+      "40",
+      "50",
+      "100"
+    ],
     "correctIndex": 2,
     "correctAnswer": "50",
     "explanation": "By Cauchy-Schwarz (QM-AM), (x² + y²)(1² + 1²) ≥ (x + y)² = 100 ⟹ x² + y² ≥ 50, with equality at x = y = 5.",
@@ -287,9 +415,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 2,
     "prompt": "For positive real numbers a and b, what is the minimum possible value of (a + b)(1/a + 4/b)?",
     "shortPrompt": "Min of (a + b)(1/a + 4/b) for a, b > 0",
-    "options": ["6", "8", "9", "10"],
+    "options": [
+      "6",
+      "8",
+      "9",
+      "10"
+    ],
     "correctIndex": 2,
     "correctAnswer": "9",
     "explanation": "By Cauchy-Schwarz, (a + b)(1/a + 4/b) ≥ (√1 + √4)² = (1 + 2)² = 9, attained when b = 2a.",
@@ -300,9 +434,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 2,
     "prompt": "What is the minimum value of f(x) = |x - 1| + |x - 5| + |x - 9| over all real numbers x?",
     "shortPrompt": "Min of |x - 1| + |x - 5| + |x - 9|",
-    "options": ["6", "8", "9", "10"],
+    "options": [
+      "6",
+      "8",
+      "9",
+      "10"
+    ],
     "correctIndex": 1,
     "correctAnswer": "8",
     "explanation": "The sum of absolute deviations is minimized at the median x = 5: |5 - 1| + |5 - 5| + |5 - 9| = 4 + 0 + 4 = 8.",
@@ -313,9 +453,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 1,
     "prompt": "For all real numbers x and y, what is the minimum value of x² - 4x + y² + 6y + 20?",
     "shortPrompt": "Min of x² - 4x + y² + 6y + 20",
-    "options": ["5", "7", "9", "13"],
+    "options": [
+      "5",
+      "7",
+      "9",
+      "13"
+    ],
     "correctIndex": 1,
     "correctAnswer": "7",
     "explanation": "Complete the squares: (x - 2)² + (y + 3)² + 20 - 4 - 9 = (x - 2)² + (y + 3)² + 7 ≥ 7.",
@@ -326,9 +472,15 @@
     "level": "highschool",
     "category": "High School Competition (AMC/AIME)",
     "subject": "Advanced Inequalities",
+    "difficulty": 1,
     "prompt": "For positive real numbers x and y with xy = 16, what is the minimum possible value of x + 4y?",
     "shortPrompt": "xy = 16 (x,y > 0), min(x + 4y) = ?",
-    "options": ["8", "12", "16", "20"],
+    "options": [
+      "8",
+      "12",
+      "16",
+      "20"
+    ],
     "correctIndex": 2,
     "correctAnswer": "16",
     "explanation": "By AM-GM, x + 4y ≥ 2√(4xy) = 2√64 = 16, with equality when x = 4y (x = 8, y = 2).",
@@ -339,9 +491,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 2,
     "prompt": "Let A be an n × n real matrix such that A³ = A + I. What is the sign of det(A)?",
     "shortPrompt": "A³ = A + I (real A) ⟹ det(A) is?",
-    "options": ["> 0", "< 0", "= 0", "Cannot be determined"],
+    "options": [
+      "> 0",
+      "< 0",
+      "= 0",
+      "Cannot be determined"
+    ],
     "correctIndex": 0,
     "correctAnswer": "> 0",
     "explanation": "Eigenvalues λ satisfy λ³ - λ - 1 = 0, which has one real root r ≈ 1.325 > 0 and one complex conjugate pair z, z̄. Since A is real, non-real eigenvalues occur in conjugate pairs with product |z|² > 0, and every real eigenvalue is r > 0. Thus det(A) > 0.",
@@ -352,6 +510,7 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 2,
     "prompt": "In the diagram below, a parabola y = x² intersects a line at x = -1 and x = 2. Find the shaded area between them.",
     "shortPrompt": "Area between y = x² and line on [-1, 2]",
     "hasDiagram": true,
@@ -363,7 +522,12 @@
       "curveLabel": "y = x²",
       "lineLabel": "y = x + 2"
     },
-    "options": ["3.5", "4.5", "5.0", "6.0"],
+    "options": [
+      "3.5",
+      "4.5",
+      "5.0",
+      "6.0"
+    ],
     "correctIndex": 1,
     "correctAnswer": "4.5",
     "explanation": "Line eq: y = x + 2. Area = ∫_{-1}^{2} (x + 2 - x²) dx = [x²/2 + 2x - x³/3]_{-1}^{2} = (2 + 4 - 8/3) - (1/2 - 2 + 1/3) = 9/2 = 4.5."
@@ -373,9 +537,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 1,
     "prompt": "Let A and B be n × n matrices over ℂ. What is tr(AB - BA)?",
     "shortPrompt": "Trace of commutator AB - BA",
-    "options": ["0", "1", "n", "Depends on A and B"],
+    "options": [
+      "0",
+      "1",
+      "n",
+      "Depends on A and B"
+    ],
     "correctIndex": 0,
     "correctAnswer": "0",
     "explanation": "By linearity and cyclic invariance of trace, tr(AB - BA) = tr(AB) - tr(BA) = 0.",
@@ -386,9 +556,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 2,
     "prompt": "Let A be a 3 × 3 real skew-symmetric matrix (Aᵀ = -A). What is det(A)?",
     "shortPrompt": "det(A) for 3×3 skew-symmetric A",
-    "options": ["0", "1", "-1", "Can be any real number"],
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "Can be any real number"
+    ],
     "correctIndex": 0,
     "correctAnswer": "0",
     "explanation": "det(A) = det(Aᵀ) = det(-A) = (-1)³ det(A) = -det(A) ⟹ 2 det(A) = 0 ⟹ det(A) = 0.",
@@ -399,9 +575,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 1,
     "prompt": "In a finite group G of order 35, what are the only possible orders of a non-identity proper subgroup H?",
     "shortPrompt": "Proper subgroup orders of |G| = 35",
-    "options": ["5 or 7", "3 or 5", "7 or 15", "5, 7, or 10"],
+    "options": [
+      "5 or 7",
+      "3 or 5",
+      "7 or 15",
+      "5, 7, or 10"
+    ],
     "correctIndex": 0,
     "correctAnswer": "5 or 7",
     "explanation": "By Lagrange's Theorem, |H| divides |G| = 35 = 5 × 7. The only proper non-trivial divisors are 5 and 7.",
@@ -412,9 +594,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 1,
     "prompt": "How many generators does the cyclic group ℤ/12ℤ have?",
     "shortPrompt": "Number of generators of ℤ/12ℤ",
-    "options": ["2", "4", "6", "8"],
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
     "correctIndex": 1,
     "correctAnswer": "4",
     "explanation": "Generators of ℤ/12ℤ are integers k ∈ {1,…,11} coprime to 12: φ(12) = 12(1 - 1/2)(1 - 1/3) = 4 (namely 1, 5, 7, 11).",
@@ -425,9 +613,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 1,
     "prompt": "Let u, v ∈ ℝⁿ be column vectors with vᵀu = 5. What is the trace of the rank-1 matrix M = uvᵀ?",
     "shortPrompt": "vᵀu = 5, tr(uvᵀ) = ?",
-    "options": ["0", "1", "5", "5n"],
+    "options": [
+      "0",
+      "1",
+      "5",
+      "5n"
+    ],
     "correctIndex": 2,
     "correctAnswer": "5",
     "explanation": "By cyclic invariance of trace, tr(uvᵀ) = tr(vᵀu) = vᵀu = 5.",
@@ -438,9 +632,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 1,
     "prompt": "If A is a real n × n matrix with A² = I and A has rank n, what are the only possible values of det(A)?",
     "shortPrompt": "A² = I ⟹ possible values of det(A)",
-    "options": ["1 only", "-1 only", "1 or -1", "0 or 1"],
+    "options": [
+      "1 only",
+      "-1 only",
+      "1 or -1",
+      "0 or 1"
+    ],
     "correctIndex": 2,
     "correctAnswer": "1 or -1",
     "explanation": "Taking determinants gives det(A²) = [det(A)]² = det(I) = 1 ⟹ det(A) ∈ {1, -1}.",
@@ -451,9 +651,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Abstract Algebra & Matrices",
+    "difficulty": 2,
     "prompt": "In the polynomial ring ℚ[x], what is the remainder when x¹⁰⁰ - 2x⁵¹ + 1 is divided by x² - 1?",
     "shortPrompt": "(x¹⁰⁰ - 2x⁵¹ + 1) mod (x² - 1)",
-    "options": ["2 - 2x", "2x - 2", "0", "2 + 2x"],
+    "options": [
+      "2 - 2x",
+      "2x - 2",
+      "0",
+      "2 + 2x"
+    ],
     "correctIndex": 0,
     "correctAnswer": "2 - 2x",
     "explanation": "Write P(x) = Q(x)(x² - 1) + ax + b. At x = 1: P(1) = 0 = a + b. At x = -1: P(-1) = 1 - 2(-1) + 1 = 4 = -a + b. Solving gives b = 2, a = -2, so remainder is 2 - 2x.",
@@ -464,9 +670,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 1,
     "prompt": "What is the eccentricity e of the ellipse x²/25 + y²/16 = 1?",
     "shortPrompt": "Eccentricity of x²/25 + y²/16 = 1",
-    "options": ["3/5", "4/5", "3/4", "√41/5"],
+    "options": [
+      "3/5",
+      "4/5",
+      "3/4",
+      "√41/5"
+    ],
     "correctIndex": 0,
     "correctAnswer": "3/5",
     "explanation": "Here a² = 25, b² = 16, so c = √(a² - b²) = √9 = 3. Eccentricity e = c/a = 3/5.",
@@ -477,9 +689,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 1,
     "prompt": "What is the focal distance c (from center to either focus) of the hyperbola x²/9 - y²/16 = 1?",
     "shortPrompt": "Focal distance c of x²/9 - y²/16 = 1",
-    "options": ["√7", "4", "5", "7"],
+    "options": [
+      "√7",
+      "4",
+      "5",
+      "7"
+    ],
     "correctIndex": 2,
     "correctAnswer": "5",
     "explanation": "For a hyperbola x²/a² - y²/b² = 1, c² = a² + b² = 9 + 16 = 25 ⟹ c = 5.",
@@ -490,6 +708,7 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 2,
     "prompt": "The shaded lattice triangle has vertices at (0, 0), (0, 6), and (8, 0). By Pick's Theorem (A = I + B/2 - 1), how many strictly interior lattice points I lie inside it?",
     "shortPrompt": "Interior lattice points of triangle (0,0)-(0,6)-(8,0)",
     "hasDiagram": true,
@@ -499,7 +718,12 @@
       "pointA": "(0, 6)",
       "pointB": "(8, 0)"
     },
-    "options": ["15", "16", "17", "18"],
+    "options": [
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
     "correctIndex": 2,
     "correctAnswer": "17",
     "explanation": "Area A = (1/2)(8)(6) = 24. Boundary lattice points B = 6 + 8 + gcd(8, 6) = 16. By Pick's Theorem: I = A - B/2 + 1 = 24 - 8 + 1 = 17."
@@ -509,9 +733,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 1,
     "prompt": "What is the length of the latus rectum of the parabola y² = 12x?",
     "shortPrompt": "Latus rectum of parabola y² = 12x",
-    "options": ["3", "6", "12", "24"],
+    "options": [
+      "3",
+      "6",
+      "12",
+      "24"
+    ],
     "correctIndex": 2,
     "correctAnswer": "12",
     "explanation": "In standard form y² = 4px, 4p = 12. The latus rectum length is |4p| = 12.",
@@ -522,9 +752,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 1,
     "prompt": "What is the shortest distance from the point (1, 2) to the line 3x + 4y - 1 = 0?",
     "shortPrompt": "Distance from (1, 2) to 3x + 4y - 1 = 0",
-    "options": ["1", "2", "10/7", "12/5"],
+    "options": [
+      "1",
+      "2",
+      "10/7",
+      "12/5"
+    ],
     "correctIndex": 1,
     "correctAnswer": "2",
     "explanation": "Distance = |3(1) + 4(2) - 1| / √(3² + 4²) = |3 + 8 - 1| / 5 = 10/5 = 2.",
@@ -535,9 +771,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 1,
     "prompt": "What is the area of the ellipse x²/9 + y²/4 = 1?",
     "shortPrompt": "Area of ellipse x²/9 + y²/4 = 1",
-    "options": ["6π", "12π", "13π", "36π"],
+    "options": [
+      "6π",
+      "12π",
+      "13π",
+      "36π"
+    ],
     "correctIndex": 0,
     "correctAnswer": "6π",
     "explanation": "Semi-axes are a = 3 and b = 2. Area of an ellipse is πab = π(3)(2) = 6π.",
@@ -548,9 +790,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Coordinate Geometry & Conics",
+    "difficulty": 1,
     "prompt": "For what value of c is the line y = x + c tangent to the parabola y = x²?",
     "shortPrompt": "y = x + c tangent to y = x², c = ?",
-    "options": ["-1/4", "-1/2", "1/4", "1/2"],
+    "options": [
+      "-1/4",
+      "-1/2",
+      "1/4",
+      "1/2"
+    ],
     "correctIndex": 0,
     "correctAnswer": "-1/4",
     "explanation": "Setting x² = x + c gives x² - x - c = 0. Tangency requires Δ = 1 + 4c = 0 ⟹ c = -1/4.",
@@ -561,9 +809,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 1,
     "prompt": "Let ω = e^(2πi/5) be a primitive 5th root of unity. What is 1 + ω + ω² + ω³ + ω⁴?",
     "shortPrompt": "Sum of all 5th roots of unity",
-    "options": ["0", "1", "-1", "5"],
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "5"
+    ],
     "correctIndex": 0,
     "correctAnswer": "0",
     "explanation": "Since ω⁵ = 1 and ω ≠ 1, 1 + ω + ω² + ω³ + ω⁴ = (ω⁵ - 1)/(ω - 1) = 0.",
@@ -574,9 +828,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "What is the principal value of i^i (using principal argument Arg(i) = π/2)?",
     "shortPrompt": "Principal value of i^i",
-    "options": ["e^(-π/2)", "e^(π/2)", "-1", "i"],
+    "options": [
+      "e^(-π/2)",
+      "e^(π/2)",
+      "-1",
+      "i"
+    ],
     "correctIndex": 0,
     "correctAnswer": "e^(-π/2)",
     "explanation": "Write i = e^(iπ/2). Then i^i = (e^(iπ/2))^i = e^(i² π/2) = e^(-π/2).",
@@ -587,9 +847,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "What is the residue of f(z) = 1 / (z² - 1) at the simple pole z = 1?",
     "shortPrompt": "Res(1/(z² - 1), z = 1) = ?",
-    "options": ["-1/2", "1/2", "1", "2"],
+    "options": [
+      "-1/2",
+      "1/2",
+      "1",
+      "2"
+    ],
     "correctIndex": 1,
     "correctAnswer": "1/2",
     "explanation": "Res(f, 1) = lim(z→1) (z - 1) / ((z - 1)(z + 1)) = lim(z→1) 1 / (z + 1) = 1/2.",
@@ -600,9 +866,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "Evaluate the contour integral ∮_{|z|=2} (1 / (z - 1)) dz traversed counterclockwise.",
     "shortPrompt": "∮_{|z|=2} (1/(z - 1)) dz = ?",
-    "options": ["0", "πi", "2πi", "4πi"],
+    "options": [
+      "0",
+      "πi",
+      "2πi",
+      "4πi"
+    ],
     "correctIndex": 2,
     "correctAnswer": "2πi",
     "explanation": "The simple pole z = 1 lies inside |z| = 2 with residue 1. By Cauchy's Integral Formula, the integral is 2πi(1) = 2πi.",
@@ -613,9 +885,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "Evaluate the infinite series ∑_{n=1}^{∞} n / 2ⁿ.",
     "shortPrompt": "∑_{n=1}^{∞} n / 2ⁿ = ?",
-    "options": ["1", "2", "3", "4"],
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "correctIndex": 1,
     "correctAnswer": "2",
     "explanation": "For |x| < 1, ∑_{n=1}^{∞} n xⁿ = x / (1 - x)². Setting x = 1/2 yields (1/2) / (1/4) = 2.",
@@ -626,9 +904,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "Evaluate the telescoping series ∑_{n=1}^{∞} 1 / (n(n + 2)).",
     "shortPrompt": "∑_{n=1}^{∞} 1/(n(n + 2)) = ?",
-    "options": ["1/2", "3/4", "1", "3/2"],
+    "options": [
+      "1/2",
+      "3/4",
+      "1",
+      "3/2"
+    ],
     "correctIndex": 1,
     "correctAnswer": "3/4",
     "explanation": "Partial fractions: 1/(n(n+2)) = (1/2)[1/n - 1/(n+2)]. Telescoping leaves (1/2)(1 + 1/2) = 3/4.",
@@ -639,9 +923,15 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "If f(z) = u(x, y) + i v(x, y) is holomorphic on ℂ with u(x, y) = x² - y², which harmonic conjugate v(x, y) satisfies v(0, 0) = 0?",
     "shortPrompt": "Harmonic conjugate of u = x² - y² with v(0,0) = 0",
-    "options": ["2xy", "-2xy", "x² + y²", "xy"],
+    "options": [
+      "2xy",
+      "-2xy",
+      "x² + y²",
+      "xy"
+    ],
     "correctIndex": 0,
     "correctAnswer": "2xy",
     "explanation": "By Cauchy-Riemann, v_y = u_x = 2x and v_x = -u_y = 2y. Integrating with v(0, 0) = 0 gives v(x, y) = 2xy (f(z) = z²).",
@@ -652,12 +942,607 @@
     "level": "university",
     "category": "University Competition (Putnam/IMC)",
     "subject": "Complex Analysis & Series",
+    "difficulty": 2,
     "prompt": "What is the radius of convergence R of the complex power series ∑_{n=0}^{∞} zⁿ / (1 + i)ⁿ?",
     "shortPrompt": "Radius of convergence of ∑ zⁿ/(1 + i)ⁿ",
-    "options": ["1", "√2", "2", "1/√2"],
+    "options": [
+      "1",
+      "√2",
+      "2",
+      "1/√2"
+    ],
     "correctIndex": 1,
     "correctAnswer": "√2",
     "explanation": "The geometric series converges when |z / (1 + i)| < 1 ⟺ |z| < |1 + i| = √(1² + 1²) = √2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_025",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "difficulty": 3,
+    "prompt": "In △ABC, AB = 7, AC = 9, and BC = 8. What is the length of the median from A to the midpoint of BC?",
+    "shortPrompt": "△ABC (7, 9, 8): median to side 8 = ?",
+    "options": [
+      "6",
+      "7",
+      "√51",
+      "7.5"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "7",
+    "explanation": "By Apollonius's Theorem, m_a² = (2b² + 2c² - a²)/4 = (2·81 + 2·49 - 64)/4 = (162 + 98 - 64)/4 = 196/4 = 49 ⟹ m_a = 7.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_026",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "difficulty": 3,
+    "prompt": "From an exterior point P, a tangent touches a circle at T with PT = 12. A secant through the center meets the circle at A and B with PA = 8. What is the radius of the circle?",
+    "shortPrompt": "Tangent PT=12, central secant PA=8: radius = ?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "10"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "5",
+    "explanation": "By Power of a Point, PT² = PA · PB ⟹ 144 = 8(8 + 2r) ⟹ 18 = 8 + 2r ⟹ r = 5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_027",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "difficulty": 3,
+    "prompt": "In quadrilateral ABCD, ∠B = ∠D = 90°, AB = 7, BC = 24, CD = 15, and DA = 20. What is the length of diagonal BD?",
+    "shortPrompt": "Cyclic quad (7, 24, 15, 20), ∠B=∠D=90°: BD = ?",
+    "options": [
+      "112/5",
+      "117/5",
+      "24",
+      "123/5"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "117/5",
+    "explanation": "Since ∠B + ∠D = 180°, ABCD is cyclic with diameter AC = √(7² + 24²) = 25. By Ptolemy's Theorem, AC·BD = AB·CD + BC·DA = 7(15) + 24(20) = 585 ⟹ BD = 585/25 = 117/5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_028",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "difficulty": 3,
+    "prompt": "What is the remainder when 2²⁰²⁶ + 5²⁰²⁶ is divided by 13?",
+    "shortPrompt": "(2²⁰²⁶ + 5²⁰²⁶) mod 13 = ?",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "11"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "9",
+    "explanation": "By Fermat's Little Theorem, a¹² ≡ 1 (mod 13), and 2026 ≡ 10 (mod 12). Since 2⁶ = 64 ≡ -1, 2¹⁰ ≡ -16 ≡ 10 (mod 13). Since 5² = 25 ≡ -1, 5¹⁰ ≡ (-1)⁵ ≡ 12 (mod 13). Sum ≡ 10 + 12 = 22 ≡ 9 (mod 13).",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_029",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "difficulty": 3,
+    "prompt": "How many ordered pairs of positive integers (x, y) satisfy 1/x + 1/y = 1/12?",
+    "shortPrompt": "Positive integer pairs (x, y): 1/x + 1/y = 1/12",
+    "options": [
+      "12",
+      "15",
+      "18",
+      "24"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "15",
+    "explanation": "Rewrite as (x - 12)(y - 12) = 144. Both factors must be positive divisors of 144 = 2⁴ · 3² (negative factors would require x, y < 12, giving product < 144). Number of divisors = (4 + 1)(2 + 1) = 15.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_030",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "difficulty": 3,
+    "prompt": "How many ordered triples of integers (a, b, c) satisfy a + b + c = 12 with 0 ≤ a, b, c ≤ 6?",
+    "shortPrompt": "Triples a+b+c=12 with 0 ≤ a, b, c ≤ 6",
+    "options": [
+      "21",
+      "28",
+      "36",
+      "45"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "28",
+    "explanation": "By Inclusion-Exclusion: C(14, 2) - 3·C(7, 2) = 91 - 63 = 28 (or substitute a' = 6 - a, giving a' + b' + c' = 6 with C(8, 2) = 28 solutions).",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_031",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Advanced Inequalities",
+    "difficulty": 3,
+    "prompt": "For positive real numbers x, y, z with x + y + z = 3, what is the minimum possible value of 1/x + 4/y + 9/z?",
+    "shortPrompt": "x+y+z=3 (x,y,z>0): min(1/x + 4/y + 9/z)",
+    "options": [
+      "9",
+      "12",
+      "14",
+      "18"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "12",
+    "explanation": "By Cauchy-Schwarz (Titu's Lemma), 1²/x + 2²/y + 3²/z ≥ (1 + 2 + 3)² / (x + y + z) = 36 / 3 = 12, attained at (x, y, z) = (1/2, 1, 3/2).",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_032",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Advanced Inequalities",
+    "difficulty": 3,
+    "prompt": "For 0 < x < 2, what is the maximum possible value of x³(2 - x)?",
+    "shortPrompt": "Max of x³(2 - x) on (0, 2)",
+    "options": [
+      "1",
+      "27/16",
+      "2",
+      "81/32"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "27/16",
+    "explanation": "By AM-GM on four positive terms (x/3, x/3, x/3, 2 - x) summing to 2: (x/3)³(2 - x) ≤ (2/4)⁴ = 1/16 ⟹ x³(2 - x) ≤ 27/16, achieved at x = 3/2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_025",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "difficulty": 3,
+    "prompt": "Let A and B be n × n complex matrices satisfying AB - BA = A. What MUST det(A) equal?",
+    "shortPrompt": "AB - BA = A ⟹ det(A) = ?",
+    "options": [
+      "0",
+      "1",
+      "(-1)ⁿ",
+      "Cannot be determined"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "0",
+    "explanation": "If A were invertible, multiplying on the left by A⁻¹ gives B - A⁻¹BA = I. Taking traces yields tr(B) - tr(B) = n ⟹ 0 = n, a contradiction. Hence det(A) = 0.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_026",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "difficulty": 3,
+    "prompt": "Let M be a 4 × 4 real matrix satisfying M² + M + I = 0. What is det(M)?",
+    "shortPrompt": "4×4 real M with M² + M + I = 0: det(M) = ?",
+    "options": [
+      "-1",
+      "0",
+      "1",
+      "2"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "1",
+    "explanation": "Every eigenvalue satisfies λ² + λ + 1 = 0, so λ ∈ {ω, ω̄} with |ω| = 1. Since M is real, non-real eigenvalues occur in conjugate pairs with product ωω̄ = 1, giving det(M) = 1² = 1.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_027",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "difficulty": 3,
+    "prompt": "Let A and B be n × n real matrices with AB + BA = 0 and B invertible. If n is odd, what MUST det(A) equal?",
+    "shortPrompt": "Odd n, AB = -BA, B invertible ⟹ det(A) = ?",
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "det(B)"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "0",
+    "explanation": "Taking determinants of AB = -BA gives det(A)det(B) = (-1)ⁿ det(B)det(A). Since det(B) ≠ 0 and n is odd, det(A) = -det(A) ⟹ det(A) = 0.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_028",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Coordinate Geometry & Conics",
+    "difficulty": 3,
+    "prompt": "What is the area of the region in ℝ² defined by |x| + |y| + |x + y| ≤ 2?",
+    "shortPrompt": "Area of |x| + |y| + |x + y| ≤ 2",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "3",
+    "explanation": "In Q1 and Q3 the inequality gives triangles |x| + |y| ≤ 1 (area 1/2 each). In Q2 and Q4 it gives unit squares [-1,0]×[0,1] and [0,1]×[-1,0] (area 1 each). Total area = 1/2 + 1/2 + 1 + 1 = 3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_029",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Coordinate Geometry & Conics",
+    "difficulty": 3,
+    "prompt": "Two perpendicular tangent lines to the ellipse x²/9 + y²/4 = 1 intersect at point P. What is the distance from P to the origin?",
+    "shortPrompt": "Perpendicular tangents to x²/9 + y²/4 = 1 meet at P: OP = ?",
+    "options": [
+      "√5",
+      "√13",
+      "5",
+      "13"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "√13",
+    "explanation": "By the Director Circle Theorem for x²/a² + y²/b² = 1, perpendicular tangents always intersect on x² + y² = a² + b² = 9 + 4 = 13, so OP = √13.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_030",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Complex Analysis & Series",
+    "difficulty": 3,
+    "prompt": "Evaluate the Putnam integral ∫₀^(π/2) [ 1 / (1 + (tan x)^(√2)) ] dx.",
+    "shortPrompt": "∫₀^(π/2) 1 / (1 + (tan x)^(√2)) dx",
+    "options": [
+      "π/4",
+      "π/2",
+      "π/(2√2)",
+      "1"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "π/4",
+    "explanation": "Substitute u = π/2 - x so tan(x) = 1/tan(u). Then I = ∫₀^(π/2) (tan u)^(√2) / (1 + (tan u)^(√2)) du. Adding to the original gives 2I = ∫₀^(π/2) 1 dx = π/2 ⟹ I = π/4.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_031",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Complex Analysis & Series",
+    "difficulty": 3,
+    "prompt": "Let ω = e^(2πi/7) be a primitive 7th root of unity. Evaluate the product (1 - ω)(1 - ω²)(1 - ω³)(1 - ω⁴)(1 - ω⁵)(1 - ω⁶).",
+    "shortPrompt": "∏_{k=1}^{6} (1 - e^(2πik/7)) = ?",
+    "options": [
+      "1",
+      "6",
+      "7",
+      "49"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "7",
+    "explanation": "Since ∏_{k=1}^{6} (x - ω^k) = (x⁷ - 1)/(x - 1) = 1 + x + x² + x³ + x⁴ + x⁵ + x⁶, evaluating at x = 1 yields 7.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_032",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Complex Analysis & Series",
+    "difficulty": 3,
+    "prompt": "Evaluate the contour integral ∮_{|z|=2} z · e^(1/z) dz traversed counterclockwise.",
+    "shortPrompt": "∮_{|z|=2} z e^(1/z) dz = ?",
+    "options": [
+      "0",
+      "πi",
+      "2πi",
+      "4πi"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "πi",
+    "explanation": "Expanding around the essential singularity z = 0: z · e^(1/z) = z + 1 + 1/(2z) + 1/(6z²) + …. The residue is the 1/z coefficient 1/2, so the integral equals 2πi(1/2) = πi.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_033",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "difficulty": 3,
+    "prompt": "What is the area of the triangle with vertices (1, 2), (5, 4), and (3, 9)?",
+    "shortPrompt": "Area of triangle (1,2), (5,4), (3,9)",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "16"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "12",
+    "explanation": "By the Shoelace Formula, Area = (1/2)|1(4 - 9) + 5(9 - 2) + 3(2 - 4)| = (1/2)|-5 + 35 - 6| = 24/2 = 12.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_034",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "difficulty": 3,
+    "prompt": "In △ABC, cevians AD, BE, and CF are concurrent inside the triangle. If BD = 4, DC = 3, CE = 6, EA = 5, and AF = 5, find FB.",
+    "shortPrompt": "Ceva: BD=4, DC=3, CE=6, EA=5, AF=5. FB = ?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "8",
+    "explanation": "By Ceva's Theorem, (BD/DC)(CE/EA)(AF/FB) = 1 ⟹ (4/3)(6/5)(5/FB) = 1 ⟹ 8/FB = 1 ⟹ FB = 8.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_035",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Geometry & Triangles",
+    "difficulty": 3,
+    "prompt": "A triangle has side lengths 13, 14, and 15. What is its circumradius R?",
+    "shortPrompt": "Circumradius R of a 13-14-15 triangle",
+    "options": [
+      "63/8",
+      "65/8",
+      "17/2",
+      "35/4"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "65/8",
+    "explanation": "By Heron's Formula, Area K = 84. Using R = abc/(4K) = (13 × 14 × 15)/(4 × 84) = 2730/336 = 65/8.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_036",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "difficulty": 3,
+    "prompt": "How many positive integers less than or equal to 72 are relatively prime to 72?",
+    "shortPrompt": "Euler's totient φ(72) = ?",
+    "options": [
+      "18",
+      "24",
+      "30",
+      "36"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "24",
+    "explanation": "Since 72 = 2³ · 3², Euler's totient is φ(72) = 72(1 - 1/2)(1 - 1/3) = 24.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_037",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "difficulty": 3,
+    "prompt": "What is the sum of all positive divisors of 72?",
+    "shortPrompt": "Sum of positive divisors σ(72) = ?",
+    "options": [
+      "156",
+      "180",
+      "195",
+      "210"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "195",
+    "explanation": "Since 72 = 2³ · 3², σ(72) = (1 + 2 + 4 + 8)(1 + 3 + 9) = 15 × 13 = 195.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_038",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Combinatorics & Number Theory",
+    "difficulty": 3,
+    "prompt": "What is the largest integer that CANNOT be written as 5a + 7b for non-negative integers a and b?",
+    "shortPrompt": "Largest integer not of the form 5a + 7b (a,b ≥ 0)",
+    "options": [
+      "19",
+      "23",
+      "24",
+      "29"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "23",
+    "explanation": "By the Chicken McNugget (Frobenius) Theorem for coprime m, n, the largest unrepresentable integer is mn - m - n = 5(7) - 5 - 7 = 23.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_039",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Advanced Inequalities",
+    "difficulty": 3,
+    "prompt": "For positive real numbers a, b, c, what is the minimum possible value of (a + b)/c + (b + c)/a + (c + a)/b?",
+    "shortPrompt": "Min of (a+b)/c + (b+c)/a + (c+a)/b (a,b,c > 0)",
+    "options": [
+      "3",
+      "4.5",
+      "6",
+      "9"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "6",
+    "explanation": "Group reciprocal pairs: (a/b + b/a) + (b/c + c/b) + (c/a + a/c) ≥ 2 + 2 + 2 = 6 by AM-GM, with equality at a = b = c.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_hs_040",
+    "level": "highschool",
+    "category": "High School Competition (AMC/AIME)",
+    "subject": "Advanced Inequalities",
+    "difficulty": 3,
+    "prompt": "If real numbers x, y, z satisfy x² + 4y² + 9z² = 36, what is the maximum possible value of x + 2y + 3z?",
+    "shortPrompt": "x² + 4y² + 9z² = 36 ⟹ max(x + 2y + 3z) = ?",
+    "options": [
+      "6√2",
+      "6√3",
+      "12",
+      "18"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "6√3",
+    "explanation": "By Cauchy-Schwarz, (1·x + 1·2y + 1·3z)² ≤ (1² + 1² + 1²)(x² + 4y² + 9z²) = 3 × 36 = 108 ⟹ x + 2y + 3z ≤ √108 = 6√3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_033",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "difficulty": 3,
+    "prompt": "How many group homomorphisms exist from ℤ/12ℤ to ℤ/18ℤ?",
+    "shortPrompt": "|Hom(ℤ/12ℤ, ℤ/18ℤ)| = ?",
+    "options": [
+      "3",
+      "6",
+      "12",
+      "18"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "6",
+    "explanation": "A homomorphism φ : ℤ/12ℤ → ℤ/18ℤ is uniquely determined by φ(1) ∈ ℤ/18ℤ satisfying 12·φ(1) ≡ 0 (mod 18). There are gcd(12, 18) = 6 such elements.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_034",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "difficulty": 3,
+    "prompt": "Let A = [[1, 7], [-2, 4]]. What is det(e^A), where e^A = ∑_{k=0}^{∞} A^k / k!?",
+    "shortPrompt": "A = [[1, 7], [-2, 4]] ⟹ det(e^A) = ?",
+    "options": [
+      "e³",
+      "e⁵",
+      "e¹⁸",
+      "18"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "e⁵",
+    "explanation": "By Jacobi's Formula, det(e^A) = e^(tr(A)). Since tr(A) = 1 + 4 = 5, det(e^A) = e⁵.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_035",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Abstract Algebra & Matrices",
+    "difficulty": 3,
+    "prompt": "Let P be a 7 × 7 idempotent matrix (P² = P) with tr(P) = 4. What is rank(P)?",
+    "shortPrompt": "7×7 matrix P² = P, tr(P) = 4: rank(P) = ?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "Cannot be determined"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "4",
+    "explanation": "Every idempotent matrix is diagonalizable with eigenvalues in {0, 1}. Both its rank and its trace equal the multiplicity of eigenvalue 1, so rank(P) = tr(P) = 4.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_036",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Coordinate Geometry & Conics",
+    "difficulty": 3,
+    "prompt": "Given A(0, 0), B(6, 0), and C(0, 6), which point P in the plane minimizes PA² + PB² + PC²?",
+    "shortPrompt": "Point P minimizing PA² + PB² + PC² for (0,0),(6,0),(0,6)",
+    "options": [
+      "(2, 2)",
+      "(3, 3)",
+      "(2, 3)",
+      "(1.5, 1.5)"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "(2, 2)",
+    "explanation": "Setting ∇(PA² + PB² + PC²) = 0 uniquely yields the centroid G = ((0+6+0)/3, (0+0+6)/3) = (2, 2).",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_037",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Coordinate Geometry & Conics",
+    "difficulty": 3,
+    "prompt": "What is the shortest possible length of a focal chord (a chord passing through the focus) of the parabola y² = 8x?",
+    "shortPrompt": "Shortest focal chord of y² = 8x",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "8",
+    "explanation": "For y² = 4px (here 4p = 8), a focal chord at angle θ to the axis has length 4p / sin²(θ), minimized at θ = 90° (the latus rectum) with length 8.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_038",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Complex Analysis & Series",
+    "difficulty": 3,
+    "prompt": "What is the maximum value of |z² - 3z + 2| over the closed unit disk |z| ≤ 1?",
+    "shortPrompt": "Max of |z² - 3z + 2| on |z| ≤ 1",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "2√10"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "6",
+    "explanation": "By the triangle inequality, |z² - 3z + 2| ≤ |z|² + 3|z| + 2 ≤ 1 + 3 + 2 = 6, and equality is attained at z = -1.",
+    "hasDiagram": false
+  },
+  {
+    "id": "comp_uni_039",
+    "level": "university",
+    "category": "University Competition (Putnam/IMC)",
+    "subject": "Complex Analysis & Series",
+    "difficulty": 3,
+    "prompt": "Evaluate the infinite series ∑_{n=1}^{∞} n² / 2ⁿ.",
+    "shortPrompt": "∑_{n=1}^{∞} n² / 2ⁿ = ?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "6",
+    "explanation": "Differentiating ∑ xⁿ = 1/(1 - x) twice yields ∑_{n=1}^{∞} n² xⁿ = x(1 + x)/(1 - x)³. Setting x = 1/2 gives (1/2)(3/2)/(1/8) = 6.",
     "hasDiagram": false
   }
 ]

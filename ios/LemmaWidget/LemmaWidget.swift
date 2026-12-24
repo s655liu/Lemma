@@ -231,7 +231,7 @@ struct LemmaWidgetView: View {
                         Text(fb.isCorrect ? "Correct" : "Review")
                             .font(.system(size: 10, weight: .bold))
                     } else {
-                        Button(intent: NextProblemIntent(lockScreenOnly: true)) {
+                        Button(intent: NextProblemIntent(lockScreenOnly: true, currentProblemId: entry.problem.id)) {
                             Image(systemName: "forward.end.fill")
                                 .font(.system(size: 9))
                         }
@@ -252,7 +252,7 @@ struct LemmaWidgetView: View {
                         )
                         .lineLimit(1)
                         Spacer()
-                        Button(intent: NextProblemIntent(lockScreenOnly: true)) {
+                        Button(intent: NextProblemIntent(lockScreenOnly: true, currentProblemId: entry.problem.id)) {
                             Text("Next →")
                                 .font(.system(size: 10, weight: .semibold))
                         }
@@ -284,7 +284,7 @@ struct LemmaWidgetView: View {
                         }
                     }
                 } else {
-                    Button(intent: ToggleRevealIntent()) {
+                    Button(intent: ToggleRevealIntent(problemId: entry.problem.id)) {
                         Text("Reveal Answer")
                             .font(.system(size: 10, weight: .semibold))
                             .frame(maxWidth: .infinity)
@@ -348,7 +348,7 @@ struct LemmaWidgetView: View {
                         )
                         .foregroundStyle(ChalkPalette.accent)
                         Spacer()
-                        Button(intent: NextProblemIntent(lockScreenOnly: false)) {
+                        Button(intent: NextProblemIntent(lockScreenOnly: false, currentProblemId: entry.problem.id)) {
                             Image(systemName: "arrow.right")
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundStyle(ChalkPalette.oledInk)
@@ -356,7 +356,7 @@ struct LemmaWidgetView: View {
                         .buttonStyle(.plain)
                     }
                 } else {
-                    Button(intent: ToggleRevealIntent()) {
+                    Button(intent: ToggleRevealIntent(problemId: entry.problem.id)) {
                         Text("Reveal Answer")
                             .font(ChalkFont.body(11, weight: .semibold))
                             .foregroundStyle(ChalkPalette.oledInk)
@@ -392,7 +392,7 @@ struct LemmaWidgetView: View {
                         .lineLimit(1)
                 }
                 Spacer()
-                Button(intent: NextProblemIntent(lockScreenOnly: false)) {
+                Button(intent: NextProblemIntent(lockScreenOnly: false, currentProblemId: entry.problem.id)) {
                     Label("Next", systemImage: "forward.end.fill")
                         .font(ChalkFont.body(11, weight: .semibold))
                         .foregroundStyle(ChalkPalette.oledMuted)
@@ -471,7 +471,7 @@ struct LemmaWidgetView: View {
                     }
                 }
                 Spacer()
-                Button(intent: NextProblemIntent(lockScreenOnly: false)) {
+                Button(intent: NextProblemIntent(lockScreenOnly: false, currentProblemId: entry.problem.id)) {
                     Label("Next", systemImage: "forward.end.fill")
                         .font(ChalkFont.body(11, weight: .semibold))
                         .foregroundStyle(ChalkPalette.oledMuted)
@@ -540,7 +540,7 @@ struct LemmaWidgetView: View {
                             )
                             .foregroundStyle(ChalkPalette.oledInk)
                             Spacer()
-                            Button(intent: NextProblemIntent(lockScreenOnly: false)) {
+                            Button(intent: NextProblemIntent(lockScreenOnly: false, currentProblemId: entry.problem.id)) {
                                 Text("Next →")
                                     .font(ChalkFont.body(12, weight: .semibold))
                                     .foregroundStyle(ChalkPalette.accent)
@@ -589,7 +589,7 @@ struct LemmaWidgetView: View {
                         }
                     }
                 } else {
-                    Button(intent: ToggleRevealIntent()) {
+                    Button(intent: ToggleRevealIntent(problemId: entry.problem.id)) {
                         Text("Reveal Answer & Step")
                             .font(ChalkFont.body(13, weight: .semibold))
                             .foregroundStyle(ChalkPalette.oledScreen)
@@ -624,7 +624,7 @@ struct LemmaWidgetView: View {
                 .foregroundStyle(ChalkPalette.oledInk)
                 .lineLimit(1)
                 Spacer()
-                Button(intent: NextProblemIntent(lockScreenOnly: false)) {
+                Button(intent: NextProblemIntent(lockScreenOnly: false, currentProblemId: entry.problem.id)) {
                     Text("Next →")
                         .font(ChalkFont.body(12, weight: .semibold))
                         .foregroundStyle(ChalkPalette.accent)
@@ -652,7 +652,7 @@ struct LemmaWidgetView: View {
                 }
             }
         } else {
-            Button(intent: ToggleRevealIntent()) {
+            Button(intent: ToggleRevealIntent(problemId: entry.problem.id)) {
                 Text("Reveal Answer & Step")
                     .font(ChalkFont.body(12, weight: .semibold))
                     .foregroundStyle(ChalkPalette.oledScreen)

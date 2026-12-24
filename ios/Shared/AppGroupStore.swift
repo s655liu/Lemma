@@ -224,15 +224,23 @@ final class AppGroupStore: ObservableObject {
         save(next)
     }
 
-    func advanceProblem(lockScreenOnly: Bool = false) {
+    func advanceProblem(fromProblemId: String? = nil, lockScreenOnly: Bool = false) {
         guard !state.queue.isEmpty else { return }
         var next = state
         let count = next.queue.count
-        var candidate = (next.currentProblemIndex + 1) % count
+        let baseIndex: Int
+        if let fromId = fromProblemId, !fromId.isEmpty,
+           let matchedIdx = next.queue.firstIndex(where: { $0.id == fromId }) {
+            baseIndex = matchedIdx
+        } else {
+            baseIndex = next.currentProblemIndex
+        }
+
+        var candidate = (baseIndex + 1) % count
         if lockScreenOnly {
             // Skip diagram-heavy problems when advancing from the compact Lock Screen widget
             for step in 1...count {
-                let idx = (next.currentProblemIndex + step) % count
+                let idx = (baseIndex + step) % count
                 if !next.queue[idx].hasVisualDiagram {
                     candidate = idx
                     break
@@ -269,9 +277,18 @@ final class AppGroupStore: ObservableObject {
         return (state.queue[fallbackIdx], fallbackIdx)
     }
 
-    func toggleWidgetSolutionReveal() {
+    func toggleWidgetSolutionReveal(forProblemId problemId: String? = nil) {
         var next = state
-        next.widgetSolutionRevealed.toggle()
+        if let targetId = problemId, !targetId.isEmpty,
+           let matchedIdx = next.queue.firstIndex(where: { $0.id == targetId }),
+           matchedIdx != next.currentProblemIndex {
+            // Sync to the scheduled timeline slot the user tapped and reveal its solution
+            next.currentProblemIndex = matchedIdx
+            next.widgetSolutionRevealed = true
+            next.lastWidgetFeedback = nil
+        } else {
+            next.widgetSolutionRevealed.toggle()
+        }
         save(next)
     }
 
@@ -281,9 +298,15 @@ final class AppGroupStore: ObservableObject {
         submittedAnswer: String,
         selectedOptionIndex: Int? = nil,
         isCorrect: Bool,
-        advanceQueue: Bool = false
+        advanceQueue: Bool = false,
+        syncCurrentIndex: Bool = false
     ) -> Bool {
         var next = state
+
+        if syncCurrentIndex,
+           let matchedIdx = next.queue.firstIndex(where: { $0.id == problem.id }) {
+            next.currentProblemIndex = matchedIdx
+        }
 
         if isCorrect {
             next.streak += 1

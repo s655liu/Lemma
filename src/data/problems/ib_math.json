@@ -4,10 +4,16 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Algebra & Logarithms",
+    "difficulty": 1,
     "prompt": "Solve for x: e^(2x) - 5e^x + 6 = 0. Give the smallest value of x.",
     "shortPrompt": "e^(2x) - 5e^x + 6 = 0, min x = ?",
     "correctAnswer": "ln(2)",
-    "acceptableAnswers": ["ln(2)", "ln 2", "0.693", "0.69"],
+    "acceptableAnswers": [
+      "ln(2)",
+      "ln 2",
+      "0.693",
+      "0.69"
+    ],
     "explanation": "Let u = e^x. Then u² - 5u + 6 = 0 ⟹ (u - 2)(u - 3) = 0 ⟹ e^x = 2 or e^x = 3. The smallest value is x = ln(2) ≈ 0.693.",
     "hasDiagram": false
   },
@@ -16,10 +22,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Binomial Theorem",
+    "difficulty": 2,
     "prompt": "Find the constant term (independent of x) in the expansion of (x² - 2/x)⁶.",
     "shortPrompt": "Constant term of (x² - 2/x)⁶",
     "correctAnswer": "240",
-    "acceptableAnswers": ["240"],
+    "acceptableAnswers": [
+      "240"
+    ],
     "explanation": "General term T_{r+1} = ⁶Cᵣ (x²)^(6-r) (-2/x)ʳ = ⁶Cᵣ (-2)ʳ x^(12-3r). For constant term, 12 - 3r = 0 ⟹ r = 4. T₅ = ⁶C₄ (-2)⁴ = 15 × 16 = 240.",
     "hasDiagram": false
   },
@@ -28,10 +37,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Logarithmic Equations",
+    "difficulty": 2,
     "prompt": "Solve for x > 1: log₃(x) + 2·logₓ(3) = 3. Give the largest value of x.",
     "shortPrompt": "log₃(x) + 2 logₓ(3) = 3, max x = ?",
     "correctAnswer": "9",
-    "acceptableAnswers": ["9", "x=9"],
+    "acceptableAnswers": [
+      "9",
+      "x=9"
+    ],
     "explanation": "Let u = log₃(x). Since logₓ(3) = 1/u, we have u + 2/u = 3 ⟹ u² - 3u + 2 = 0 ⟹ u = 1 or u = 2. For x > 1 with u = 2: log₃(x) = 2 ⟹ x = 3² = 9.",
     "hasDiagram": false
   },
@@ -40,10 +53,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Polynomial Remainder Theorem",
+    "difficulty": 1,
     "prompt": "Polynomial P(x) = 2x³ - kx² + 4x - 5 leaves a remainder of 3 when divided by (x - 2). Find k.",
     "shortPrompt": "P(x) = 2x³ - kx² + 4x - 5, P(2) = 3, k = ?",
     "correctAnswer": "4",
-    "acceptableAnswers": ["4", "k=4"],
+    "acceptableAnswers": [
+      "4",
+      "k=4"
+    ],
     "explanation": "By Remainder Theorem, P(2) = 3 ⟹ 2(8) - k(4) + 4(2) - 5 = 3 ⟹ 16 - 4k + 8 - 5 = 3 ⟹ 19 - 4k = 3 ⟹ 4k = 16 ⟹ k = 4.",
     "hasDiagram": false
   },
@@ -52,10 +69,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Infinite Geometric Series",
+    "difficulty": 1,
     "prompt": "The sum to infinity of a geometric series is 12 and its first term is 8. Find the common ratio r.",
     "shortPrompt": "S_∞ = 12, a = 8, r = ?",
     "correctAnswer": "1/3",
-    "acceptableAnswers": ["1/3", "0.333", "0.33"],
+    "acceptableAnswers": [
+      "1/3",
+      "0.333",
+      "0.33"
+    ],
     "explanation": "S_∞ = a / (1 - r) ⟹ 12 = 8 / (1 - r) ⟹ 1 - r = 8/12 = 2/3 ⟹ r = 1/3.",
     "hasDiagram": false
   },
@@ -64,10 +86,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Exponential Equations",
+    "difficulty": 2,
     "prompt": "Solve for x: 4^x - 3(2^(x+1)) + 8 = 0. Find the largest solution for x.",
     "shortPrompt": "4^x - 3(2^(x+1)) + 8 = 0, max x = ?",
     "correctAnswer": "2",
-    "acceptableAnswers": ["2", "x=2"],
+    "acceptableAnswers": [
+      "2",
+      "x=2"
+    ],
     "explanation": "Rewrite as (2^x)² - 6(2^x) + 8 = 0. Let u = 2^x ⟹ u² - 6u + 8 = 0 ⟹ (u - 2)(u - 4) = 0 ⟹ 2^x = 2 (x=1) or 2^x = 4 (x=2). The largest x is 2.",
     "hasDiagram": false
   },
@@ -76,10 +102,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Complex Quadratic Discriminant",
+    "difficulty": 1,
     "prompt": "Find the positive value of k for which kx² + (k + 3)x + 3 = 0 has equal real roots.",
     "shortPrompt": "kx² + (k+3)x + 3 = 0 has equal roots, k = ?",
     "correctAnswer": "3",
-    "acceptableAnswers": ["3", "k=3"],
+    "acceptableAnswers": [
+      "3",
+      "k=3"
+    ],
     "explanation": "Discriminant Δ = (k + 3)² - 4(k)(3) = k² + 6k + 9 - 12k = k² - 6k + 9 = (k - 3)² = 0 ⟹ k = 3.",
     "hasDiagram": false
   },
@@ -88,10 +118,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "System of Exponential & Log Equations",
+    "difficulty": 2,
     "prompt": "Solve for x: ln(x² - 3) = ln(x) + ln(2).",
     "shortPrompt": "ln(x² - 3) = ln(x) + ln(2), x = ?",
     "correctAnswer": "3",
-    "acceptableAnswers": ["3", "x=3"],
+    "acceptableAnswers": [
+      "3",
+      "x=3"
+    ],
     "explanation": "ln(x² - 3) = ln(2x) ⟹ x² - 3 = 2x ⟹ x² - 2x - 3 = 0 ⟹ (x - 3)(x + 1) = 0. Since domain requires x > √3, x = 3.",
     "hasDiagram": false
   },
@@ -100,10 +134,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Inverse Functions",
+    "difficulty": 1,
     "prompt": "Given f(x) = (2x + 1) / (x - 3) for x ≠ 3, find f⁻¹(5).",
     "shortPrompt": "f(x) = (2x+1)/(x-3), f⁻¹(5) = ?",
     "correctAnswer": "16/3",
-    "acceptableAnswers": ["16/3", "5.333", "5.33"],
+    "acceptableAnswers": [
+      "16/3",
+      "5.333",
+      "5.33"
+    ],
     "explanation": "Set f(x) = 5 ⟹ (2x + 1)/(x - 3) = 5 ⟹ 2x + 1 = 5x - 15 ⟹ 16 = 3x ⟹ x = 16/3.",
     "hasDiagram": false
   },
@@ -112,10 +151,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus & Optimization",
+    "difficulty": 1,
     "prompt": "A particle moves along a straight line with velocity v(t) = 3t² - 12t + 9. Find the time t > 0 when acceleration is zero.",
     "shortPrompt": "v(t) = 3t² - 12t + 9, a(t) = 0 at t = ?",
     "correctAnswer": "2",
-    "acceptableAnswers": ["2", "t=2"],
+    "acceptableAnswers": [
+      "2",
+      "t=2"
+    ],
     "explanation": "Acceleration a(t) = v'(t) = 6t - 12. Set a(t) = 0 ⟹ 6t - 12 = 0 ⟹ t = 2.",
     "hasDiagram": false
   },
@@ -124,10 +167,18 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Trigonometric Equations",
+    "difficulty": 2,
     "prompt": "Solve for x in the interval [0, π]: 2·sin²(x) + cos(x) - 1 = 0. Give the largest solution in terms of π.",
     "shortPrompt": "2 sin²(x) + cos(x) - 1 = 0 in [0, π], max x = ?",
     "correctAnswer": "2π/3",
-    "acceptableAnswers": ["2π/3", "2pi/3", "2*pi/3", "120°", "2.094", "2.09"],
+    "acceptableAnswers": [
+      "2π/3",
+      "2pi/3",
+      "2*pi/3",
+      "120°",
+      "2.094",
+      "2.09"
+    ],
     "explanation": "2(1 - cos²x) + cos(x) - 1 = 0 ⟹ 2cos²x - cos(x) - 1 = 0 ⟹ (2cos x + 1)(cos x - 1) = 0 ⟹ cos x = 1 (x=0) or cos x = -1/2 (x = 2π/3). Largest is 2π/3.",
     "hasDiagram": false
   },
@@ -136,10 +187,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Product Rule",
+    "difficulty": 2,
     "prompt": "Find the slope of the tangent to f(x) = x³·e^(2x) at x = 1.",
     "shortPrompt": "Slope of f(x) = x³ e^(2x) at x = 1",
     "correctAnswer": "5e²",
-    "acceptableAnswers": ["5e²", "5e^2", "5*e^2", "36.945", "36.95"],
+    "acceptableAnswers": [
+      "5e²",
+      "5e^2",
+      "5*e^2",
+      "36.945",
+      "36.95"
+    ],
     "explanation": "f'(x) = 3x² e^(2x) + x³ (2 e^(2x)) = e^(2x) (3x² + 2x³). At x = 1: f'(1) = e²(3 + 2) = 5e² ≈ 36.95.",
     "hasDiagram": false
   },
@@ -148,10 +206,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors & Geometry",
+    "difficulty": 1,
     "prompt": "Find the value of p if vectors u = (p, 4, -2) and v = (3, -1, p) are perpendicular.",
     "shortPrompt": "u=(p,4,-2) ⊥ v=(3,-1,p), p = ?",
     "correctAnswer": "4",
-    "acceptableAnswers": ["4", "p=4"],
+    "acceptableAnswers": [
+      "4",
+      "p=4"
+    ],
     "explanation": "Perpendicular ⟹ dot product u · v = 0 ⟹ 3p - 4 - 2p = 0 ⟹ p - 4 = 0 ⟹ p = 4.",
     "hasDiagram": false
   },
@@ -160,10 +222,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Statistics & Probability",
+    "difficulty": 1,
     "prompt": "Event A and B are independent with P(A) = 0.4 and P(A ∪ B) = 0.7. Find P(B).",
     "shortPrompt": "P(A)=0.4, P(A ∪ B)=0.7, independent, P(B) = ?",
     "correctAnswer": "0.5",
-    "acceptableAnswers": ["0.5", "1/2", "50%"],
+    "acceptableAnswers": [
+      "0.5",
+      "1/2",
+      "50%"
+    ],
     "explanation": "P(A ∪ B) = P(A) + P(B) - P(A)P(B) ⟹ 0.7 = 0.4 + P(B) - 0.4 P(B) ⟹ 0.3 = 0.6 P(B) ⟹ P(B) = 0.5.",
     "hasDiagram": false
   },
@@ -172,10 +239,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Definite Integral",
+    "difficulty": 1,
     "prompt": "Evaluate the definite integral ∫₀² (3x² - 4x + 1) dx.",
     "shortPrompt": "∫₀² (3x² - 4x + 1) dx",
     "correctAnswer": "2",
-    "acceptableAnswers": ["2"],
+    "acceptableAnswers": [
+      "2"
+    ],
     "explanation": "[x³ - 2x² + x]₀² = (8 - 8 + 2) - 0 = 2.",
     "hasDiagram": false
   },
@@ -184,10 +254,16 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Complex Numbers",
+    "difficulty": 2,
     "prompt": "Find the modulus |z| of the complex number z = (3 + 4i) / (1 - 2i).",
     "shortPrompt": "|z| for z = (3+4i)/(1-2i)",
     "correctAnswer": "√5",
-    "acceptableAnswers": ["√5", "sqrt(5)", "2.236", "2.24"],
+    "acceptableAnswers": [
+      "√5",
+      "sqrt(5)",
+      "2.236",
+      "2.24"
+    ],
     "explanation": "|z| = |3+4i| / |1-2i| = √(3²+4²) / √(1²+(-2)²) = 5 / √5 = √5 ≈ 2.236.",
     "hasDiagram": false
   },
@@ -196,10 +272,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Arithmetic Progressions",
+    "difficulty": 1,
     "prompt": "An arithmetic sequence has 3rd term a₃ = 11 and 7th term a₇ = 27. Find the sum of the first 10 terms S₁₀.",
     "shortPrompt": "a₃=11, a₇=27, S₁₀ = ?",
     "correctAnswer": "210",
-    "acceptableAnswers": ["210"],
+    "acceptableAnswers": [
+      "210"
+    ],
     "explanation": "a₇ - a₃ = 4d ⟹ 27 - 11 = 16 ⟹ d = 4. u₁ = 11 - 2(4) = 3. S₁₀ = 10/2 [2(3) + 9(4)] = 5 [6 + 36] = 5(42) = 210.",
     "hasDiagram": false
   },
@@ -208,10 +287,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Trigonometry & Law of Cosines",
+    "difficulty": 2,
     "prompt": "In △ABC, side a = 7, b = 8, and c = 13. Find angle C in degrees.",
     "shortPrompt": "△ABC: a=7, b=8, c=13, ∠C = ?",
     "correctAnswer": "120°",
-    "acceptableAnswers": ["120°", "120", "2π/3"],
+    "acceptableAnswers": [
+      "120°",
+      "120",
+      "2π/3"
+    ],
     "explanation": "c² = a² + b² - 2ab cos(C) ⟹ 169 = 49 + 64 - 112 cos(C) ⟹ 169 = 113 - 112 cos(C) ⟹ 56 = -112 cos(C) ⟹ cos(C) = -1/2 ⟹ C = 120°.",
     "hasDiagram": false
   },
@@ -220,10 +304,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Normal Line",
+    "difficulty": 2,
     "prompt": "Find the y-intercept of the normal line to y = x² - 4x + 5 at x = 3.",
     "shortPrompt": "y-intercept of normal to y=x²-4x+5 at x=3",
     "correctAnswer": "7/2",
-    "acceptableAnswers": ["7/2", "3.5"],
+    "acceptableAnswers": [
+      "7/2",
+      "3.5"
+    ],
     "explanation": "y(3) = 9 - 12 + 5 = 2. Tangent slope m = y'(3) = 2(3) - 4 = 2. Normal slope = -1/2. Normal line: y - 2 = -1/2(x - 3) ⟹ y = -1/2 x + 3/2 + 2 = -1/2 x + 7/2. Y-intercept is 7/2 = 3.5.",
     "hasDiagram": false
   },
@@ -232,10 +320,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Binomial Probability",
+    "difficulty": 1,
     "prompt": "A fair coin is tossed 5 times. Find the probability of getting exactly 4 heads.",
     "shortPrompt": "P(4 heads in 5 coin tosses)",
     "correctAnswer": "5/32",
-    "acceptableAnswers": ["5/32", "0.15625", "0.156"],
+    "acceptableAnswers": [
+      "5/32",
+      "0.15625",
+      "0.156"
+    ],
     "explanation": "P(X=4) = ⁵C₄ (1/2)⁴ (1/2)¹ = 5 × 1/32 = 5/32 = 0.15625.",
     "hasDiagram": false
   },
@@ -244,10 +337,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Logarithms & Exponents",
+    "difficulty": 1,
     "prompt": "If log_a(2) = x and log_a(3) = y, express log_a(18) in terms of x and y.",
     "shortPrompt": "log_a(18) in terms of x=log_a(2), y=log_a(3)",
     "correctAnswer": "x + 2y",
-    "acceptableAnswers": ["x + 2y", "x+2y", "2y+x"],
+    "acceptableAnswers": [
+      "x + 2y",
+      "x+2y",
+      "2y+x"
+    ],
     "explanation": "18 = 2 × 3² ⟹ log_a(18) = log_a(2) + log_a(3²) = log_a(2) + 2 log_a(3) = x + 2y.",
     "hasDiagram": false
   },
@@ -256,10 +354,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Inflection Points",
+    "difficulty": 1,
     "prompt": "Find the x-coordinate of the point of inflection of f(x) = x³ - 6x² + 9x + 2.",
     "shortPrompt": "Inflection point x-coord of x³ - 6x² + 9x + 2",
     "correctAnswer": "2",
-    "acceptableAnswers": ["2", "x=2"],
+    "acceptableAnswers": [
+      "2",
+      "x=2"
+    ],
     "explanation": "f'(x) = 3x² - 12x + 9. f''(x) = 6x - 12 = 0 ⟹ x = 2.",
     "hasDiagram": false
   },
@@ -268,10 +370,16 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Geometry & Sector Area",
+    "difficulty": 1,
     "prompt": "A sector of a circle with radius r = 6 cm has an area of 12π cm². Find the arc length in cm.",
     "shortPrompt": "r=6, Area=12π cm². Arc length = ?",
     "correctAnswer": "4π",
-    "acceptableAnswers": ["4π", "4pi", "12.566", "12.57"],
+    "acceptableAnswers": [
+      "4π",
+      "4pi",
+      "12.566",
+      "12.57"
+    ],
     "explanation": "Area = 1/2 r² θ ⟹ 12π = 1/2 (36) θ ⟹ 12π = 18θ ⟹ θ = 2π/3. Arc length s = r θ = 6 (2π/3) = 4π ≈ 12.57.",
     "hasDiagram": false
   },
@@ -280,10 +388,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Transformation of Functions",
+    "difficulty": 1,
     "prompt": "The graph of y = f(x) is stretched vertically by scale factor 3, reflected across the x-axis, and shifted up 4 units. Write the equation of the new graph in terms of f(x).",
     "shortPrompt": "Transform f(x): vertical stretch 3, reflect x-axis, up 4",
     "correctAnswer": "-3f(x) + 4",
-    "acceptableAnswers": ["-3f(x) + 4", "-3f(x)+4", "4-3f(x)"],
+    "acceptableAnswers": [
+      "-3f(x) + 4",
+      "-3f(x)+4",
+      "4-3f(x)"
+    ],
     "explanation": "Vertical stretch factor 3 ⟹ 3f(x). Reflection in x-axis ⟹ -3f(x). Shift up 4 ⟹ y = -3f(x) + 4.",
     "hasDiagram": false
   },
@@ -292,10 +405,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Probability Distributions",
+    "difficulty": 1,
     "prompt": "Random variable X has expected value E(X) = 4 and E(X²) = 25. Find the variance Var(X).",
     "shortPrompt": "E(X)=4, E(X²)=25, Var(X) = ?",
     "correctAnswer": "9",
-    "acceptableAnswers": ["9"],
+    "acceptableAnswers": [
+      "9"
+    ],
     "explanation": "Var(X) = E(X²) - [E(X)]² = 25 - 4² = 25 - 16 = 9.",
     "hasDiagram": false
   },
@@ -304,10 +420,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Differential Equations",
+    "difficulty": 2,
     "prompt": "Solve the differential equation dy/dx = 3x² y with initial condition y(0) = 2. Find y(1).",
     "shortPrompt": "dy/dx = 3x² y, y(0)=2, y(1) = ?",
     "correctAnswer": "2e",
-    "acceptableAnswers": ["2e", "2*e", "5.437", "5.436", "5.44"],
+    "acceptableAnswers": [
+      "2e",
+      "2*e",
+      "5.437",
+      "5.436",
+      "5.44"
+    ],
     "explanation": "Separation of variables: 1/y dy = 3x² dx ⟹ ln|y| = x³ + C. At x=0, y=2 ⟹ C = ln(2). Thus y(x) = 2 e^(x³). At x=1: y(1) = 2e¹ = 2e ≈ 5.436.",
     "hasDiagram": false
   },
@@ -316,10 +439,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Trigonometric Identities",
+    "difficulty": 2,
     "prompt": "If sin(θ) = 3/5 and θ is in the second quadrant, find sin(2θ).",
     "shortPrompt": "sin(θ)=3/5 in Q2, sin(2θ) = ?",
     "correctAnswer": "-24/25",
-    "acceptableAnswers": ["-24/25", "-0.96"],
+    "acceptableAnswers": [
+      "-24/25",
+      "-0.96"
+    ],
     "explanation": "In Q2, cos(θ) = -4/5. Double angle formula: sin(2θ) = 2 sin(θ) cos(θ) = 2(3/5)(-4/5) = -24/25 = -0.96.",
     "hasDiagram": false
   },
@@ -328,10 +455,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Area Between Curves",
+    "difficulty": 2,
     "prompt": "Find the area bounded by the curves y = x² and y = 4x.",
     "shortPrompt": "Area bounded by y = x² and y = 4x",
     "correctAnswer": "32/3",
-    "acceptableAnswers": ["32/3", "10.667", "10.67"],
+    "acceptableAnswers": [
+      "32/3",
+      "10.667",
+      "10.67"
+    ],
     "explanation": "Intersections: x² = 4x ⟹ x = 0 and x = 4. Area = ∫₀⁴ (4x - x²) dx = [2x² - x³/3]₀⁴ = 32 - 64/3 = 32/3 ≈ 10.67.",
     "hasDiagram": false
   },
@@ -340,10 +472,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Complex Numbers - De Moivre",
+    "difficulty": 2,
     "prompt": "If z = cos(π/6) + i sin(π/6), find z⁶.",
     "shortPrompt": "z = cis(π/6), z⁶ = ?",
     "correctAnswer": "-1",
-    "acceptableAnswers": ["-1"],
+    "acceptableAnswers": [
+      "-1"
+    ],
     "explanation": "By De Moivre's Theorem, z⁶ = cos(6 × π/6) + i sin(6 × π/6) = cos(π) + i sin(π) = -1 + 0i = -1.",
     "hasDiagram": false
   },
@@ -352,10 +487,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vector Equation of a Line",
+    "difficulty": 1,
     "prompt": "A line passes through point A(1, 2, 3) with direction vector v = (2, -1, 4). Find the y-coordinate of the point on the line where x = 7.",
     "shortPrompt": "Line through (1,2,3) dir (2,-1,4), y when x=7",
     "correctAnswer": "-1",
-    "acceptableAnswers": ["-1", "y=-1"],
+    "acceptableAnswers": [
+      "-1",
+      "y=-1"
+    ],
     "explanation": "Parametric equations: x = 1 + 2t, y = 2 - t, z = 3 + 4t. Set x = 7 ⟹ 1 + 2t = 7 ⟹ t = 3. Then y = 2 - 3 = -1.",
     "hasDiagram": false
   },
@@ -364,10 +503,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Implicit Differentiation",
+    "difficulty": 2,
     "prompt": "Find dy/dx at the point (1, 2) for the curve x² y + y² = 6.",
     "shortPrompt": "dy/dx at (1,2) for x² y + y² = 6",
     "correctAnswer": "-4/5",
-    "acceptableAnswers": ["-4/5", "-0.8"],
+    "acceptableAnswers": [
+      "-4/5",
+      "-0.8"
+    ],
     "explanation": "Implicit diff: 2x y + x² (dy/dx) + 2y (dy/dx) = 0. At (1, 2): 2(1)(2) + 1² dy/dx + 2(2) dy/dx = 0 ⟹ 4 + 5 dy/dx = 0 ⟹ dy/dx = -4/5 = -0.8.",
     "hasDiagram": false
   },
@@ -376,10 +519,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - L'Hopital's Rule",
+    "difficulty": 2,
     "prompt": "Evaluate the limit lim(x→0) [ (e^(3x) - 1) / sin(2x) ].",
     "shortPrompt": "lim(x→0) [ (e^(3x) - 1) / sin(2x) ]",
     "correctAnswer": "3/2",
-    "acceptableAnswers": ["3/2", "1.5"],
+    "acceptableAnswers": [
+      "3/2",
+      "1.5"
+    ],
     "explanation": "Indeterminate 0/0 form. Apply L'Hopital: lim(x→0) [ 3 e^(3x) / (2 cos(2x)) ] = (3 × 1) / (2 × 1) = 3/2 = 1.5.",
     "hasDiagram": false
   },
@@ -388,10 +535,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Optimization & Calculus",
+    "difficulty": 2,
     "prompt": "An open rectangular box with square base x by x and height h has a fixed surface area of 108 cm². Find the value of x that maximizes the volume.",
     "shortPrompt": "Box surface area 108 cm², max volume at x = ?",
     "correctAnswer": "6",
-    "acceptableAnswers": ["6", "x=6"],
+    "acceptableAnswers": [
+      "6",
+      "x=6"
+    ],
     "explanation": "Surface area S = x² + 4xh = 108 ⟹ h = (108 - x²)/(4x). Volume V = x² h = x(108 - x²)/4 = 27x - x³/4. V'(x) = 27 - 3x²/4 = 0 ⟹ x² = 36 ⟹ x = 6.",
     "hasDiagram": false
   },
@@ -400,10 +551,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Trigonometry - Double Angle",
+    "difficulty": 1,
     "prompt": "If cos(x) = 1/3, find cos(2x).",
     "shortPrompt": "cos(x) = 1/3, cos(2x) = ?",
     "correctAnswer": "-7/9",
-    "acceptableAnswers": ["-7/9", "-0.778", "-0.78"],
+    "acceptableAnswers": [
+      "-7/9",
+      "-0.778",
+      "-0.78"
+    ],
     "explanation": "cos(2x) = 2 cos²(x) - 1 = 2(1/9) - 1 = 2/9 - 9/9 = -7/9 ≈ -0.778.",
     "hasDiagram": false
   },
@@ -412,10 +568,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Volume of Revolution",
+    "difficulty": 2,
     "prompt": "The region under y = √x from x = 0 to x = 4 is rotated 360° about the x-axis. Find the volume in terms of π.",
     "shortPrompt": "Volume of y = √x from x=0 to 4 rotated about x-axis",
     "correctAnswer": "8π",
-    "acceptableAnswers": ["8π", "8pi", "8*pi", "25.133", "25.13"],
+    "acceptableAnswers": [
+      "8π",
+      "8pi",
+      "8*pi",
+      "25.133",
+      "25.13"
+    ],
     "explanation": "Volume V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx = π [x²/2]₀⁴ = π (16/2) = 8π ≈ 25.13.",
     "hasDiagram": false
   },
@@ -424,10 +587,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Matrices & Determinants",
+    "difficulty": 1,
     "prompt": "Find the value of k for which the matrix [[k, 2], [8, k]] has a determinant of zero and k > 0.",
     "shortPrompt": "det([[k,2],[8,k]]) = 0, k > 0, k = ?",
     "correctAnswer": "4",
-    "acceptableAnswers": ["4", "k=4"],
+    "acceptableAnswers": [
+      "4",
+      "k=4"
+    ],
     "explanation": "Determinant = k(k) - (2)(8) = k² - 16 = 0. For k > 0, k = 4.",
     "hasDiagram": false
   },
@@ -436,10 +603,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Probability - Conditional",
+    "difficulty": 1,
     "prompt": "In a class, 60% of students like Math, 40% like Physics, and 30% like both. Given a student likes Physics, find the probability they like Math.",
     "shortPrompt": "P(M)=0.6, P(P)=0.4, P(M∩P)=0.3. P(M|P) = ?",
     "correctAnswer": "3/4",
-    "acceptableAnswers": ["3/4", "0.75", "75%"],
+    "acceptableAnswers": [
+      "3/4",
+      "0.75",
+      "75%"
+    ],
     "explanation": "P(M|P) = P(M ∩ P) / P(P) = 0.3 / 0.4 = 3/4 = 0.75.",
     "hasDiagram": false
   },
@@ -448,10 +620,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Related Rates",
+    "difficulty": 2,
     "prompt": "A spherical balloon is being inflated. Its volume is increasing at 36π cm³/s. Find the rate of increase of radius dr/dt in cm/s when radius r = 3 cm.",
     "shortPrompt": "dV/dt = 36π, r = 3 cm, dr/dt = ?",
     "correctAnswer": "1",
-    "acceptableAnswers": ["1", "1 cm/s"],
+    "acceptableAnswers": [
+      "1",
+      "1 cm/s"
+    ],
     "explanation": "V = (4/3) π r³ ⟹ dV/dt = 4 π r² (dr/dt). At r = 3: 36π = 4 π (9) (dr/dt) ⟹ 36π = 36π (dr/dt) ⟹ dr/dt = 1 cm/s.",
     "hasDiagram": false
   },
@@ -460,10 +636,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Combinatorics",
+    "difficulty": 2,
     "prompt": "How many distinct 4-digit odd numbers can be formed using digits {1, 2, 3, 4, 5} without repetition?",
     "shortPrompt": "4-digit odd numbers from {1,2,3,4,5} without repetition",
     "correctAnswer": "72",
-    "acceptableAnswers": ["72"],
+    "acceptableAnswers": [
+      "72"
+    ],
     "explanation": "To be odd, units digit must be 1, 3, or 5 (3 choices). Remaining 3 positions chosen from remaining 4 digits: 4 × 3 × 2 = 24 ways. Total = 3 × 24 = 72.",
     "hasDiagram": false
   },
@@ -472,10 +651,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Logarithmic Differentiation",
+    "difficulty": 2,
     "prompt": "If y = x^x for x > 0, find dy/dx at x = 1.",
     "shortPrompt": "y = x^x, dy/dx at x = 1",
     "correctAnswer": "1",
-    "acceptableAnswers": ["1"],
+    "acceptableAnswers": [
+      "1"
+    ],
     "explanation": "ln(y) = x ln(x) ⟹ 1/y dy/dx = 1·ln(x) + x(1/x) = ln(x) + 1 ⟹ dy/dx = x^x (ln(x) + 1). At x=1: 1¹ (ln(1) + 1) = 1(0 + 1) = 1.",
     "hasDiagram": false
   },
@@ -484,10 +666,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors - Angle Between Vectors",
+    "difficulty": 1,
     "prompt": "Find the cosine of the angle θ between vectors u = (1, 2, 2) and v = (2, -2, 1).",
     "shortPrompt": "cos(θ) between u=(1,2,2) and v=(2,-2,1)",
     "correctAnswer": "0",
-    "acceptableAnswers": ["0", "cos θ = 0"],
+    "acceptableAnswers": [
+      "0",
+      "cos θ = 0"
+    ],
     "explanation": "u · v = 1(2) + 2(-2) + 2(1) = 2 - 4 + 2 = 0. Since dot product is 0, cos(θ) = 0 (vectors are orthogonal).",
     "hasDiagram": false
   },
@@ -496,10 +682,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Statistics - Normal Distribution",
+    "difficulty": 1,
     "prompt": "A test score X is normally distributed with mean μ = 70 and standard deviation σ = 10. Find the z-score of a student who scored 85.",
     "shortPrompt": "μ = 70, σ = 10, score = 85, z-score = ?",
     "correctAnswer": "1.5",
-    "acceptableAnswers": ["1.5", "3/2"],
+    "acceptableAnswers": [
+      "1.5",
+      "3/2"
+    ],
     "explanation": "z = (X - μ) / σ = (85 - 70) / 10 = 15 / 10 = 1.5.",
     "hasDiagram": false
   },
@@ -508,10 +698,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Trigonometric Exact Values",
+    "difficulty": 2,
     "prompt": "Find the exact value of sin(15°).",
     "shortPrompt": "Exact value of sin(15°)",
     "correctAnswer": "(√6 - √2)/4",
-    "acceptableAnswers": ["(√6 - √2)/4", "(sqrt(6)-sqrt(2))/4", "0.2588", "0.259", "0.26"],
+    "acceptableAnswers": [
+      "(√6 - √2)/4",
+      "(sqrt(6)-sqrt(2))/4",
+      "0.2588",
+      "0.259",
+      "0.26"
+    ],
     "explanation": "sin(15°) = sin(45° - 30°) = sin(45°)cos(30°) - cos(45°)sin(30°) = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4 ≈ 0.2588.",
     "hasDiagram": false
   },
@@ -520,10 +717,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Partial Fractions Integration",
+    "difficulty": 2,
     "prompt": "Evaluate ∫ [ 1 / (x² - 1) ] dx for x > 1.",
     "shortPrompt": "∫ [ 1 / (x² - 1) ] dx",
     "correctAnswer": "1/2 ln|(x-1)/(x+1)| + C",
-    "acceptableAnswers": ["1/2 ln|(x-1)/(x+1)| + C", "1/2 ln|(x-1)/(x+1)|", "1/2 ln((x-1)/(x+1))", "(1/2)ln|(x-1)/(x+1)|+C", "0.5 ln|(x-1)/(x+1)| + C"],
+    "acceptableAnswers": [
+      "1/2 ln|(x-1)/(x+1)| + C",
+      "1/2 ln|(x-1)/(x+1)|",
+      "1/2 ln((x-1)/(x+1))",
+      "(1/2)ln|(x-1)/(x+1)|+C",
+      "0.5 ln|(x-1)/(x+1)| + C"
+    ],
     "explanation": "Partial fractions: 1/(x²-1) = 1/2 [1/(x-1) - 1/(x+1)]. Integral = 1/2 [ln(x-1) - ln(x+1)] + C = 1/2 ln|(x-1)/(x+1)| + C.",
     "hasDiagram": false
   },
@@ -532,10 +736,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Complex Numbers - Argand Coordinates",
+    "difficulty": 2,
     "prompt": "Express the complex number z = -2 + 2i in polar modulus-argument form r·cis(θ) where θ ∈ (-π, π]. Find θ in radians.",
     "shortPrompt": "z = -2 + 2i, arg(z) = θ in radians = ?",
     "correctAnswer": "3π/4",
-    "acceptableAnswers": ["3π/4", "3pi/4", "3*pi/4", "2.356", "2.36"],
+    "acceptableAnswers": [
+      "3π/4",
+      "3pi/4",
+      "3*pi/4",
+      "2.356",
+      "2.36"
+    ],
     "explanation": "Modulus r = √((-2)² + 2²) = √8 = 2√2. Since z is in Quadrant II (-2, 2), arg(z) = π - arctan(2/2) = π - π/4 = 3π/4.",
     "hasDiagram": false
   },
@@ -544,10 +755,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Infinite Geometric Applications",
+    "difficulty": 2,
     "prompt": "A bouncing ball is dropped from a height of 10 meters. Each bounce reaches 80% (r = 0.8) of its previous height. Find the total vertical distance traveled by the ball in meters.",
     "shortPrompt": "Dropped from 10m, rebounds 80%, total distance = ?",
     "correctAnswer": "90",
-    "acceptableAnswers": ["90", "90m"],
+    "acceptableAnswers": [
+      "90",
+      "90m"
+    ],
     "explanation": "Initial drop = 10. Rebounds up and down = 2 × (8 + 6.4 + ...) = 2 × [8 / (1 - 0.8)] = 2 × [8 / 0.2] = 2 × 40 = 80. Total distance = 10 + 80 = 90 meters.",
     "hasDiagram": false
   },
@@ -556,10 +771,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Quadratic Inequalities",
+    "difficulty": 2,
     "prompt": "Find the set of values of k for which the quadratic x² - kx + (k + 3) = 0 has no real roots.",
     "shortPrompt": "x² - kx + (k+3) = 0 has no real roots, k range?",
     "correctAnswer": "-2 < k < 6",
-    "acceptableAnswers": ["-2 < k < 6", "(-2, 6)"],
+    "acceptableAnswers": [
+      "-2 < k < 6",
+      "(-2, 6)"
+    ],
     "explanation": "No real roots ⟹ Δ = b² - 4ac < 0 ⟹ (-k)² - 4(1)(k + 3) < 0 ⟹ k² - 4k - 12 < 0 ⟹ (k - 6)(k + 2) < 0 ⟹ -2 < k < 6.",
     "hasDiagram": false
   },
@@ -568,10 +787,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Calculus - Second Derivative Test",
+    "difficulty": 2,
     "prompt": "Find the local minimum y-value of f(x) = x + 4/x for x > 0.",
     "shortPrompt": "Min y-value of f(x) = x + 4/x for x > 0",
     "correctAnswer": "4",
-    "acceptableAnswers": ["4", "y=4"],
+    "acceptableAnswers": [
+      "4",
+      "y=4"
+    ],
     "explanation": "f'(x) = 1 - 4/x² = 0 ⟹ x² = 4 ⟹ x = 2 (for x > 0). f''(x) = 8/x³ > 0 (minimum). Minimum value f(2) = 2 + 4/2 = 4.",
     "hasDiagram": false
   },
@@ -580,10 +803,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Discrete Random Variables",
+    "difficulty": 1,
     "prompt": "Discrete random variable X takes values {1, 2, 3} with P(X=1) = 0.2, P(X=2) = 0.5, P(X=3) = 0.3. Find the expected value E(X).",
     "shortPrompt": "P(1)=0.2, P(2)=0.5, P(3)=0.3, E(X) = ?",
     "correctAnswer": "2.1",
-    "acceptableAnswers": ["2.1", "21/10"],
+    "acceptableAnswers": [
+      "2.1",
+      "21/10"
+    ],
     "explanation": "E(X) = 1(0.2) + 2(0.5) + 3(0.3) = 0.2 + 1.0 + 0.9 = 2.1.",
     "hasDiagram": false
   },
@@ -592,10 +819,15 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Trigonometry - Triangle Area",
+    "difficulty": 1,
     "prompt": "In △ABC, side b = 10 cm, c = 14 cm, and area = 35 cm². Find the acute angle A in degrees.",
     "shortPrompt": "b=10, c=14, Area=35 cm², acute angle A = ?",
     "correctAnswer": "30°",
-    "acceptableAnswers": ["30°", "30", "π/6"],
+    "acceptableAnswers": [
+      "30°",
+      "30",
+      "π/6"
+    ],
     "explanation": "Area = 1/2 b c sin(A) ⟹ 35 = 1/2 (10)(14) sin(A) ⟹ 35 = 70 sin(A) ⟹ sin(A) = 1/2. Acute angle A = 30°.",
     "hasDiagram": false
   },
@@ -604,10 +836,17 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Circular Measure & Sectors",
+    "difficulty": 1,
     "prompt": "The shaded sector of a circle with center O has radius r = 6 cm and central angle 60° (π/3 radians). Find the exact area of the sector in terms of π.",
     "shortPrompt": "Sector area: r = 6, θ = 60° (in terms of π)",
     "correctAnswer": "6π",
-    "acceptableAnswers": ["6π", "6pi", "6*pi", "18.85", "18.850"],
+    "acceptableAnswers": [
+      "6π",
+      "6pi",
+      "6*pi",
+      "18.85",
+      "18.850"
+    ],
     "explanation": "Area = (1/2) r² θ = (1/2)(6²)(π/3) = (1/2)(36)(π/3) = 6π cm².",
     "hasDiagram": true,
     "diagram": {
@@ -623,10 +862,16 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors & Complex Numbers",
+    "difficulty": 2,
     "prompt": "Find the magnitude of the cross product u × v for u = (1, 2, 0) and v = (0, 3, 4).",
     "shortPrompt": "|(1,2,0) × (0,3,4)| = ?",
     "correctAnswer": "√89",
-    "acceptableAnswers": ["√89", "sqrt(89)", "9.434", "9.43"],
+    "acceptableAnswers": [
+      "√89",
+      "sqrt(89)",
+      "9.434",
+      "9.43"
+    ],
     "explanation": "u × v = (2·4 - 0·3, 0·0 - 1·4, 1·3 - 2·0) = (8, -4, 3). Magnitude = √(8² + (-4)² + 3²) = √(64 + 16 + 9) = √89 ≈ 9.434.",
     "hasDiagram": false
   },
@@ -635,10 +880,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors & Complex Numbers",
+    "difficulty": 1,
     "prompt": "Given z₁ = 2 + 3i and z₂ = 1 - i, find the real part Re(z₁ · z₂).",
     "shortPrompt": "Re((2 + 3i)(1 - i)) = ?",
     "correctAnswer": "5",
-    "acceptableAnswers": ["5"],
+    "acceptableAnswers": [
+      "5"
+    ],
     "explanation": "(2 + 3i)(1 - i) = 2 - 2i + 3i - 3i² = 2 + i + 3 = 5 + i. The real part is 5.",
     "hasDiagram": false
   },
@@ -647,10 +895,13 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors & Complex Numbers",
+    "difficulty": 2,
     "prompt": "Find the shortest distance from the origin to the plane 2x - y + 2z = 9.",
     "shortPrompt": "Distance from (0,0,0) to 2x - y + 2z = 9",
     "correctAnswer": "3",
-    "acceptableAnswers": ["3"],
+    "acceptableAnswers": [
+      "3"
+    ],
     "explanation": "Distance = |0 - 0 + 0 - 9| / √(2² + (-1)² + 2²) = 9 / √9 = 9 / 3 = 3.",
     "hasDiagram": false
   },
@@ -659,10 +910,14 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors & Complex Numbers",
+    "difficulty": 2,
     "prompt": "One root of the real quadratic equation z² + bz + c = 0 is z = 2 - 5i. Find the value of c.",
     "shortPrompt": "Real quadratic has root 2 - 5i. Constant term c = ?",
     "correctAnswer": "29",
-    "acceptableAnswers": ["29", "c=29"],
+    "acceptableAnswers": [
+      "29",
+      "c=29"
+    ],
     "explanation": "By the Complex Conjugate Root Theorem, the other root is 2 + 5i. Product of roots c = (2 - 5i)(2 + 5i) = 4 + 25 = 29.",
     "hasDiagram": false
   },
@@ -671,11 +926,481 @@
     "level": "highschool",
     "category": "IB Math (AA/AI)",
     "subject": "Vectors & Complex Numbers",
+    "difficulty": 1,
     "prompt": "Find the unit vector scalar k > 0 such that k(3, 0, -4) has length 1.",
     "shortPrompt": "k > 0 so ‖k(3, 0, -4)‖ = 1. k = ?",
     "correctAnswer": "1/5",
-    "acceptableAnswers": ["1/5", "0.2", "k=1/5", "k=0.2"],
+    "acceptableAnswers": [
+      "1/5",
+      "0.2",
+      "k=1/5",
+      "k=0.2"
+    ],
     "explanation": "‖(3, 0, -4)‖ = √(3² + 0² + (-4)²) = √25 = 5, so k = 1/5 = 0.2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_057",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 3,
+    "prompt": "The cubic equation x³ - 3x² + 2x - 5 = 0 has roots α, β, γ. Find the exact value of α³ + β³ + γ³.",
+    "shortPrompt": "Roots α, β, γ of x³ - 3x² + 2x - 5 = 0: α³ + β³ + γ³ = ?",
+    "correctAnswer": "24",
+    "acceptableAnswers": [
+      "24"
+    ],
+    "explanation": "By Vieta, σ₁ = α+β+γ = 3, σ₂ = αβ+βγ+γα = 2, σ₃ = αβγ = 5. Then α²+β²+γ² = σ₁² - 2σ₂ = 9 - 4 = 5. Summing the cubic over all three roots gives (α³+β³+γ³) - 3(5) + 2(3) - 15 = 0 ⟹ α³+β³+γ³ = 24.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_058",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 2,
+    "prompt": "Find the coefficient of x³ in the expansion of (1 - 2x)(1 + x)⁶.",
+    "shortPrompt": "Coefficient of x³ in (1 - 2x)(1 + x)⁶",
+    "correctAnswer": "-10",
+    "acceptableAnswers": [
+      "-10"
+    ],
+    "explanation": "The x³ term is 1 · C(6,3)x³ - 2x · C(6,2)x² = (20 - 2 × 15)x³ = -10x³.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_059",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 2,
+    "prompt": "Evaluate the telescoping logarithmic sum ∑_{k=1}^{99} log₁₀((k + 1) / k).",
+    "shortPrompt": "∑_{k=1}^{99} log₁₀((k + 1)/k) = ?",
+    "correctAnswer": "2",
+    "acceptableAnswers": [
+      "2"
+    ],
+    "explanation": "Write log₁₀((k+1)/k) = log₁₀(k+1) - log₁₀(k). All intermediate terms cancel, leaving log₁₀(100) - log₁₀(1) = 2 - 0 = 2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_060",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 3,
+    "prompt": "Evaluate the definite integral ∫₀^(π/2) x · cos(x) dx.",
+    "shortPrompt": "∫₀^(π/2) x cos(x) dx = ?",
+    "correctAnswer": "π/2 - 1",
+    "acceptableAnswers": [
+      "π/2 - 1",
+      "pi/2 - 1",
+      "pi/2-1",
+      "(pi-2)/2",
+      "(π-2)/2",
+      "0.571",
+      "0.57"
+    ],
+    "explanation": "Using integration by parts (u = x, dv = cos(x) dx): [x sin(x) + cos(x)]₀^(π/2) = (π/2 · 1 + 0) - (0 + 1) = π/2 - 1 ≈ 0.571.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_061",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 3,
+    "prompt": "Solve the linear differential equation dy/dx + (2/x)y = 4x for x > 0 with y(1) = 3. Find y(2).",
+    "shortPrompt": "dy/dx + (2/x)y = 4x, y(1) = 3, y(2) = ?",
+    "correctAnswer": "9/2",
+    "acceptableAnswers": [
+      "9/2",
+      "4.5",
+      "y(2)=9/2",
+      "y(2)=4.5"
+    ],
+    "explanation": "Integrating factor μ(x) = e^(∫ 2/x dx) = x². Then d/dx(x²y) = 4x³ ⟹ x²y = x⁴ + C. From y(1) = 3, C = 2, so y(x) = x² + 2/x². At x = 2: y(2) = 4 + 1/2 = 9/2 = 4.5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_062",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 3,
+    "prompt": "Using Maclaurin series or L'Hôpital's rule, evaluate lim(x→0) [ (sin(x) - x) / x³ ].",
+    "shortPrompt": "lim(x→0) (sin(x) - x)/x³ = ?",
+    "correctAnswer": "-1/6",
+    "acceptableAnswers": [
+      "-1/6",
+      "-0.167",
+      "-0.1667",
+      "-0.17"
+    ],
+    "explanation": "Since sin(x) = x - x³/6 + x⁵/120 - …, we have (sin(x) - x)/x³ = -1/6 + x²/120 - … → -1/6 as x → 0.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_063",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "Find the imaginary part Im((1 + i)¹⁰).",
+    "shortPrompt": "Im((1 + i)¹⁰) = ?",
+    "correctAnswer": "32",
+    "acceptableAnswers": [
+      "32"
+    ],
+    "explanation": "Write 1 + i = √2 cis(π/4). By De Moivre's Theorem, (1 + i)¹⁰ = (√2)¹⁰ cis(10π/4) = 32 cis(5π/2) = 32i, so the imaginary part is 32.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_064",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "The line r = (1, 2, 0) + t(2, -1, 3) intersects the plane x + 2y + z = 11 at point P. Find the z-coordinate of P.",
+    "shortPrompt": "Line (1,2,0)+t(2,-1,3) meets x+2y+z=11: z = ?",
+    "correctAnswer": "6",
+    "acceptableAnswers": [
+      "6",
+      "z=6"
+    ],
+    "explanation": "Substitute x = 1 + 2t, y = 2 - t, z = 3t into the plane: (1 + 2t) + 2(2 - t) + 3t = 11 ⟹ 5 + 3t = 11 ⟹ t = 2. Hence z = 3(2) = 6.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_065",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "A real number z satisfies the complex modulus equation |z - 3| = |z - (1 + 4i)|. Find z.",
+    "shortPrompt": "Real z with |z - 3| = |z - 1 - 4i|: z = ?",
+    "correctAnswer": "-2",
+    "acceptableAnswers": [
+      "-2",
+      "z=-2"
+    ],
+    "explanation": "Squaring moduli for real z: (z - 3)² = (z - 1)² + (-4)² ⟹ z² - 6z + 9 = z² - 2z + 17 ⟹ -4z = 8 ⟹ z = -2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_066",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 3,
+    "prompt": "A disease affects 10% of a population. A test has 90% sensitivity (true positive) and 80% specificity (true negative). Given a positive test result, find the probability the person has the disease.",
+    "shortPrompt": "Bayes: P(D)=0.1, sens=0.9, spec=0.8. P(D|+) = ?",
+    "correctAnswer": "1/3",
+    "acceptableAnswers": [
+      "1/3",
+      "0.333",
+      "0.33",
+      "33.3%"
+    ],
+    "explanation": "P(D ∩ +) = 0.1 × 0.9 = 0.09, and P(D' ∩ +) = 0.9 × (1 - 0.8) = 0.18. By Bayes' Theorem, P(D | +) = 0.09 / (0.09 + 0.18) = 1/3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_067",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 3,
+    "prompt": "A continuous random variable X has probability density function f(x) = k x² on [0, 3] and 0 elsewhere. Find E(X).",
+    "shortPrompt": "PDF f(x) = kx² on [0, 3]: E(X) = ?",
+    "correctAnswer": "9/4",
+    "acceptableAnswers": [
+      "9/4",
+      "2.25"
+    ],
+    "explanation": "Total probability ∫₀³ kx² dx = 9k = 1 ⟹ k = 1/9. Thus E(X) = ∫₀³ (1/9)x³ dx = (1/9)[x⁴/4]₀³ = 81/36 = 9/4 = 2.25.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_068",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 3,
+    "prompt": "Find the exact value of tan(arctan(1/2) + arctan(1/3)).",
+    "shortPrompt": "tan(arctan(1/2) + arctan(1/3)) = ?",
+    "correctAnswer": "1",
+    "acceptableAnswers": [
+      "1"
+    ],
+    "explanation": "Let α = arctan(1/2) and β = arctan(1/3). Then tan(α + β) = (tan α + tan β) / (1 - tan α tan β) = (1/2 + 1/3) / (1 - 1/6) = (5/6) / (5/6) = 1.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_069",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 3,
+    "prompt": "The quadratic 2x² - 7x + 4 = 0 has roots α and β. Find the exact value of 1/α² + 1/β².",
+    "shortPrompt": "Roots α, β of 2x² - 7x + 4 = 0: 1/α² + 1/β² = ?",
+    "correctAnswer": "33/16",
+    "acceptableAnswers": [
+      "33/16",
+      "2.0625",
+      "2.063",
+      "2.06"
+    ],
+    "explanation": "By Vieta, α + β = 7/2 and αβ = 2. Thus 1/α² + 1/β² = (α² + β²)/(αβ)² = ((7/2)² - 2(2)) / 4 = (33/4) / 4 = 33/16.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_070",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 3,
+    "prompt": "Find the exact sum of the infinite series ∑_{n=1}^{∞} [ (2ⁿ + 3ⁿ) / 6ⁿ ].",
+    "shortPrompt": "∑_{n=1}^{∞} (2ⁿ + 3ⁿ)/6ⁿ = ?",
+    "correctAnswer": "3/2",
+    "acceptableAnswers": [
+      "3/2",
+      "1.5"
+    ],
+    "explanation": "Split into two geometric series: ∑_{n=1}^{∞} (1/3)ⁿ + ∑_{n=1}^{∞} (1/2)ⁿ = (1/3)/(1 - 1/3) + (1/2)/(1 - 1/2) = 1/2 + 1 = 3/2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_071",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 3,
+    "prompt": "Solve for x > 0: log₂(x) + log₄(x) + log₈(x) = 11.",
+    "shortPrompt": "log₂(x) + log₄(x) + log₈(x) = 11: x = ?",
+    "correctAnswer": "64",
+    "acceptableAnswers": [
+      "64",
+      "x=64"
+    ],
+    "explanation": "Convert to base 2: log₂(x) + (1/2)log₂(x) + (1/3)log₂(x) = (11/6)log₂(x) = 11 ⟹ log₂(x) = 6 ⟹ x = 2⁶ = 64.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_072",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Algebra & Logarithms",
+    "difficulty": 3,
+    "prompt": "Find the coefficient of x² in the Maclaurin expansion of (1 + 2x)^(-3).",
+    "shortPrompt": "Coefficient of x² in (1 + 2x)^(-3)",
+    "correctAnswer": "24",
+    "acceptableAnswers": [
+      "24"
+    ],
+    "explanation": "By the generalized binomial theorem, the x² term is [(-3)(-4)/2!] · (2x)² = 6 · 4x² = 24x², so the coefficient is 24.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_073",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 2,
+    "prompt": "Evaluate the definite integral ∫₁^e [ (ln x)² / x ] dx.",
+    "shortPrompt": "∫₁^e (ln x)² / x dx = ?",
+    "correctAnswer": "1/3",
+    "acceptableAnswers": [
+      "1/3",
+      "0.333",
+      "0.33"
+    ],
+    "explanation": "Let u = ln(x), so du = dx/x and bounds [1, e] become [0, 1]. Then ∫₀¹ u² du = [u³/3]₀¹ = 1/3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_074",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 3,
+    "prompt": "Use Euler's method with step size h = 0.5 to approximate y(1) for dy/dx = x + y with initial condition y(0) = 1.",
+    "shortPrompt": "Euler (h=0.5): dy/dx = x + y, y(0) = 1 ⟹ y(1) ≈ ?",
+    "correctAnswer": "2.5",
+    "acceptableAnswers": [
+      "2.5",
+      "5/2"
+    ],
+    "explanation": "Step 1: y(0.5) ≈ 1 + 0.5(0 + 1) = 1.5. Step 2: y(1) ≈ 1.5 + 0.5(0.5 + 1.5) = 1.5 + 1.0 = 2.5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_075",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 2,
+    "prompt": "The region bounded by y = x², the y-axis, and y = 4 (for x ≥ 0) is rotated 360° about the y-axis. Find the volume in terms of π.",
+    "shortPrompt": "Volume of y = x² (0 ≤ y ≤ 4) rotated about y-axis",
+    "correctAnswer": "8π",
+    "acceptableAnswers": [
+      "8π",
+      "8pi",
+      "8*pi",
+      "25.133",
+      "25.13"
+    ],
+    "explanation": "Since x² = y, V = π ∫₀⁴ x² dy = π ∫₀⁴ y dy = π [y²/2]₀⁴ = 8π.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_076",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Calculus & Optimization",
+    "difficulty": 3,
+    "prompt": "A particle moves along a line with velocity v(t) = t² - 4 for 0 ≤ t ≤ 3. Find the total distance traveled.",
+    "shortPrompt": "Total distance for v(t) = t² - 4 on [0, 3]",
+    "correctAnswer": "23/3",
+    "acceptableAnswers": [
+      "23/3",
+      "7.667",
+      "7.67"
+    ],
+    "explanation": "v(t) changes sign at t = 2. Distance = |∫₀² (t² - 4) dt| + |∫₂³ (t² - 4) dt| = |8/3 - 8| + |(9 - 12) - (8/3 - 8)| = 16/3 + 7/3 = 23/3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_077",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "Find the area of triangle ABC with vertices A(0, 0, 0), B(2, 2, 1), and C(1, -2, 2).",
+    "shortPrompt": "Area of △ABC: (0,0,0), (2,2,1), (1,-2,2)",
+    "correctAnswer": "9/2",
+    "acceptableAnswers": [
+      "9/2",
+      "4.5"
+    ],
+    "explanation": "AB × AC = (2, 2, 1) × (1, -2, 2) = (6, -3, -6), which has magnitude √(36 + 9 + 36) = 9. Area = (1/2)‖AB × AC‖ = 9/2 = 4.5.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_078",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "If ω is a non-real cube root of unity (ω³ = 1, ω ≠ 1), evaluate (1 + 2ω + ω²)(1 + ω + 2ω²).",
+    "shortPrompt": "ω³ = 1 (ω ≠ 1): (1 + 2ω + ω²)(1 + ω + 2ω²) = ?",
+    "correctAnswer": "1",
+    "acceptableAnswers": [
+      "1"
+    ],
+    "explanation": "Since 1 + ω + ω² = 0, we have (1 + 2ω + ω²) = ω and (1 + ω + 2ω²) = ω². Their product is ω · ω² = ω³ = 1.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_079",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "Find the volume of the parallelepiped spanned by vectors u = (2, 1, 0), v = (1, 3, 1), and w = (0, 1, 2).",
+    "shortPrompt": "Volume spanned by (2,1,0), (1,3,1), (0,1,2)",
+    "correctAnswer": "8",
+    "acceptableAnswers": [
+      "8"
+    ],
+    "explanation": "Volume = |u · (v × w)| = |det([[2,1,0],[1,3,1],[0,1,2]])| = |2(6 - 1) - 1(2 - 0) + 0| = 8.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_080",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Vectors & Complex Numbers",
+    "difficulty": 3,
+    "prompt": "Find the acute angle (in degrees) between the planes x + y = 5 and y + z = 7.",
+    "shortPrompt": "Acute angle between x + y = 5 and y + z = 7",
+    "correctAnswer": "60°",
+    "acceptableAnswers": [
+      "60°",
+      "60",
+      "π/3",
+      "pi/3"
+    ],
+    "explanation": "Normal vectors are n₁ = (1, 1, 0) and n₂ = (0, 1, 1). cos(θ) = |n₁ · n₂| / (‖n₁‖ ‖n₂‖) = 1 / (√2 · √2) = 1/2 ⟹ θ = 60°.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_081",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 2,
+    "prompt": "If tan(θ) = 2, find the exact value of cos(2θ).",
+    "shortPrompt": "tan(θ) = 2 ⟹ cos(2θ) = ?",
+    "correctAnswer": "-3/5",
+    "acceptableAnswers": [
+      "-3/5",
+      "-0.6"
+    ],
+    "explanation": "Using cos(2θ) = (1 - tan²θ) / (1 + tan²θ) = (1 - 4) / (1 + 4) = -3/5 = -0.6.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_082",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 2,
+    "prompt": "Random variable X follows a Poisson distribution with mean λ = 2. Find the exact ratio P(X = 3) / P(X = 2).",
+    "shortPrompt": "X ~ Po(2): P(X = 3) / P(X = 2) = ?",
+    "correctAnswer": "2/3",
+    "acceptableAnswers": [
+      "2/3",
+      "0.667",
+      "0.67"
+    ],
+    "explanation": "P(X = 3)/P(X = 2) = (e^(-2) · 2³ / 3!) / (e^(-2) · 2² / 2!) = 2 / 3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_083",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 2,
+    "prompt": "From 5 mathematicians and 4 physicists, a committee of 4 is formed. How many committees contain at least one mathematician and at least one physicist?",
+    "shortPrompt": "4-person committee from 5M, 4P with ≥1 of each",
+    "correctAnswer": "120",
+    "acceptableAnswers": [
+      "120"
+    ],
+    "explanation": "Total committees = C(9, 4) = 126. Subtract all-mathematician C(5, 4) = 5 and all-physicist C(4, 4) = 1: 126 - 5 - 1 = 120.",
+    "hasDiagram": false
+  },
+  {
+    "id": "ib_084",
+    "level": "highschool",
+    "category": "IB Math (AA/AI)",
+    "subject": "Trigonometry & Probability",
+    "difficulty": 3,
+    "prompt": "A continuous random variable X has PDF f(x) = 2x on [0, 1] and 0 elsewhere. Find the exact median m of X.",
+    "shortPrompt": "PDF f(x) = 2x on [0, 1]: median m = ?",
+    "correctAnswer": "√2/2",
+    "acceptableAnswers": [
+      "√2/2",
+      "sqrt(2)/2",
+      "1/√2",
+      "1/sqrt(2)",
+      "0.707",
+      "0.71"
+    ],
+    "explanation": "Set ∫₀^m 2x dx = 1/2 ⟹ m² = 1/2 ⟹ m = 1/√2 = √2/2 ≈ 0.707.",
     "hasDiagram": false
   }
 ]

@@ -22,6 +22,9 @@ lerna-debug.log*
 !.env.example
 *.local
 
+# Generated SQL Seed Files
+supabase_seed_problems.sql
+
 # iOS / Xcode Artifacts
 *.xcuserstate
 *.xcworkspace/xcuserdata/

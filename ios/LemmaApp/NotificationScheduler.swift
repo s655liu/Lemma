@@ -58,25 +58,48 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
         center.setNotificationCategories([mcqCategory, revealCategory])
     }
 
-    /// Schedules the daily 09:00 rich notification, prioritizing diagram problems in the queue
-    /// so diagram questions expand natively at full width on the Lock Screen.
+    static let dailyScheduleDays = 7
+
+    /// Schedules a rolling 7-day sequence of 09:00 rich notifications with distinct problems
+    /// from the active queue (prioritizing diagram problems first), so users never receive
+    /// the same static question every morning.
     @MainActor
     func scheduleDailyProblemNotification(state: LemmaState) {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: ["lemma.daily.reminder"])
+        let legacyAndRollingIds = ["lemma.daily.reminder"] + (0..<14).map { "lemma.daily.reminder.\($0)" }
+        center.removePendingNotificationRequests(withIdentifiers: legacyAndRollingIds)
 
-        let problem = state.queue.first(where: { $0.hasVisualDiagram }) ?? state.currentProblem
-        guard let problem else { return }
+        guard !state.queue.isEmpty else { return }
 
-        let content = buildNotificationContent(for: problem)
+        // Put diagram problems first, followed by remaining queued problems in order
+        let diagramProblems = state.queue.filter { $0.hasVisualDiagram }
+        let nonDiagramProblems = state.queue.filter { !$0.hasVisualDiagram }
+        let orderedPool = diagramProblems + nonDiagramProblems
+        guard !orderedPool.isEmpty else { return }
 
-        var components = DateComponents()
-        components.hour = 9
-        components.minute = 0
+        let calendar = Calendar.current
+        let now = Date()
+        var firstTriggerDate = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: now) ?? now
+        if firstTriggerDate <= now {
+            firstTriggerDate = calendar.date(byAdding: .day, value: 1, to: firstTriggerDate) ?? firstTriggerDate
+        }
 
-        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
-        let request = UNNotificationRequest(identifier: "lemma.daily.reminder", content: content, trigger: trigger)
-        center.add(request)
+        let dayCount = min(Self.dailyScheduleDays, orderedPool.count)
+        for dayOffset in 0..<dayCount {
+            guard let fireDate = calendar.date(byAdding: .day, value: dayOffset, to: firstTriggerDate) else {
+                continue
+            }
+            let problem = orderedPool[dayOffset % orderedPool.count]
+            let content = buildNotificationContent(for: problem, attachmentSalt: "day\(dayOffset)")
+            let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fireDate)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+            let request = UNNotificationRequest(
+                identifier: "lemma.daily.reminder.\(dayOffset)",
+                content: content,
+                trigger: trigger
+            )
+            center.add(request)
+        }
     }
 
     /// Schedules an immediate short-delay Rich Notification preview (default 5 seconds)
@@ -89,14 +112,17 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
         let problem = state.queue.first(where: { $0.hasVisualDiagram }) ?? state.currentProblem
         guard let problem else { return }
 
-        let content = buildNotificationContent(for: problem)
+        let content = buildNotificationContent(for: problem, attachmentSalt: "preview")
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, delaySeconds), repeats: false)
         let request = UNNotificationRequest(identifier: "lemma.preview.reminder", content: content, trigger: trigger)
         center.add(request)
     }
 
     @MainActor
-    private func buildNotificationContent(for problem: MathProblem) -> UNMutableNotificationContent {
+    private func buildNotificationContent(
+        for problem: MathProblem,
+        attachmentSalt: String = "single"
+    ) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = "\(problem.category) · \(problem.subject)"
         content.body = buildNotificationBody(for: problem)
@@ -105,7 +131,7 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
         content.categoryIdentifier = problem.isMultipleChoice ? Self.mcqCategoryID : Self.revealCategoryID
 
         if let spec = problem.resolvedDiagramSpec,
-           let attachment = renderDiagramAttachment(spec: spec, problemId: problem.id) {
+           let attachment = renderDiagramAttachment(spec: spec, problemId: "\(problem.id)_\(attachmentSalt)") {
             content.attachments = [attachment]
         }
 

@@ -1,10 +1,8 @@
-// Procedural Math Engine + Static JSON Problem Bank Loader for Lemma
+// Procedural Math Engine + Lazy-Loaded JSON Problem Bank Loader for Lemma
 
-import satProblems from '../data/problems/sat_math.json';
-import ibProblems from '../data/problems/ib_math.json';
-import apCalcProblems from '../data/problems/ap_calculus.json';
-import uniProblems from '../data/problems/uni_math.json';
-import compProblems from '../data/problems/competition_math.json';
+import { canonicalFocusTopic, matchesSubjects } from '../data/curriculum.js';
+
+export { canonicalFocusTopic, matchesSubjects };
 
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -32,71 +30,57 @@ function shuffleOptions(correctAnswer, distractors) {
   return { options, correctIndex };
 }
 
-// Combine all JSON banks into a central bank lookup
-const STATIC_PROBLEM_BANK = {
-  'SAT/ACT Prep': satProblems,
-  'IB Math': ibProblems,
-  'IB Math (AA/AI)': ibProblems,
-  'AP Calculus': apCalcProblems,
-  'University Calculus': uniProblems.filter((p) => p.category === 'University Calculus'),
-  'Linear Algebra': uniProblems.filter((p) => p.category === 'Linear Algebra'),
-  'Discrete Math': uniProblems.filter((p) => p.category === 'Discrete Math'),
-  'High School Competition (AMC/AIME)': compProblems.filter((p) =>
-    p.category.includes('High School Competition')
-  ),
-  'University Competition (Putnam/IMC)': compProblems.filter((p) =>
-    p.category.includes('University Competition')
-  )
+// Lazy dynamic-import loaders so Vite code-splits each problem bank into its own chunk
+const BANK_FILE_LOADERS = {
+  sat: () => import('../data/problems/sat_math.json').then((m) => m.default),
+  ib: () => import('../data/problems/ib_math.json').then((m) => m.default),
+  ap_calc: () => import('../data/problems/ap_calculus.json').then((m) => m.default),
+  uni: () => import('../data/problems/uni_math.json').then((m) => m.default),
+  comp: () => import('../data/problems/competition_math.json').then((m) => m.default)
 };
 
-export function canonicalFocusTopic(subject = '', category = '') {
-  if (category === 'SAT/ACT Prep') {
-    if (subject === 'Geometry & Lines' || subject === 'Coordinate Geometry') {
-      return 'Geometry & Trigonometry';
-    }
-    return subject;
-  }
+const loadedFileCache = new Map();
 
-  if (category === 'IB Math (AA/AI)' || category === 'IB Math') {
-    const lower = subject.toLowerCase();
-    if (
-      lower.includes('vector') ||
-      lower.includes('complex') ||
-      lower.includes('matric') ||
-      lower.includes('determinant')
-    ) {
-      return 'Vectors & Complex Numbers';
-    }
-    if (
-      lower.includes('calculus') ||
-      lower.includes('optimization') ||
-      lower.includes('differential')
-    ) {
-      return 'Calculus & Optimization';
-    }
-    if (
-      lower.includes('trig') ||
-      lower.includes('probab') ||
-      lower.includes('stat') ||
-      lower.includes('random variable') ||
-      lower.includes('sector') ||
-      lower.includes('circular')
-    ) {
-      return 'Trigonometry & Probability';
-    }
-    return 'Algebra & Logarithms';
+function resolveBankKey(category) {
+  switch (category) {
+    case 'SAT/ACT Prep':
+      return { key: 'sat', filter: null };
+    case 'IB Math':
+    case 'IB Math (AA/AI)':
+      return { key: 'ib', filter: null };
+    case 'AP Calculus':
+      return { key: 'ap_calc', filter: null };
+    case 'University Calculus':
+    case 'Linear Algebra':
+    case 'Discrete Math':
+      return { key: 'uni', filter: (p) => p.category === category };
+    case 'High School Competition (AMC/AIME)':
+      return { key: 'comp', filter: (p) => p.category.includes('High School Competition') };
+    case 'University Competition (Putnam/IMC)':
+      return { key: 'comp', filter: (p) => p.category.includes('University Competition') };
+    default:
+      return null;
   }
-
-  return subject;
 }
 
-export function matchesSubjects(problem, selectedSubjects = [], category = '') {
-  if (!Array.isArray(selectedSubjects) || selectedSubjects.length === 0) return true;
-  const selectedSet = new Set(selectedSubjects.map((s) => s.trim().toLowerCase()));
-  const direct = (problem.subject || '').trim().toLowerCase();
-  if (selectedSet.has(direct)) return true;
-  const canonical = canonicalFocusTopic(problem.subject, category).trim().toLowerCase();
-  return selectedSet.has(canonical);
+export async function loadStaticBank(category) {
+  const spec = resolveBankKey(category);
+  if (!spec) return null;
+
+  let bank = loadedFileCache.get(spec.key);
+  if (!bank) {
+    bank = await BANK_FILE_LOADERS[spec.key]();
+    loadedFileCache.set(spec.key, bank);
+  }
+  return spec.filter ? bank.filter(spec.filter) : bank;
+}
+
+function getCachedStaticBankSync(category) {
+  const spec = resolveBankKey(category);
+  if (!spec) return null;
+  const bank = loadedFileCache.get(spec.key);
+  if (!bank) return null;
+  return spec.filter ? bank.filter(spec.filter) : bank;
 }
 
 const FOUNDATIONS_SUBJECT_KIND = {
@@ -134,6 +118,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
       level: 'foundations',
       category: 'Mental Math',
       subject: 'Speed Addition',
+      difficulty: 1,
       prompt: `Solve: ${a} + ${b}`,
       shortPrompt: `${a} + ${b} = ?`,
       options,
@@ -155,6 +140,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
       level: 'foundations',
       category: 'Mental Math',
       subject: 'Multiplication Drills',
+      difficulty: 1,
       prompt: `Evaluate: ${a} × ${b}`,
       shortPrompt: `${a} × ${b} = ?`,
       options,
@@ -179,6 +165,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
         level: 'foundations',
         category: 'Mental Math',
         subject: 'Arithmetic Shortcuts',
+        difficulty: 2,
         prompt: `Use the ×25 shortcut: ${n} × 25`,
         shortPrompt: `${n} × 25 = ?`,
         options,
@@ -200,6 +187,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
         level: 'foundations',
         category: 'Mental Math',
         subject: 'Arithmetic Shortcuts',
+        difficulty: 2,
         prompt: `Compute mentally: ${n}²`,
         shortPrompt: `${n}² = ?`,
         options,
@@ -219,6 +207,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
       level: 'foundations',
       category: 'Mental Math',
       subject: 'Arithmetic Shortcuts',
+      difficulty: 2,
       prompt: `Use the ×99 shortcut: ${n} × 99`,
       shortPrompt: `${n} × 99 = ?`,
       options,
@@ -240,6 +229,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
       level: 'foundations',
       category: 'Percentages',
       subject: 'Quick % Calculations',
+      difficulty: 1,
       prompt: `What is ${pct}% of ${val}?`,
       shortPrompt: `${pct}% of ${val} = ?`,
       options,
@@ -264,6 +254,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
       level: 'foundations',
       category: 'Percentages',
       subject: 'Ratio & Proportions',
+      difficulty: 1,
       prompt: `Solve the proportion: ${a} : ${b} = ${c} : x. What is x?`,
       shortPrompt: `${a} : ${b} = ${c} : x, x = ?`,
       options,
@@ -291,6 +282,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
       level: 'foundations',
       category: 'Fractions',
       subject: 'Equivalent Fractions',
+      difficulty: 1,
       prompt: `Find x so that the fractions are equivalent: ${n}/${d} = x/${targetDen}`,
       shortPrompt: `${n}/${d} = x/${targetDen}, x = ?`,
       options,
@@ -316,6 +308,7 @@ function generateMentalMath(category = 'Mental Math', subjects = [], salt = 0) {
     level: 'foundations',
     category: 'Fractions',
     subject: 'Fraction Simplification',
+    difficulty: 1,
     prompt: `Simplify the fraction: ${numStr}`,
     shortPrompt: `Simplify ${numStr}`,
     options,
@@ -339,6 +332,7 @@ function generateProceduralHighSchool(category) {
     level: 'highschool',
     category: category || 'SAT/ACT Prep',
     subject: 'Equations',
+    difficulty: 1,
     prompt: `If ${a}x + ${b} = ${c}, what is the value of x?`,
     shortPrompt: `${a}x + ${b} = ${c}, x = ?`,
     options,
@@ -348,9 +342,57 @@ function generateProceduralHighSchool(category) {
   };
 }
 
-// HYBRID MAIN GENERATOR API
+/**
+ * Filters a problem pool by difficulty and focus topics, shuffles it, guarantees
+ * at least one diagram question when available, and returns `count` queued slots.
+ */
+export function buildQueueFromPool(
+  pool,
+  { category = '', subjects = [], count = 10, minDifficulty = 1, maxDifficulty = 3 } = {}
+) {
+  if (!Array.isArray(pool) || pool.length === 0) return [];
+
+  const difficultyFiltered = pool.filter((p) => {
+    const diff = p.difficulty ?? 1;
+    return diff >= minDifficulty && diff <= maxDifficulty;
+  });
+  const basePool = difficultyFiltered.length > 0 ? difficultyFiltered : pool;
+
+  const subjectFiltered =
+    subjects && subjects.length > 0
+      ? basePool.filter((p) => matchesSubjects(p, subjects, category))
+      : basePool;
+  const finalPool = subjectFiltered.length > 0 ? subjectFiltered : basePool;
+
+  const shuffled = [...finalPool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  // Guarantee at least one diagram question appears in the queue when the filtered track has any
+  const hasVisual = (p) => Boolean(p?.diagram || p?.diagramSvg || p?.hasDiagram);
+  const firstSlice = shuffled.slice(0, count);
+  if (!firstSlice.some(hasVisual)) {
+    const diagramIdx = shuffled.findIndex(hasVisual);
+    if (diagramIdx !== -1 && count > 1) {
+      const insertAt = Math.min(2, shuffled.length - 1);
+      [shuffled[insertAt], shuffled[diagramIdx]] = [shuffled[diagramIdx], shuffled[insertAt]];
+    }
+  }
+
+  const now = Date.now();
+  const queue = [];
+  for (let i = 0; i < count; i++) {
+    const item = shuffled[i % shuffled.length];
+    queue.push({ ...item, id: `${item.id}_${now}_${i}` });
+  }
+  return queue;
+}
+
+// SYNCHRONOUS GENERATOR (uses already-loaded static cache or procedural fallback)
 export function generateProblem(level = 'highschool', category = 'SAT/ACT Prep', subjects = [], salt = 0) {
-  const staticList = STATIC_PROBLEM_BANK[category];
+  const staticList = getCachedStaticBankSync(category);
   if (staticList && staticList.length > 0) {
     const filtered =
       subjects && subjects.length > 0
@@ -367,44 +409,51 @@ export function generateProblem(level = 'highschool', category = 'SAT/ACT Prep',
   return generateProceduralHighSchool(category);
 }
 
-// GENERATE PROBLEM QUEUE FOR LOCKSCREEN TIMELINE
 export function generateProblemQueue(
   level = 'highschool',
   category = 'SAT/ACT Prep',
   count = 10,
-  subjects = []
+  subjects = [],
+  options = {}
 ) {
-  const staticList = STATIC_PROBLEM_BANK[category];
+  const staticList = getCachedStaticBankSync(category);
   if (staticList && staticList.length > 0) {
-    const filtered =
-      subjects && subjects.length > 0
-        ? staticList.filter((p) => matchesSubjects(p, subjects, category))
-        : staticList;
-    const pool = filtered.length > 0 ? filtered : staticList;
-    const shuffled = [...pool];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
+    return buildQueueFromPool(staticList, {
+      category,
+      subjects,
+      count,
+      minDifficulty: options.minDifficulty ?? 1,
+      maxDifficulty: options.maxDifficulty ?? 3
+    });
+  }
 
-    // Guarantee at least one diagram question appears in the queue when the filtered track has any
-    const hasVisual = (p) => Boolean(p?.diagram || p?.diagramSvg || p?.hasDiagram);
-    const firstSlice = shuffled.slice(0, count);
-    if (!firstSlice.some(hasVisual)) {
-      const diagramIdx = shuffled.findIndex(hasVisual);
-      if (diagramIdx !== -1 && count > 1) {
-        const insertAt = Math.min(2, shuffled.length - 1);
-        [shuffled[insertAt], shuffled[diagramIdx]] = [shuffled[diagramIdx], shuffled[insertAt]];
-      }
-    }
+  const queue = [];
+  for (let i = 0; i < count; i++) {
+    const item = generateProblem(level, category, subjects, i);
+    queue.push({ ...item, id: `${item.id}_${i}` });
+  }
+  return queue;
+}
 
-    const now = Date.now();
-    const queue = [];
-    for (let i = 0; i < count; i++) {
-      const item = shuffled[i % shuffled.length];
-      queue.push({ ...item, id: `${item.id}_${now}_${i}` });
+// ASYNC LAZY-LOADED QUEUE GENERATOR (code-splits each JSON bank)
+export async function generateProblemQueueAsync(
+  level = 'highschool',
+  category = 'SAT/ACT Prep',
+  count = 10,
+  subjects = [],
+  options = {}
+) {
+  if (level !== 'foundations') {
+    const staticList = await loadStaticBank(category);
+    if (staticList && staticList.length > 0) {
+      return buildQueueFromPool(staticList, {
+        category,
+        subjects,
+        count,
+        minDifficulty: options.minDifficulty ?? 1,
+        maxDifficulty: options.maxDifficulty ?? 3
+      });
     }
-    return queue;
   }
 
   const queue = [];

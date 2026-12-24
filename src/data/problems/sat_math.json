@@ -4,6 +4,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 4(x - 3) = 28, what is the value of x + 5?",
     "shortPrompt": "4(x - 3) = 28, x + 5 = ?",
     "options": [
@@ -22,6 +23,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "For what positive value of x is x² - 16 = 0?",
     "shortPrompt": "x² - 16 = 0, x = ?",
     "options": [
@@ -40,6 +42,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A line passes through (0, 4) and (2, 10). What is its slope?",
     "shortPrompt": "Slope between (0,4) & (2,10)",
     "options": [
@@ -58,6 +61,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 3x + 7 = 22, what is the value of 2x - 3?",
     "shortPrompt": "3x + 7 = 22, 2x - 3 = ?",
     "options": [
@@ -76,6 +80,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the value of x² + 6x + 9 when x = 4?",
     "shortPrompt": "x² + 6x + 9, x = 4",
     "options": [
@@ -94,6 +99,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "If 60% of a number is 120, what is 15% of the number?",
     "shortPrompt": "60% of n = 120, 15% of n = ?",
     "options": [
@@ -112,6 +118,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "Solve for x: 2(x + 5) - 3 = 4x - 1",
     "shortPrompt": "2(x+5) - 3 = 4x - 1, x = ?",
     "options": [
@@ -130,6 +137,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "If f(x) = 2x² - 8, for what values of x does f(x) = 0?",
     "shortPrompt": "2x² - 8 = 0, x = ?",
     "options": [
@@ -148,6 +156,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "What is the median of: 12, 8, 15, 10, 20, 6, 14?",
     "shortPrompt": "Median of {12,8,15,10,20,6,14}",
     "options": [
@@ -166,6 +175,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "Solve the system: x + y = 12 and x - y = 4. What is x?",
     "shortPrompt": "x + y = 12, x - y = 4, x = ?",
     "options": [
@@ -184,6 +194,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the y-intercept of the line 3x + 4y = 24?",
     "shortPrompt": "3x + 4y = 24, y-intercept = ?",
     "options": [
@@ -202,6 +213,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A circle has circumference 16π. What is its area?",
     "shortPrompt": "C = 16π, area = ?",
     "options": [
@@ -220,6 +232,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 5 - 2x = 3x + 20, what is the value of 4x?",
     "shortPrompt": "5 - 2x = 3x + 20, 4x = ?",
     "options": [
@@ -238,6 +251,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the vertex of y = x² - 6x + 5?",
     "shortPrompt": "Vertex of y = x² - 6x + 5",
     "options": [
@@ -256,6 +270,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A store offers a 25% discount on an $80 item. What is the sale price?",
     "shortPrompt": "25% off $80 = ?",
     "options": [
@@ -274,6 +289,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 7x + 3 = 2x - 12, what is 3x + 5?",
     "shortPrompt": "7x + 3 = 2x - 12, 3x + 5 = ?",
     "options": [
@@ -292,6 +308,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the domain of f(x) = √(x + 5)?",
     "shortPrompt": "Domain of √(x + 5)",
     "options": [
@@ -310,6 +327,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "What is the probability of rolling a sum of 7 with two dice?",
     "shortPrompt": "P(sum=7) with two dice",
     "options": [
@@ -328,6 +346,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "What is the solution to |x - 5| = 8?",
     "shortPrompt": "|x - 5| = 8, x = ?",
     "options": [
@@ -346,6 +365,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "If 2^(x+1) = 16, what is x?",
     "shortPrompt": "2^(x+1) = 16, x = ?",
     "options": [
@@ -364,6 +384,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A rectangle has length 12 and width 5. What is its diagonal length?",
     "shortPrompt": "Diagonal of 12×5 rectangle",
     "options": [
@@ -382,6 +403,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 9 - 2x = 4x + 15, what is the value of x - 2?",
     "shortPrompt": "9 - 2x = 4x + 15, x - 2 = ?",
     "options": [
@@ -400,6 +422,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the equation of a line with slope -2 passing through (3, 1)?",
     "shortPrompt": "Line: m=-2, through (3,1)",
     "options": [
@@ -418,6 +441,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "If the average of 5, 8, 12, x, and 20 is 11, what is x?",
     "shortPrompt": "Avg(5,8,12,x,20) = 11, x = ?",
     "options": [
@@ -436,6 +460,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "Solve for x: (x+2)/3 = (x-4)/2",
     "shortPrompt": "(x+2)/3 = (x-4)/2, x = ?",
     "options": [
@@ -454,6 +479,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "If log₂(x) = 5, what is x?",
     "shortPrompt": "log₂(x) = 5, x = ?",
     "options": [
@@ -472,6 +498,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A car travels 240 miles on 12 gallons of gas. What is the gas mileage?",
     "shortPrompt": "240 miles / 12 gallons = ? mpg",
     "options": [
@@ -490,6 +517,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If x/4 + 3 = 7, what is the value of 2x?",
     "shortPrompt": "x/4 + 3 = 7, 2x = ?",
     "options": [
@@ -508,6 +536,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the axis of symmetry of y = x² - 8x + 15?",
     "shortPrompt": "Axis of symmetry of x² - 8x + 15",
     "options": [
@@ -526,6 +555,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "What is the total interest on a $1000 loan at 5% annual simple interest for 3 years?",
     "shortPrompt": "$1000 at 5% simple interest, 3 years",
     "options": [
@@ -544,6 +574,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 5 - 3(x - 2) = 2x + 1, what is x?",
     "shortPrompt": "5 - 3(x-2) = 2x + 1, x = ?",
     "options": [
@@ -562,6 +593,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the value of (3² × 3³) / 3⁴?",
     "shortPrompt": "(3² × 3³) / 3⁴",
     "options": [
@@ -580,6 +612,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A triangle has angles 45° and 75°. What is the third angle?",
     "shortPrompt": "Triangle: 45°, 75°, third = ?",
     "options": [
@@ -598,6 +631,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 4x - 7 = 2x + 9, what is the value of x + 2?",
     "shortPrompt": "4x - 7 = 2x + 9, x + 2 = ?",
     "options": [
@@ -616,6 +650,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the minimum value of y = x² - 10x + 25?",
     "shortPrompt": "Min of x² - 10x + 25",
     "options": [
@@ -634,6 +669,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "If 8 pounds of apples cost $12, how much do 12 pounds cost?",
     "shortPrompt": "8 lbs cost $12, 12 lbs cost = ?",
     "options": [
@@ -652,6 +688,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "Solve for x: 3(x+2) - 4(x-1) = 0",
     "shortPrompt": "3(x+2) - 4(x-1) = 0, x = ?",
     "options": [
@@ -670,6 +707,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "If f(x) = 3x - 2 and g(x) = x² + 1, what is f(g(2))?",
     "shortPrompt": "f(g(2)) where f(x)=3x-2, g(x)=x²+1",
     "options": [
@@ -688,6 +726,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "What is the surface area of a cube with edge length 3?",
     "shortPrompt": "Cube with edge 3, surface area = ?",
     "options": [
@@ -706,6 +745,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 2/5 x = 8, what is x/4?",
     "shortPrompt": "2/5 x = 8, x/4 = ?",
     "options": [
@@ -724,6 +764,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the x-intercept of the line 2x - 3y = 12?",
     "shortPrompt": "2x - 3y = 12, x-intercept = ?",
     "options": [
@@ -742,6 +783,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A pizza is cut into 8 equal slices. If you eat 3 slices, what percentage of the pizza is left?",
     "shortPrompt": "3 of 8 slices eaten, percent left = ?",
     "options": [
@@ -760,6 +802,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "If 4(x - 2) = 2(x + 6), what is the value of 3x?",
     "shortPrompt": "4(x-2) = 2(x+6), 3x = ?",
     "options": [
@@ -778,6 +821,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is the sum of the roots of x² - 7x + 12 = 0?",
     "shortPrompt": "Sum of roots of x² - 7x + 12 = 0",
     "options": [
@@ -796,6 +840,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "A population increases from 500 to 600 in a year. What is the percent increase?",
     "shortPrompt": "500 to 600, % increase = ?",
     "options": [
@@ -814,6 +859,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 2,
     "prompt": "If 3x - 2y = 10 and y = 2x - 4, what is x?",
     "shortPrompt": "3x - 2y = 10, y = 2x - 4, x = ?",
     "options": [
@@ -832,6 +878,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 2,
     "prompt": "What is the equation of the line perpendicular to y = 2x + 3 passing through (1, -2)?",
     "shortPrompt": "Perpendicular to y=2x+3 through (1,-2)",
     "options": [
@@ -850,6 +897,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Problem Solving & Data Analysis",
+    "difficulty": 1,
     "prompt": "In a survey, 40% of 200 people preferred chocolate. How many preferred other flavors?",
     "shortPrompt": "40% of 200 prefer chocolate, rest = ?",
     "options": [
@@ -868,6 +916,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Heart of Algebra",
+    "difficulty": 1,
     "prompt": "Solve: (x-3)/(x+2) = 1/2",
     "shortPrompt": "(x-3)/(x+2) = 1/2, x = ?",
     "options": [
@@ -886,6 +935,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Passport to Advanced Math",
+    "difficulty": 1,
     "prompt": "What is √(81) + √(64) - √(25)?",
     "shortPrompt": "√81 + √64 - √25",
     "options": [
@@ -904,6 +954,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 2,
     "prompt": "In the figure shown, lines l and m are parallel and cut by a transversal. If the obtuse angle shown is 115°, what is the value of acute angle x?",
     "shortPrompt": "Parallel lines l ∥ m, obtuse = 115°, x = ?",
     "options": [
@@ -928,6 +979,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 2,
     "prompt": "A line intersects the y-axis at (0, 4) and the x-axis at (6, 0), forming the shaded right triangle with the coordinate axes. What is the area of the triangle?",
     "shortPrompt": "Area of triangle formed by (0,4), (6,0), and origin",
     "options": [
@@ -952,6 +1004,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 2,
     "prompt": "In right triangle ABC shown, ∠C = 90°, AC = 9, and BC = 12. What is sin(B)?",
     "shortPrompt": "Right △ABC: AC=9, BC=12, sin(B) = ?",
     "options": [
@@ -967,7 +1020,11 @@
     "diagram": {
       "type": "right_triangle",
       "alt": "Right triangle ABC with right angle at C, AC = 9, BC = 12, hypotenuse AB = 15",
-      "vertices": ["A", "B", "C"],
+      "vertices": [
+        "A",
+        "B",
+        "C"
+      ],
       "legA": "9",
       "legB": "12",
       "hypotenuse": "15"
@@ -978,6 +1035,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 2,
     "prompt": "A circle with center O has radius r = 9 and a shaded central angle of 40°. What is the length of the intercepted arc?",
     "shortPrompt": "Arc length: r = 9, θ = 40°",
     "options": [
@@ -1003,6 +1061,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 1,
     "prompt": "What is the center and radius of the circle (x - 3)² + (y + 2)² = 25?",
     "shortPrompt": "Center & radius of (x-3)² + (y+2)² = 25",
     "options": [
@@ -1021,6 +1080,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 2,
     "prompt": "In a right triangle, one acute angle is x° and sin(x°) = 5/13. What is cos(90° - x°)?",
     "shortPrompt": "sin(x°) = 5/13 ⟹ cos(90° - x°) = ?",
     "options": [
@@ -1039,6 +1099,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 1,
     "prompt": "Convert 5π/6 radians to degrees.",
     "shortPrompt": "5π/6 radians in degrees = ?",
     "options": [
@@ -1057,6 +1118,7 @@
     "level": "highschool",
     "category": "SAT/ACT Prep",
     "subject": "Geometry & Trigonometry",
+    "difficulty": 1,
     "prompt": "A right circular cylinder has radius 3 and height 7. What is its volume in terms of π?",
     "shortPrompt": "Cylinder volume: r = 3, h = 7",
     "options": [
@@ -1069,5 +1131,550 @@
     "correctAnswer": "63π",
     "explanation": "Volume V = πr²h = π(3²)(7) = 9 × 7 × π = 63π.",
     "hasDiagram": false
+  },
+  {
+    "id": "sat_059",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 3,
+    "prompt": "For what value of a does the system ax - 3y = 12 and 12x - ay = 24 have no solution?",
+    "shortPrompt": "ax - 3y = 12, 12x - ay = 24: no solution, a = ?",
+    "options": [
+      "-6",
+      "6",
+      "-3",
+      "0"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "-6",
+    "explanation": "Parallel lines require a/12 = (-3)/(-a) ⟹ a² = 36 ⟹ a = ±6. When a = 6, 6/12 = 3/6 = 12/24 gives infinitely many solutions. When a = -6, -6/12 = -1/2 ≠ 12/24, so there is no solution.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_060",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 3,
+    "prompt": "What is the sum of all real solutions to |3x - 2| = |x + 6|?",
+    "shortPrompt": "Sum of solutions to |3x - 2| = |x + 6|",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "3",
+    "explanation": "Either 3x - 2 = x + 6 ⟹ 2x = 8 ⟹ x = 4, or 3x - 2 = -(x + 6) ⟹ 4x = -4 ⟹ x = -1. Both satisfy the equation, and their sum is 4 + (-1) = 3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_061",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 2,
+    "prompt": "For a linear function f, f(x + 4) - f(x) = -12 for all real x, and f(2) = 5. What is f(-3)?",
+    "shortPrompt": "Linear f: f(x+4) - f(x) = -12, f(2) = 5, f(-3) = ?",
+    "options": [
+      "-10",
+      "14",
+      "20",
+      "23"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "20",
+    "explanation": "The slope is m = (f(x+4) - f(x)) / 4 = -12 / 4 = -3. Thus f(-3) = f(2) + (-3)(-3 - 2) = 5 + 15 = 20.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_062",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 3,
+    "prompt": "The quadratic equation 2x² - kx + 8 = 0 has exactly one real solution, and k > 0. What is that solution for x?",
+    "shortPrompt": "2x² - kx + 8 = 0 (k > 0) has 1 real root, x = ?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "2",
+    "explanation": "One real root requires Δ = (-k)² - 4(2)(8) = k² - 64 = 0 ⟹ k = 8 (since k > 0). Substituting gives 2x² - 8x + 8 = 2(x - 2)² = 0 ⟹ x = 2.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_063",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 3,
+    "prompt": "If r and s are the solutions to x² - 7x + 5 = 0, what is the value of r² + s²?",
+    "shortPrompt": "Roots r, s of x² - 7x + 5 = 0: r² + s² = ?",
+    "options": [
+      "34",
+      "39",
+      "44",
+      "59"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "39",
+    "explanation": "By Vieta's formulas, r + s = 7 and rs = 5. Therefore r² + s² = (r + s)² - 2rs = 49 - 10 = 39.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_064",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 2,
+    "prompt": "A bacteria culture grows according to P(t) = 500 · 27^(t/6), where t is in hours. What is the ratio P(4) / P(0)?",
+    "shortPrompt": "P(t) = 500 · 27^(t/6), P(4)/P(0) = ?",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "18"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "9",
+    "explanation": "P(4) / P(0) = 27^(4/6) = 27^(2/3) = (27^(1/3))² = 3² = 9.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_065",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 3,
+    "prompt": "A train travels 60 miles at 40 mph and returns the same 60 miles at 60 mph. What is its average speed for the round trip?",
+    "shortPrompt": "60 mi at 40 mph, return 60 mi at 60 mph: avg speed?",
+    "options": [
+      "46 mph",
+      "48 mph",
+      "50 mph",
+      "52 mph"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "48 mph",
+    "explanation": "Total distance is 120 miles. Total time is 60/40 + 60/60 = 1.5 + 1 = 2.5 hours. Average speed = 120 / 2.5 = 48 mph.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_066",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 2,
+    "prompt": "A stock rises by 25% in January and then falls by 20% in February. What is the net percent change over the two months?",
+    "shortPrompt": "Up 25%, then down 20%: net % change?",
+    "options": [
+      "-5%",
+      "0%",
+      "+5%",
+      "+2.5%"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "0%",
+    "explanation": "Multiply the growth factors: 1.25 × 0.80 = 1.00, meaning the price returns to its exact starting value (0% net change).",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_067",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 3,
+    "prompt": "Among 80 students, 50 take Biology, 36 take Chemistry, and 14 take neither. If a Chemistry student is chosen at random, what is the probability they also take Biology?",
+    "shortPrompt": "80 students: 50 Bio, 36 Chem, 14 neither. P(Bio|Chem)?",
+    "options": [
+      "1/4",
+      "2/5",
+      "5/9",
+      "5/8"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "5/9",
+    "explanation": "Students taking at least one = 80 - 14 = 66. Taking both = 50 + 36 - 66 = 20. Therefore P(Bio | Chem) = 20/36 = 5/9.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_068",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 3,
+    "prompt": "What is the radius of the circle given by x² + y² - 8x + 6y - 11 = 0?",
+    "shortPrompt": "Radius of x² + y² - 8x + 6y - 11 = 0",
+    "options": [
+      "5",
+      "6",
+      "√11",
+      "36"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "6",
+    "explanation": "Complete the squares: (x - 4)² + (y + 3)² = 11 + 16 + 9 = 36. Thus r = √36 = 6.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_069",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 3,
+    "prompt": "In right △ABC with ∠C = 90°, altitude CD meets hypotenuse AB at D. If AD = 4 and DB = 9, what is the area of △ABC?",
+    "shortPrompt": "Right △ABC: altitude CD splits AB into 4 & 9, Area = ?",
+    "options": [
+      "36",
+      "39",
+      "42",
+      "78"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "39",
+    "explanation": "By geometric mean similarity (△ACD ~ △CBD), CD = √(AD · DB) = √(4 × 9) = 6. With hypotenuse AB = 4 + 9 = 13, Area = (1/2)(13)(6) = 39.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_070",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 3,
+    "prompt": "The shaded sector of a circle with center O has radius r = 12 and central angle 150°. What is the total perimeter of the shaded sector?",
+    "shortPrompt": "Perimeter of 150° sector with r = 12",
+    "options": [
+      "10π",
+      "10π + 12",
+      "10π + 24",
+      "12π + 24"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "10π + 24",
+    "explanation": "Arc length = (150/360) × 2π(12) = (5/12)(24π) = 10π. Adding the two straight radii gives total perimeter 10π + 2(12) = 10π + 24.",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "circle_sector",
+      "alt": "Circle with center O and shaded 150-degree sector of radius r = 12",
+      "radius": "12",
+      "angleDeg": 150,
+      "angleLabel": "150°"
+    }
+  },
+  {
+    "id": "sat_071",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 2,
+    "prompt": "If 3x + 5y = 19 and 5x + 3y = 13, what is the value of x + y?",
+    "shortPrompt": "3x + 5y = 19, 5x + 3y = 13: x + y = ?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "8"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "4",
+    "explanation": "Add the two equations directly: 8x + 8y = 32 ⟹ x + y = 4.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_072",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 2,
+    "prompt": "The lines 2x + 3y = 18 and kx - 4y = 27 intersect at a point on the x-axis. What is the value of k?",
+    "shortPrompt": "2x + 3y = 18 & kx - 4y = 27 meet on x-axis: k = ?",
+    "options": [
+      "2",
+      "3",
+      "4.5",
+      "6"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "3",
+    "explanation": "On the x-axis, y = 0. From 2x = 18 we get x = 9. Substituting (9, 0) into the second line gives 9k = 27 ⟹ k = 3.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_073",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 2,
+    "prompt": "How many integer values of x satisfy the inequality |2x - 3| < 7?",
+    "shortPrompt": "Integer solutions to |2x - 3| < 7",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "6",
+    "explanation": "-7 < 2x - 3 < 7 ⟹ -4 < 2x < 10 ⟹ -2 < x < 5. The integer solutions are -1, 0, 1, 2, 3, and 4 — 6 integers in total.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_074",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Heart of Algebra",
+    "difficulty": 3,
+    "prompt": "How many liters of a 40% acid solution must be mixed with 6 liters of a 15% acid solution to produce a 25% acid solution?",
+    "shortPrompt": "x L of 40% + 6 L of 15% = 25% acid: x = ?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "4",
+    "explanation": "0.40x + 0.15(6) = 0.25(x + 6) ⟹ 0.40x + 0.90 = 0.25x + 1.50 ⟹ 0.15x = 0.60 ⟹ x = 4 liters.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_075",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 2,
+    "prompt": "The polynomial P(x) = x³ - 4x² + kx + 6 is divisible by (x - 3). What is the value of k?",
+    "shortPrompt": "(x - 3) divides x³ - 4x² + kx + 6: k = ?",
+    "options": [
+      "-1",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "1",
+    "explanation": "By the Factor Theorem, P(3) = 0 ⟹ 27 - 36 + 3k + 6 = 0 ⟹ 3k - 3 = 0 ⟹ k = 1.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_076",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 3,
+    "prompt": "The parabola y = a(x - 2)² + 5 passes through the point (5, -13). What is the value of y when x = -1?",
+    "shortPrompt": "y = a(x - 2)² + 5 passes through (5, -13): y(-1) = ?",
+    "options": [
+      "-13",
+      "-5",
+      "5",
+      "13"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "-13",
+    "explanation": "The axis of symmetry is x = 2. Since x = 5 and x = -1 are both 3 units from x = 2, y(-1) = y(5) = -13.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_077",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 3,
+    "prompt": "What is the sum of all real solutions to √(x + 12) = x?",
+    "shortPrompt": "Sum of real solutions to √(x + 12) = x",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "7"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "4",
+    "explanation": "Squaring gives x² - x - 12 = (x - 4)(x + 3) = 0. Checking: x = 4 satisfies √16 = 4, while x = -3 is extraneous since √9 = 3 ≠ -3. Thus the sum is 4.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_078",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Passport to Advanced Math",
+    "difficulty": 3,
+    "prompt": "If 9^x = 27^(y - 1) and x - y = 2, what is the value of y?",
+    "shortPrompt": "9^x = 27^(y - 1) and x - y = 2: y = ?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "7",
+    "explanation": "Write in base 3: 3^(2x) = 3^(3y - 3) ⟹ 2x = 3y - 3. Substituting x = y + 2 gives 2y + 4 = 3y - 3 ⟹ y = 7.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_079",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 2,
+    "prompt": "The mean of 8 test scores is 78. When the lowest score is dropped, the mean of the remaining 7 scores is 82. What was the lowest score?",
+    "shortPrompt": "Mean of 8 is 78; drop lowest → mean 82. Lowest = ?",
+    "options": [
+      "46",
+      "50",
+      "54",
+      "58"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "50",
+    "explanation": "Total of all 8 scores = 8 × 78 = 624. Total of remaining 7 scores = 7 × 82 = 574. Dropped score = 624 - 574 = 50.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_080",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 2,
+    "prompt": "Pump A fills a tank in 6 hours and Pump B fills it in 10 hours. Working together, how many hours do they take to fill the tank?",
+    "shortPrompt": "Pump A: 6h, Pump B: 10h. Together = ?",
+    "options": [
+      "3.5",
+      "3.75",
+      "4",
+      "8"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "3.75",
+    "explanation": "Combined rate = 1/6 + 1/10 = 8/30 = 4/15 tanks/hour. Time = 15/4 = 3.75 hours.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_081",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 3,
+    "prompt": "A town's population grows by the same percentage each decade. If it grows from 400 to 900 in 20 years, what was the population after 10 years?",
+    "shortPrompt": "Exponential growth: 400 → 900 in 20 yrs. At 10 yrs = ?",
+    "options": [
+      "550",
+      "600",
+      "625",
+      "650"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "600",
+    "explanation": "Let r be the decade growth factor: 400r² = 900 ⟹ r² = 9/4 ⟹ r = 3/2. After 10 years, the population is 400 × (3/2) = 600.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_082",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Problem Solving & Data Analysis",
+    "difficulty": 2,
+    "prompt": "Dataset A is {10, 12, 14, 16, 18} and Dataset B is {100, 102, 104, 106, 108}. How does the standard deviation of B compare to that of A?",
+    "shortPrompt": "SD({100..108}) vs SD({10..18})",
+    "options": [
+      "Equal to SD(A)",
+      "10 times SD(A)",
+      "90 greater than SD(A)",
+      "Less than SD(A)"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "Equal to SD(A)",
+    "explanation": "Adding a constant (+90) shifts every data point equally without changing spread, so standard deviation is unchanged.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_083",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 3,
+    "prompt": "Two similar cones have surface areas in the ratio 4 : 9. If the smaller cone has volume 16π, what is the volume of the larger cone?",
+    "shortPrompt": "Similar cones: SA ratio 4:9, V₁ = 16π. V₂ = ?",
+    "options": [
+      "24π",
+      "36π",
+      "54π",
+      "72π"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "54π",
+    "explanation": "Linear scale ratio is √(9/4) = 3/2, so volume ratio is (3/2)³ = 27/8. Larger volume = 16π × (27/8) = 54π.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_084",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 2,
+    "prompt": "In right △ABC with ∠C = 90°, tan(A) = 7/24. What is cos(A)?",
+    "shortPrompt": "Right △ABC: tan(A) = 7/24, cos(A) = ?",
+    "options": [
+      "7/25",
+      "24/25",
+      "7/24",
+      "24/7"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "24/25",
+    "explanation": "With opposite = 7 and adjacent = 24, the hypotenuse is √(7² + 24²) = 25. Thus cos(A) = adjacent / hypotenuse = 24/25.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_085",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 3,
+    "prompt": "A circle of radius 13 contains a chord at perpendicular distance 5 from its center. What is the length of the chord?",
+    "shortPrompt": "Circle r = 13, chord distance 5 from center: length = ?",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "26"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "24",
+    "explanation": "The perpendicular bisects the chord. Half-chord = √(13² - 5²) = 12, so the full chord length is 2 × 12 = 24.",
+    "hasDiagram": false
+  },
+  {
+    "id": "sat_086",
+    "level": "highschool",
+    "category": "SAT/ACT Prep",
+    "subject": "Geometry & Trigonometry",
+    "difficulty": 3,
+    "prompt": "In the figure shown, parallel lines l ∥ m are cut by a transversal. If the obtuse angle is (3x + 25)° and the acute angle is (2x + 5)°, what is the value of x?",
+    "shortPrompt": "l ∥ m: obtuse (3x+25)°, acute (2x+5)°, x = ?",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "30",
+    "explanation": "Since l ∥ m, the obtuse and acute angles are supplementary: (3x + 25) + (2x + 5) = 180 ⟹ 5x + 30 = 180 ⟹ x = 30.",
+    "hasDiagram": true,
+    "diagram": {
+      "type": "parallel_transversal",
+      "alt": "Parallel lines l and m cut by a transversal with obtuse angle (3x + 25) degrees and acute angle (2x + 5) degrees",
+      "knownAngle": "(3x+25)°",
+      "unknownLabel": "(2x+5)°"
+    }
   }
 ]

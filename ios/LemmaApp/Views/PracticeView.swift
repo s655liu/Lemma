@@ -89,9 +89,20 @@ struct PracticeView: View {
 
                             // Worksheet Card
                             VStack(alignment: .leading, spacing: 18) {
-                                Text(problem.subject)
-                                    .font(ChalkFont.body(13, weight: .medium))
-                                    .foregroundStyle(ChalkPalette.inkSecondary)
+                                HStack(spacing: 8) {
+                                    Text(problem.subject)
+                                        .font(ChalkFont.body(13, weight: .medium))
+                                        .foregroundStyle(ChalkPalette.inkSecondary)
+                                    if let diffLabel = problem.difficultyLabel {
+                                        Text(diffLabel)
+                                            .font(ChalkFont.mono(11, weight: .semibold))
+                                            .foregroundStyle(ChalkPalette.inkMuted)
+                                            .padding(.horizontal, 7)
+                                            .padding(.vertical, 2)
+                                            .background(ChalkPalette.surfaceRecessed)
+                                            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                                    }
+                                }
 
                                 MathRichText(text: problem.prompt, size: 19, weight: .semibold)
                                     .foregroundStyle(ChalkPalette.inkPrimary)
@@ -194,7 +205,7 @@ struct PracticeView: View {
                         proxy.scrollTo("practice-top", anchor: .top)
                     }
                 }
-                .onChange(of: practiceIndex) { _, _ in
+                .onChange(of: currentProblem?.id) { _, _ in
                     resetWorksheetState()
                 }
                 .onDisappear {

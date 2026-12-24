@@ -1,43 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-
-const LEVELS = [
-  {
-    id: 'foundations',
-    name: 'Foundations & Drills',
-    tag: 'Core Speed',
-    description: 'Mental math drills, percentages, fractions, and rapid arithmetic shortcuts.',
-    categories: ['Mental Math', 'Percentages', 'Fractions']
-  },
-  {
-    id: 'highschool',
-    name: 'High School & Exams',
-    tag: 'Default',
-    description: 'SAT/ACT prep, IB Math (AA/AI), AP Calculus, and AMC/AIME competitions.',
-    categories: ['SAT/ACT Prep', 'IB Math (AA/AI)', 'AP Calculus', 'High School Competition (AMC/AIME)']
-  },
-  {
-    id: 'university',
-    name: 'University & Higher Math',
-    tag: 'Advanced',
-    description: 'Calculus, Linear Algebra, Discrete Math, and Putnam/IMC competition tracks.',
-    categories: ['University Calculus', 'Linear Algebra', 'Discrete Math', 'University Competition (Putnam/IMC)']
-  }
-];
-
-const CATEGORY_SUBJECTS = {
-  'Mental Math': ['Speed Addition', 'Multiplication Drills', 'Arithmetic Shortcuts'],
-  'Percentages': ['Quick % Calculations', 'Ratio & Proportions'],
-  'Fractions': ['Fraction Simplification', 'Equivalent Fractions'],
-  'SAT/ACT Prep': ['Heart of Algebra', 'Passport to Advanced Math', 'Problem Solving & Data Analysis', 'Geometry & Trigonometry'],
-  'IB Math (AA/AI)': ['Algebra & Logarithms', 'Calculus & Optimization', 'Vectors & Complex Numbers', 'Trigonometry & Probability'],
-  'AP Calculus': ['Basic Derivatives', 'Limits & Continuity', 'Fundamental Theorem'],
-  'High School Competition (AMC/AIME)': ['Geometry & Triangles', 'Combinatorics & Number Theory', 'Advanced Inequalities'],
-  'University Calculus': ['Integration Techniques', 'Partial Derivatives', 'Series & Sequences'],
-  'Linear Algebra': ['Matrices & Determinants', 'Vector Dot Products', 'Eigenvalues'],
-  'Discrete Math': ['Boolean Logic', 'Set Theory', 'Combinatorics'],
-  'University Competition (Putnam/IMC)': ['Abstract Algebra & Matrices', 'Coordinate Geometry & Conics', 'Complex Analysis & Series']
-};
+import { LEVELS, SUBJECTS_BY_CATEGORY as CATEGORY_SUBJECTS } from '../data/curriculum';
 
 const CADENCE_OPTIONS = [
   { hours: 3, label: 'Every 3 hours', subtext: '8 problems/day — intensive battery-safe ceiling' },

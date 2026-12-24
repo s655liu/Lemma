@@ -18,7 +18,8 @@ import {
   ChevronRight,
   Clock
 } from 'lucide-react';
-import { generateProblemQueue } from '../engine/proceduralEngine';
+import { fetchProblemQueueWithFallback } from '../lib/problemRepository';
+import { getDifficultyLabel } from '../data/curriculum';
 import {
   renderFormattedPrompt,
   evaluateMathEquivalence,
@@ -42,6 +43,7 @@ export default function LockScreen({ appState, onStateChange, onUnlock, onOpenPr
   const [typedAnswer, setTypedAnswer] = useState('');
   const [feedback, setFeedback] = useState(null); // 'correct' | 'incorrect'
   const [simulateQuietHours, setSimulateQuietHours] = useState(false);
+  const [isRefreshingQueue, setIsRefreshingQueue] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
   const feedbackTimerRef = useRef(null);
 
@@ -153,19 +155,25 @@ export default function LockScreen({ appState, onStateChange, onUnlock, onOpenPr
     return (fromIdx + 1) % prevQueue.length;
   };
 
-  const handleRefreshQueue = () => {
+  const handleRefreshQueue = async () => {
+    if (isRefreshingQueue) return;
     resetLocalInteraction();
-    const freshQueue = generateProblemQueue(
-      preferences.level,
-      preferences.category,
-      10,
-      preferences.subjects || []
-    );
-    onStateChange((prev) => ({
-      ...prev,
-      queue: freshQueue,
-      currentProblemIndex: 0
-    }));
+    setIsRefreshingQueue(true);
+    try {
+      const freshQueue = await fetchProblemQueueWithFallback({
+        level: preferences.level,
+        category: preferences.category,
+        subjects: preferences.subjects || [],
+        count: 10
+      });
+      onStateChange((prev) => ({
+        ...prev,
+        queue: freshQueue,
+        currentProblemIndex: 0
+      }));
+    } finally {
+      setIsRefreshingQueue(false);
+    }
   };
 
   const handleNextQuestion = () => {
@@ -380,7 +388,12 @@ export default function LockScreen({ appState, onStateChange, onUnlock, onOpenPr
                   </div>
 
                   <div className="oled-problem-body">
-                    <div className="oled-subject">{currentProblem?.subject}</div>
+                    <div className="oled-subject">
+                      {currentProblem?.subject}
+                      {getDifficultyLabel(currentProblem?.difficulty)
+                        ? ` · ${getDifficultyLabel(currentProblem.difficulty)}`
+                        : ''}
+                    </div>
                     <h2
                       className="oled-prompt"
                       dangerouslySetInnerHTML={{

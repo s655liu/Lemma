@@ -42,7 +42,8 @@ struct SelectOptionIntent: AppIntent {
                     submittedAnswer: options[chosenIndex],
                     selectedOptionIndex: chosenIndex,
                     isCorrect: isCorrect,
-                    advanceQueue: false
+                    advanceQueue: false,
+                    syncCurrentIndex: true
                 )
             }
         }
@@ -54,13 +55,23 @@ struct ToggleRevealIntent: AppIntent {
     static let title: LocalizedStringResource = "Reveal Solution"
     static let description = IntentDescription("Toggles answer and explanation visibility on the Lemma widget.")
 
-    init() {}
+    @Parameter(title: "Problem ID")
+    var problemId: String
+
+    init() {
+        self.problemId = ""
+    }
+
+    init(problemId: String) {
+        self.problemId = problemId
+    }
 
     func perform() async throws -> some IntentResult {
+        let targetProblemId = problemId
         await MainActor.run {
             let store = AppGroupStore.shared
             store.reloadFromDisk()
-            store.toggleWidgetSolutionReveal()
+            store.toggleWidgetSolutionReveal(forProblemId: targetProblemId)
         }
         return .result()
     }
@@ -73,20 +84,26 @@ struct NextProblemIntent: AppIntent {
     @Parameter(title: "Lock Screen Text-Only")
     var lockScreenOnly: Bool
 
+    @Parameter(title: "Current Problem ID")
+    var currentProblemId: String
+
     init() {
         self.lockScreenOnly = false
+        self.currentProblemId = ""
     }
 
-    init(lockScreenOnly: Bool) {
+    init(lockScreenOnly: Bool, currentProblemId: String = "") {
         self.lockScreenOnly = lockScreenOnly
+        self.currentProblemId = currentProblemId
     }
 
     func perform() async throws -> some IntentResult {
         let textOnly = lockScreenOnly
+        let fromId = currentProblemId
         await MainActor.run {
             let store = AppGroupStore.shared
             store.reloadFromDisk()
-            store.advanceProblem(lockScreenOnly: textOnly)
+            store.advanceProblem(fromProblemId: fromId, lockScreenOnly: textOnly)
         }
         return .result()
     }

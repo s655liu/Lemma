@@ -115,6 +115,7 @@ enum ProblemRepository {
                     level: base.level,
                     category: base.category,
                     subject: base.subject,
+                    difficulty: base.difficulty,
                     prompt: base.prompt,
                     shortPrompt: base.shortPrompt,
                     options: base.options,

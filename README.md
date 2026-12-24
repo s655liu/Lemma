@@ -37,7 +37,7 @@ A bite-sized math trainer for iPhone that surfaces focused problems on your Lock
     ├── data/problems/               # Curated JSON Banks (SAT, IB, University, Competitions)
     ├── engine/proceduralEngine.js   # Hybrid Static + Procedural Queue Generator
     ├── store/appStore.js            # Local Persistence (lemma_app_state_v1)
-    ├── utils/mathEvaluator.jsx      # Equivalence Checker + Fraction/Script Typesetter
+    ├── utils/mathEvaluator.js       # Equivalence Checker + Fraction/Script Typesetter
     └── styles/index.css             # Chalk & Ledger Stylesheet
 ```
 

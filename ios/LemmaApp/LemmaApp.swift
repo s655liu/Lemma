@@ -30,6 +30,9 @@ struct LemmaApp: App {
                 if newPhase == .active {
                     // Sync updates written by Lock Screen WidgetKit AppIntents while app was backgrounded
                     store.reloadFromDisk()
+                    if store.state.preferences.notificationsEnabled {
+                        NotificationScheduler.shared.scheduleDailyProblemNotification(state: store.state)
+                    }
                     if let pendingId = NotificationScheduler.shared.consumePendingProblemId() {
                         openPracticeForNotification(problemId: pendingId)
                     }

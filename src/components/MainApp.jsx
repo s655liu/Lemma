@@ -13,7 +13,13 @@ import {
   Trash2,
   Clock
 } from 'lucide-react';
-import { generateProblemQueue } from '../engine/proceduralEngine';
+import { fetchProblemQueueWithFallback } from '../lib/problemRepository';
+import {
+  CATEGORIES_BY_LEVEL,
+  SUBJECTS_BY_CATEGORY,
+  LEVEL_LABELS,
+  getDifficultyLabel
+} from '../data/curriculum';
 import {
   renderFormattedPrompt,
   evaluateMathEquivalence,
@@ -21,32 +27,6 @@ import {
 } from '../utils/mathEvaluator';
 import DiagramRenderer from './DiagramRenderer';
 import { SquashSwitch, HoldConfirmButton } from './ui/TactileControls';
-
-const CATEGORIES_BY_LEVEL = {
-  foundations: ['Mental Math', 'Percentages', 'Fractions'],
-  highschool: ['SAT/ACT Prep', 'IB Math (AA/AI)', 'AP Calculus', 'High School Competition (AMC/AIME)'],
-  university: ['University Calculus', 'Linear Algebra', 'Discrete Math', 'University Competition (Putnam/IMC)']
-};
-
-const SUBJECTS_BY_CATEGORY = {
-  'Mental Math': ['Speed Addition', 'Multiplication Drills', 'Arithmetic Shortcuts'],
-  'Percentages': ['Quick % Calculations', 'Ratio & Proportions'],
-  'Fractions': ['Fraction Simplification', 'Equivalent Fractions'],
-  'SAT/ACT Prep': ['Heart of Algebra', 'Passport to Advanced Math', 'Problem Solving & Data Analysis', 'Geometry & Trigonometry'],
-  'IB Math (AA/AI)': ['Algebra & Logarithms', 'Calculus & Optimization', 'Vectors & Complex Numbers', 'Trigonometry & Probability'],
-  'AP Calculus': ['Basic Derivatives', 'Limits & Continuity', 'Fundamental Theorem'],
-  'High School Competition (AMC/AIME)': ['Geometry & Triangles', 'Combinatorics & Number Theory', 'Advanced Inequalities'],
-  'University Calculus': ['Integration Techniques', 'Partial Derivatives', 'Series & Sequences'],
-  'Linear Algebra': ['Matrices & Determinants', 'Vector Dot Products', 'Eigenvalues'],
-  'Discrete Math': ['Boolean Logic', 'Set Theory', 'Combinatorics'],
-  'University Competition (Putnam/IMC)': ['Abstract Algebra & Matrices', 'Coordinate Geometry & Conics', 'Complex Analysis & Series']
-};
-
-const LEVEL_LABELS = {
-  foundations: 'Foundations & Drills',
-  highschool: 'High School & Exams',
-  university: 'University & Higher Math'
-};
 
 export default function MainApp({
   activeTab,
@@ -68,16 +48,13 @@ export default function MainApp({
   const [mistakeCategoryFilter, setMistakeCategoryFilter] = useState('All');
 
   const feedbackTimerRef = useRef(null);
+  const queueRequestIdRef = useRef(0);
 
-  useEffect(() => {
-    setPracticeIndex(practiceStartIndex < queue.length ? practiceStartIndex : 0);
-  }, [practiceStartIndex, queue.length]);
-
-  useEffect(() => {
-    return () => {
-      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-    };
-  }, []);
+  const practiceProblem = queue[practiceIndex] || queue[0];
+  const isMultipleChoice =
+    practiceProblem?.options &&
+    practiceProblem.options.length > 0 &&
+    !practiceProblem?.isTextInput;
 
   const resetPracticeInteraction = () => {
     if (feedbackTimerRef.current) {
@@ -90,11 +67,19 @@ export default function MainApp({
     setPracticeFeedback(null);
   };
 
-  const practiceProblem = queue[practiceIndex] || queue[0];
-  const isMultipleChoice =
-    practiceProblem?.options &&
-    practiceProblem.options.length > 0 &&
-    !practiceProblem?.isTextInput;
+  useEffect(() => {
+    setPracticeIndex(practiceStartIndex < queue.length ? practiceStartIndex : 0);
+  }, [practiceStartIndex, queue.length]);
+
+  useEffect(() => {
+    resetPracticeInteraction();
+  }, [practiceProblem?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
 
   const handleNextPracticeProblem = () => {
     resetPracticeInteraction();
@@ -174,30 +159,45 @@ export default function MainApp({
     processPracticeResult(isCorrect, isCorrect ? practiceProblem.correctAnswer : 'Marked for review');
   };
 
+  const shortcutHandlersRef = useRef(null);
+  shortcutHandlersRef.current = {
+    handleNextPracticeProblem,
+    handlePrevPracticeProblem,
+    handlePracticeOptionClick,
+    isMultipleChoice,
+    practiceFeedback,
+    practiceProblem
+  };
+
   // Keyboard shortcuts on Practice tab (A-D / 1-4 for MCQ, R to reveal, ArrowLeft/Right to step)
   useEffect(() => {
     if (activeTab !== 'practice') return;
     const onKeyDown = (e) => {
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const latest = shortcutHandlersRef.current;
 
       if (e.key === 'ArrowRight') {
-        handleNextPracticeProblem();
+        latest.handleNextPracticeProblem();
       } else if (e.key === 'ArrowLeft') {
-        handlePrevPracticeProblem();
+        latest.handlePrevPracticeProblem();
       } else if (e.key.toLowerCase() === 'r') {
         setIsRevealed((r) => !r);
-      } else if (isMultipleChoice && practiceFeedback === null && practiceProblem?.options) {
+      } else if (
+        latest.isMultipleChoice &&
+        latest.practiceFeedback === null &&
+        latest.practiceProblem?.options
+      ) {
         const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
         const idx = keyMap[e.key.toLowerCase()];
-        if (idx !== undefined && practiceProblem.options[idx] !== undefined) {
-          handlePracticeOptionClick(practiceProblem.options[idx], idx);
+        if (idx !== undefined && latest.practiceProblem.options[idx] !== undefined) {
+          latest.handlePracticeOptionClick(latest.practiceProblem.options[idx], idx);
         }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, [activeTab]);
 
   const handleSetPreference = (key, value) => {
     onStateChange((prev) => ({
@@ -209,45 +209,50 @@ export default function MainApp({
     }));
   };
 
-  const handleLevelChange = (newLevel) => {
+  const applyTrackQueueUpdate = async (nextLevel, nextCategory, nextSubjects) => {
     resetPracticeInteraction();
+    const requestId = ++queueRequestIdRef.current;
+
+    // Immediately reflect preference selection in UI
+    onStateChange((prev) => ({
+      ...prev,
+      preferences: {
+        ...prev.preferences,
+        level: nextLevel,
+        category: nextCategory,
+        subjects: nextSubjects
+      }
+    }));
+
+    const newQueue = await fetchProblemQueueWithFallback({
+      level: nextLevel,
+      category: nextCategory,
+      subjects: nextSubjects,
+      count: 10
+    });
+    if (requestId !== queueRequestIdRef.current) return;
+
+    onStateChange((prev) => ({
+      ...prev,
+      queue: newQueue,
+      currentProblemIndex: 0
+    }));
+    setPracticeIndex(0);
+  };
+
+  const handleLevelChange = (newLevel) => {
     const available = CATEGORIES_BY_LEVEL[newLevel] || ['SAT/ACT Prep'];
     const defaultCategory = available[0];
     const defaultSubjects = SUBJECTS_BY_CATEGORY[defaultCategory] || [];
-    const newQueue = generateProblemQueue(newLevel, defaultCategory, 10, defaultSubjects);
-    onStateChange((prev) => ({
-      ...prev,
-      preferences: {
-        ...prev.preferences,
-        level: newLevel,
-        category: defaultCategory,
-        subjects: defaultSubjects
-      },
-      queue: newQueue,
-      currentProblemIndex: 0
-    }));
-    setPracticeIndex(0);
+    applyTrackQueueUpdate(newLevel, defaultCategory, defaultSubjects);
   };
 
   const handleCategoryChange = (newCategory) => {
-    resetPracticeInteraction();
     const defaultSubjects = SUBJECTS_BY_CATEGORY[newCategory] || [];
-    const newQueue = generateProblemQueue(preferences.level, newCategory, 10, defaultSubjects);
-    onStateChange((prev) => ({
-      ...prev,
-      preferences: {
-        ...prev.preferences,
-        category: newCategory,
-        subjects: defaultSubjects
-      },
-      queue: newQueue,
-      currentProblemIndex: 0
-    }));
-    setPracticeIndex(0);
+    applyTrackQueueUpdate(preferences.level, newCategory, defaultSubjects);
   };
 
   const handleToggleSubject = (subject) => {
-    resetPracticeInteraction();
     const trackSubjects = SUBJECTS_BY_CATEGORY[preferences.category] || [];
     const current = (preferences.subjects || []).filter((s) => trackSubjects.includes(s));
     const base = current.length > 0 ? current : trackSubjects;
@@ -258,17 +263,7 @@ export default function MainApp({
     } else {
       nextSubjects = [...base, subject];
     }
-    const newQueue = generateProblemQueue(preferences.level, preferences.category, 10, nextSubjects);
-    onStateChange((prev) => ({
-      ...prev,
-      preferences: {
-        ...prev.preferences,
-        subjects: nextSubjects
-      },
-      queue: newQueue,
-      currentProblemIndex: 0
-    }));
-    setPracticeIndex(0);
+    applyTrackQueueUpdate(preferences.level, preferences.category, nextSubjects);
   };
 
   const handleMarkMistakeMastered = (mistakeId) => {
@@ -395,28 +390,34 @@ export default function MainApp({
               </div>
 
               <div className="timeline-list">
-                {queue.slice(0, 6).map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`timeline-item ${idx === currentProblemIndex ? 'is-current' : ''}`}
-                    onClick={() => {
-                      setPracticeIndex(idx);
-                      resetPracticeInteraction();
-                      onTabChange('practice');
-                    }}
-                  >
-                    <span className="timeline-offset mono-num">
-                      {idx === 0 ? 'NOW' : `+${idx * preferences.refreshIntervalHours}h`}
-                    </span>
-                    <span
-                      className="timeline-prompt math-inline"
-                      dangerouslySetInnerHTML={{
-                        __html: renderFormattedPrompt(item.shortPrompt || item.prompt)
+                {queue.slice(0, 6).map((item, idx) => {
+                  const isCurrent = idx === currentProblemIndex;
+                  const offset =
+                    ((idx - currentProblemIndex + queue.length) % Math.max(1, queue.length)) *
+                    preferences.refreshIntervalHours;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`timeline-item ${isCurrent ? 'is-current' : ''}`}
+                      onClick={() => {
+                        setPracticeIndex(idx);
+                        resetPracticeInteraction();
+                        onTabChange('practice');
                       }}
-                    />
-                  </button>
-                ))}
+                    >
+                      <span className="timeline-offset mono-num">
+                        {isCurrent ? 'NOW' : `+${offset}h`}
+                      </span>
+                      <span
+                        className="timeline-prompt math-inline"
+                        dangerouslySetInnerHTML={{
+                          __html: renderFormattedPrompt(item.shortPrompt || item.prompt)
+                        }}
+                      />
+                    </button>
+                  );
+                })}
               </div>
             </section>
           </div>
@@ -430,6 +431,9 @@ export default function MainApp({
             <div className="practice-track-label">
               <span className="meta-pill meta-pill--accent">{practiceProblem?.category || preferences.category}</span>
               <span className="practice-subject">{practiceProblem?.subject}</span>
+              {getDifficultyLabel(practiceProblem?.difficulty) && (
+                <span className="meta-pill">{getDifficultyLabel(practiceProblem.difficulty)}</span>
+              )}
             </div>
 
             <div className="practice-stepper">

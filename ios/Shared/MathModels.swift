@@ -161,6 +161,7 @@ struct MathProblem: Codable, Identifiable, Equatable {
     let level: String
     let category: String
     let subject: String
+    let difficulty: Int?
     let prompt: String
     let shortPrompt: String?
     let options: [String]?
@@ -177,6 +178,7 @@ struct MathProblem: Codable, Identifiable, Equatable {
         level: String,
         category: String,
         subject: String,
+        difficulty: Int? = nil,
         prompt: String,
         shortPrompt: String?,
         options: [String]?,
@@ -192,6 +194,7 @@ struct MathProblem: Codable, Identifiable, Equatable {
         self.level = level
         self.category = category
         self.subject = subject
+        self.difficulty = difficulty
         self.prompt = prompt
         self.shortPrompt = shortPrompt
         self.options = options
@@ -213,6 +216,15 @@ struct MathProblem: Codable, Identifiable, Equatable {
 
     var displayShortPrompt: String {
         shortPrompt ?? prompt
+    }
+
+    var difficultyLabel: String? {
+        switch difficulty {
+        case 1: return "Standard"
+        case 2: return "Hard"
+        case 3: return "Challenge"
+        default: return nil
+        }
     }
 
     /// True when the problem relies on a visual figure (routed to Home Screen widgets,

@@ -38,18 +38,18 @@ An app that surfaces bite-sized math problems on the user's lock screen, similar
 ## 5. Content Engine (Hybrid Architecture)
 
 1. **Pre-Authored JSON Problem Banks**:
-   - Curated exam questions for **SAT/ACT** ([sat_math.json](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/src/data/problems/sat_math.json)), **IB Math** ([ib_math.json](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/src/data/problems/ib_math.json)), **AP Calculus** ([ap_calculus.json](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/src/data/problems/ap_calculus.json)), **University Math** ([uni_math.json](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/src/data/problems/uni_math.json)), and **Math Competitions** ([competition_math.json](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/src/data/problems/competition_math.json)).
+   - Curated exam questions for **SAT/ACT** ([sat_math.json](src/data/problems/sat_math.json)), **IB Math** ([ib_math.json](src/data/problems/ib_math.json)), **AP Calculus** ([ap_calculus.json](src/data/problems/ap_calculus.json)), **University Math** ([uni_math.json](src/data/problems/uni_math.json)), and **Math Competitions** ([competition_math.json](src/data/problems/competition_math.json)).
 2. **Parametric Procedural Generation**:
-   - Algorithmic problem generation in [proceduralEngine.js](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/src/engine/proceduralEngine.js) for infinite drills and parameter mutation in spaced repetition.
+   - Algorithmic problem generation in [proceduralEngine.js](src/engine/proceduralEngine.js) for infinite drills and parameter mutation in spaced repetition.
 
 ## 6. Project Implementation & Tech Stack
 
-- **Interactive Prototype & Simulator**: React 19 + Vite + High-Contrast Black & White Monochrome Design System + SVG Diagram Renderer.
+- **Interactive Prototype & Simulator**: React 19 + Vite + Chalk & Ledger Design System ([DESIGN.md](DESIGN.md)) + SVG Diagram Renderer.
 - **State Persistence**: `localStorage` (Web Simulator) / `UserDefaults(suiteName: "group.com.lemma.app")` (iOS).
 - **Native iOS Source**:
-  - [LemmaApp.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/LemmaApp/LemmaApp.swift): Main SwiftUI App.
-  - [AppGroupStore.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/Shared/AppGroupStore.swift): Shared App Group interface.
-  - [LemmaWidget.swift](file:///c:/Users/s314l/OneDrive/Desktop/Projects/Lemma/ios/LemmaWidget/LemmaWidget.swift): Native WidgetKit extension.
+  - [LemmaApp.swift](ios/LemmaApp/LemmaApp.swift): Main SwiftUI App.
+  - [AppGroupStore.swift](ios/Shared/AppGroupStore.swift): Shared App Group interface.
+  - [LemmaWidget.swift](ios/LemmaWidget/LemmaWidget.swift): Native WidgetKit extension.
 
 ## 7. Status & Rollout Plan
 - [x] **Phase 1**: Interactive Lock Screen Widget simulator (`AppIntent` keyguard mechanics), 4-step onboarding setup flow (High School default), hybrid problem engine (JSON + Procedural), Black & White design system, full preference settings (3h-24h cadence, Display toggle, Notifications, Quiet Hours), **Diagram Support (SVG)**, and **High School (AMC/AIME) & University (Putnam/IMC) Math Competition Tracks**.
